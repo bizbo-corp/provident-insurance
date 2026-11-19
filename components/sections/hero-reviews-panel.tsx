@@ -1,12 +1,21 @@
 "use client";
 
-import { ExternalLink, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import Link from "next/link";
 import { Dialog } from "radix-ui";
 import { useEffect, useState } from "react";
-import { HeroRatingContent, shortPosted } from "@/components/sections/hero-review-card";
-import { GoogleMark, readingTime, Stars } from "@/components/sections/google-reviews";
+import {
+  HeroRatingContent,
+  shortPosted,
+} from "@/components/sections/hero-review-card";
+import {
+  GoogleMark,
+  readingTime,
+  Stars,
+} from "@/components/sections/google-reviews";
 import { Button } from "@/components/ui/button";
 import { reviewsDialog } from "@/content/design-d";
+import { QUOTE_HREF } from "@/content/site";
 import type { GoogleRating, GoogleReview } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -15,10 +24,18 @@ import { cn } from "@/lib/utils";
  * over the white Google rating. Either card opens a modal with more reviews
  * and a link to the full list on Google.
  */
-export function HeroReviewsPanel({ reviews, rating }: { reviews: GoogleReview[]; rating: GoogleRating }) {
+export function HeroReviewsPanel({
+  reviews,
+  rating,
+}: {
+  reviews: GoogleReview[];
+  rating: GoogleRating;
+}) {
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
   const [open, setOpen] = useState(false);
+  const step = (by: number) =>
+    setSelected((index) => (index + by + reviews.length) % reviews.length);
 
   // Fade to the next quote once the one on show has had time to be read.
   useEffect(() => {
@@ -38,36 +55,56 @@ export function HeroReviewsPanel({ reviews, rating }: { reviews: GoogleReview[];
         onPointerLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setPaused(false);
         }}
       >
         {reviews.length > 0 && (
-          <Dialog.Trigger asChild>
-            <button
-              type="button"
-              className="block w-full rounded-card bg-black/55 px-4 py-4 text-left text-white shadow-md backdrop-blur-md hover:bg-black/65 hover:opacity-100 lg:px-8"
-            >
-              {/* Every quote sits in the same grid cell, so the card keeps the height of the longest. */}
-              <span className="grid" aria-live="off">
-                {reviews.map((review, index) => (
-                  <span
-                    key={review.url}
-                    aria-hidden={index !== selected}
-                    className={cn(
-                      "col-start-1 row-start-1 transition-opacity duration-700 ease-in-out motion-reduce:transition-none",
-                      index === selected ? "opacity-100" : "opacity-0",
-                    )}
-                  >
-                    <span className="line-clamp-3 text-base leading-relaxed lg:text-lg">“{review.quote}”</span>
-                    <span className="mt-2 block text-xs text-white/75">
-                      {review.author} · {shortPosted(review.posted)}
+          <div className="group relative">
+            <Dialog.Trigger asChild>
+              <button
+                type="button"
+                className="block w-full rounded-card bg-black/55 px-4 py-4 text-left text-white shadow-md backdrop-blur-md hover:bg-black/65 hover:opacity-100 lg:px-8"
+              >
+                {/* Every quote sits in the same grid cell, so the card keeps the height of the longest. */}
+                <span className="grid" aria-live="off">
+                  {reviews.map((review, index) => (
+                    <span
+                      key={review.url}
+                      aria-hidden={index !== selected}
+                      className={cn(
+                        "col-start-1 row-start-1 transition-opacity duration-700 ease-in-out motion-reduce:transition-none",
+                        index === selected ? "opacity-100" : "opacity-0",
+                      )}
+                    >
+                      <span className="line-clamp-3 text-sm leading-relaxed lg:text-[15px]">
+                        “{review.quote}”
+                      </span>
+                      <span className="mt-2 block text-xs text-white/75">
+                        {review.author} · {shortPosted(review.posted)}
+                      </span>
                     </span>
-                  </span>
-                ))}
-              </span>
-              <span className="sr-only">({reviewsDialog.openLabel})</span>
-            </button>
-          </Dialog.Trigger>
+                  ))}
+                </span>
+                <span className="sr-only">({reviewsDialog.openLabel})</span>
+              </button>
+            </Dialog.Trigger>
+            {/* Arrows sit just outside the card, and show on hover or keyboard focus. */}
+            {reviews.length > 1 && (
+              <>
+                <ArrowButton
+                  side="left"
+                  label={reviewsDialog.previousLabel}
+                  onClick={() => step(-1)}
+                />
+                <ArrowButton
+                  side="right"
+                  label={reviewsDialog.nextLabel}
+                  onClick={() => step(1)}
+                />
+              </>
+            )}
+          </div>
         )}
         <Dialog.Trigger asChild>
           <button
@@ -84,10 +121,14 @@ export function HeroReviewsPanel({ reviews, rating }: { reviews: GoogleReview[];
         <Dialog.Overlay className="fixed inset-0 z-100 bg-black/50" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-100 flex max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-card bg-white text-dark-grey shadow-lg">
           <div className="border-b border-lighter-grey p-6 pr-14 md:px-8">
-            <Dialog.Title className="text-2xl font-bold text-primary-dark">{reviewsDialog.title}</Dialog.Title>
+            <Dialog.Title className="text-2xl font-bold text-primary-dark">
+              {reviewsDialog.title}
+            </Dialog.Title>
             <Dialog.Description asChild>
               <div className="mt-3 flex items-center gap-3">
-                <span className="text-4xl leading-none font-bold">{rating.score.toFixed(1)}</span>
+                <span className="text-4xl leading-none font-bold">
+                  {rating.score.toFixed(1)}
+                </span>
                 <span className="flex flex-col gap-1">
                   <Stars score={rating.score} className="text-xl" />
                   <span className="flex items-center gap-1.5 text-sm">
@@ -103,11 +144,16 @@ export function HeroReviewsPanel({ reviews, rating }: { reviews: GoogleReview[];
             {reviews.map((review) => (
               <li key={review.url} className="rounded-card bg-light-grey p-5">
                 <Stars score={5} className="text-base" />
-                <blockquote className="mt-2 leading-relaxed">“{review.quote}”</blockquote>
+                <blockquote className="mt-2 leading-relaxed">
+                  “{review.quote}”
+                </blockquote>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
                   <p>
                     <span className="font-bold">{review.author}</span>
-                    <span className="text-dark-grey/70"> · {review.posted}</span>
+                    <span className="text-dark-grey/70">
+                      {" "}
+                      · {review.posted}
+                    </span>
                   </p>
                   <a
                     href={review.url}
@@ -116,7 +162,10 @@ export function HeroReviewsPanel({ reviews, rating }: { reviews: GoogleReview[];
                     className="inline-flex items-center gap-1 text-dark-grey/70 underline underline-offset-4 hover:text-dark-grey"
                   >
                     {reviewsDialog.readOneLabel}
-                    <span className="sr-only"> (review by {review.author}, opens in a new tab)</span>
+                    <span className="sr-only">
+                      {" "}
+                      (review by {review.author}, opens in a new tab)
+                    </span>
                   </a>
                 </div>
               </li>
@@ -124,14 +173,34 @@ export function HeroReviewsPanel({ reviews, rating }: { reviews: GoogleReview[];
           </ul>
 
           <div className="border-t border-lighter-grey p-6 md:px-8">
-            <Button asChild variant="primary" size="wide" className="inline-flex w-full items-center justify-center gap-2">
-              <a href={rating.reviewsUrl} target="_blank" rel="noopener noreferrer">
-                <GoogleMark className="size-5 rounded-full bg-white p-0.5" />
-                {reviewsDialog.readAllLabel(rating.count)}
-                <ExternalLink className="size-4" aria-hidden="true" />
-                <span className="sr-only"> (opens Google in a new tab)</span>
-              </a>
-            </Button>
+            <h3 className="text-lg font-bold">{reviewsDialog.ctaTitle}</h3>
+            <div className="mt-3 flex flex-col gap-3">
+              <Button
+                asChild
+                variant="primary"
+                size="wide"
+                className="w-full text-center"
+              >
+                <Link href={QUOTE_HREF}>{reviewsDialog.ctaLabel}</Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="wide"
+                className="inline-flex w-full items-center justify-center gap-2"
+              >
+                <a
+                  href={rating.reviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GoogleMark className="size-4" />
+                  {reviewsDialog.readAllLabel(rating.count)}
+                  <ExternalLink className="size-4" aria-hidden="true" />
+                  <span className="sr-only"> (opens Google in a new tab)</span>
+                </a>
+              </Button>
+            </div>
           </div>
 
           <Dialog.Close
@@ -143,5 +212,33 @@ export function HeroReviewsPanel({ reviews, rating }: { reviews: GoogleReview[];
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
+  );
+}
+
+function ArrowButton({
+  side,
+  label,
+  onClick,
+}: {
+  side: "left" | "right";
+  label: string;
+  onClick: () => void;
+}) {
+  const Icon = side === "left" ? ChevronLeft : ChevronRight;
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className={cn(
+        "absolute top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white text-dark-grey shadow-md transition-opacity hover:opacity-100 focus-visible:opacity-100",
+        "opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100",
+        side === "left"
+          ? "-left-3 lg:-left-[18px]"
+          : "-right-3 lg:-right-[18px]",
+      )}
+    >
+      <Icon className="size-5" aria-hidden="true" />
+    </button>
   );
 }

@@ -5,5 +5,9 @@ export const reviewsDialog = {
   summary: (count: number) => `Average from over ${count.toLocaleString("en-NZ")} Google reviews`,
   readOneLabel: "Read on Google",
   readAllLabel: (count: number) => `Read all ${count.toLocaleString("en-NZ")} reviews on Google`,
+  previousLabel: "Previous review",
+  nextLabel: "Next review",
+  ctaTitle: "Ready to get a quote?",
+  ctaLabel: "Get a quote",
   closeLabel: "Close",
 };
