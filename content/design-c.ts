@@ -5,6 +5,8 @@ import { PHONE } from "@/content/site";
  * insurance FAQ "How do I lodge a Car Insurance claim?" and the live claim form
  * at /claim-policy, except "quickly and with a human touch", which is assumed.
  */
+export type GlassStepPart = { text: string; href?: string; strong?: boolean };
+
 export const designCHeroCta = "Get a quote";
 
 export const claimInfo = {
@@ -37,13 +39,26 @@ export const claimInfo = {
     buttonLabel: "Windscreen or glass only",
     title: "Glass claims made super easy",
     intro: "Chipped or cracked windscreen? There's no form to fill in.",
+    /** Each step is a list of parts: plain text, bold text, or a link that opens in a new tab. */
     steps: [
-      "Take your car to your preferred glass repairer, such as Smith & Smith or Novus Glass.",
-      "Ask them to email provident@nzcs.org with your registration number and the repair cost.",
-      "That's it. We'll take care of the rest.",
-    ],
-    dealerNote:
-      "Car less than 3 years old? We recommend the original dealer, so genuine manufacturer (OEM) glass is fitted if the windscreen needs replacing.",
+      [
+        { text: "Take your car to your preferred glass repairer, such as " },
+        { text: "Smith & Smith", href: "https://www.smithandsmith.co.nz" },
+        { text: " or " },
+        { text: "Novus Glass", href: "https://www.novus.co.nz" },
+        { text: "." },
+      ],
+      [
+        { text: "Ask them to email " },
+        { text: "provident@nzcs.org", strong: true },
+        { text: " with your registration number and the repair cost." },
+      ],
+      [{ text: "That's it. We'll take care of the rest." }],
+    ] as GlassStepPart[][],
+    dealerNote: {
+      title: "Car less than 3 years old?",
+      body: "We recommend the original dealer, so genuine manufacturer (OEM) glass is fitted if the windscreen needs replacing.",
+    },
   },
   backLabel: "Back",
   closeLabel: "Close",

@@ -91,16 +91,38 @@ export function ClaimDialog() {
             <>
               <Dialog.Description className="mt-3">{claimInfo.glass.intro}</Dialog.Description>
               <ol className="mt-4 space-y-3">
-                {claimInfo.glass.steps.map((item, index) => (
-                  <li key={item} className="flex gap-3">
+                {claimInfo.glass.steps.map((parts, index) => (
+                  <li key={index} className="flex gap-3">
                     <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
                       {index + 1}
                     </span>
-                    <span className="pt-0.5">{item}</span>
+                    <span className="pt-0.5">
+                      {parts.map((part) =>
+                        part.href ? (
+                          <a
+                            key={part.text}
+                            href={part.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-dark-grey/70 underline underline-offset-4 hover:text-dark-grey"
+                          >
+                            {part.text}
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        ) : part.strong ? (
+                          <strong key={part.text}>{part.text}</strong>
+                        ) : (
+                          part.text
+                        ),
+                      )}
+                    </span>
                   </li>
                 ))}
               </ol>
-              <p className="mt-5 rounded-card bg-light-grey p-4 text-sm">{claimInfo.glass.dealerNote}</p>
+              <div className="mt-5 rounded-card bg-light-grey p-4 text-sm">
+                <h3 className="text-base font-bold">{claimInfo.glass.dealerNote.title}</h3>
+                <p className="mt-1">{claimInfo.glass.dealerNote.body}</p>
+              </div>
             </>
           )}
 
