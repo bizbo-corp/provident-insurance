@@ -1,0 +1,48 @@
+import { DEALER_LOGIN_URL, PHONE, siteHref } from "@/content/site";
+
+/**
+ * Design F's navigation. New copy, not on the live site. Product lines are
+ * drawn from the live product cards; CreditCare's is assumed, as live doesn't
+ * say what it covers in one line.
+ */
+export const navF = {
+  car: { label: "Car insurance", href: siteHref("/products/car-insurance") },
+  otherCover: {
+    label: "Other cover",
+    items: [
+      {
+        label: "Mechanical Breakdown Insurance",
+        description: "Protection against sudden mechanical or electrical failure.",
+        href: siteHref("/products/mechanical-breakdown-insurance"),
+      },
+      {
+        label: "CreditCare Insurance",
+        description: "Helps keep up your loan repayments if life takes an unexpected turn.",
+        href: siteHref("/products/credit-contract-indemnity"),
+      },
+      {
+        label: "GAP insurance",
+        description: "Covers the gap between a write-off payout and what you still owe.",
+        href: siteHref("/products/guaranteed-asset-protection-gapcover"),
+      },
+    ],
+  },
+  claims: { label: "Claims", href: siteHref("/claims") },
+  help: {
+    label: "Help",
+    items: [
+      { label: "FAQs", description: "Quick answers about cover, excess and claims.", href: "/products/car-insurance#faqs" },
+      { label: "Contact us", description: `Call ${PHONE} or send us a message.`, href: siteHref("/help-and-support/contact") },
+      { label: "About us", description: "100% NZ owned, based in Takapuna.", href: siteHref("/about/our-company") },
+      { label: "Complaints", description: "How to raise a concern with us.", href: siteHref("/help-and-support/complaints") },
+    ],
+  },
+  quoteLabel: "Get a quote",
+  menuLabel: "Menu",
+  utility: {
+    partners: { label: "For dealers and partners", href: siteHref("/partners") },
+    dealerLogin: { label: "Dealer login", href: DEALER_LOGIN_URL },
+    phone: PHONE,
+    phoneHref: `tel:${PHONE.replace(/\s/g, "")}`,
+  },
+};

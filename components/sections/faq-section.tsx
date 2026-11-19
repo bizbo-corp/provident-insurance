@@ -10,7 +10,7 @@ import type { Faq } from "@/content/types";
 
 export function FaqSection({ faqs }: { faqs: Faq[] }) {
   return (
-    <div className="flex bg-light-grey py-24">
+    <div id="faqs" className="flex scroll-mt-(--nav-height) bg-light-grey py-24">
       <Container>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <h3 className="section-heading">Frequently Asked Questions</h3>

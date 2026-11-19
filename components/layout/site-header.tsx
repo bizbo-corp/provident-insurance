@@ -2,32 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { CircleMinus, CirclePlus, X } from "lucide-react";
+import { useHideOnScrollDown, usePublishHeight } from "@/components/layout/header-hooks";
 import { NavLink } from "@/components/layout/nav-link";
+import { SiteHeaderF } from "@/components/layout/site-header-f";
+import { useDesign } from "@/components/variants/variant-provider";
 import { Button } from "@/components/ui/button";
 import { DEALER_LOGIN_URL, mainNav } from "@/content/site";
 import type { NavItem } from "@/content/types";
+import { designsForPath } from "@/lib/variants";
 import { cn } from "@/lib/utils";
-
-const SCROLL_DELTA = 6;
-
-function useHideOnScrollDown() {
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y <= 0) setVisible(true);
-      else if (y > last + SCROLL_DELTA) setVisible(false);
-      else if (y < last - SCROLL_DELTA) setVisible(true);
-      last = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return visible;
-}
 
 function DesktopItem({ item }: { item: NavItem }) {
   return (
@@ -121,21 +107,17 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const design = useDesign();
+  // Design F swaps in its own navigation, only on the pages that have design F.
+  const navF = design === "f" && designsForPath(pathname).some((item) => item.id === "f");
+  return navF ? <SiteHeaderF /> : <LiveHeader />;
+}
+
+function LiveHeader() {
   const visible = useHideOnScrollDown();
   const [menuOpen, setMenuOpen] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-
-  // The header is fixed, so publish its height for the page to offset against.
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const publish = () =>
-      document.documentElement.style.setProperty("--nav-height", `${node.offsetHeight}px`);
-    publish();
-    const observer = new ResizeObserver(publish);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const ref = usePublishHeight<HTMLElement>();
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";

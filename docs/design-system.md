@@ -37,7 +37,7 @@ Live is two products with separate themes, so tokens are kept apart.
 
 ### Named designs (C and on)
 
-The home page and car insurance page can also show whole alternative designs, picked from the same floating switch (Before, After, C, D, E, Pick). C adds the claim modal and a rating-only hero card. D builds on C with fading quotes on a dark card and a reviews modal. E builds on D: "Get a quote" opens a quote modal with the rego finder and other insurance, and the car page has the rego finder in the red panel. The extra buttons only appear on pages that have that design.
+The home page and car insurance page can also show whole alternative designs, picked from the same floating switch (Before, After, C, D, E, Pick). C adds the claim modal and a rating-only hero card. D builds on C with fading quotes on a dark card and a reviews modal. E builds on D: "Get a quote" opens a quote modal with the rego finder and other insurance, and the car page has the rego finder in the red panel. F is E with a new header and navigation: the page files register E's components for `f`, so any change to E shows in F too, and `SiteHeader` swaps in `SiteHeaderF`. The extra buttons only appear on pages that have that design.
 
 - Designs are listed in `DESIGNS` in `lib/variants.ts`, with the pages each one covers.
 - Each page's designs live in `components/designs/<page>/`. `base.tsx` is before and after, `c.tsx` is design C. The page file only fetches data and picks one with `<PageDesigns>`.

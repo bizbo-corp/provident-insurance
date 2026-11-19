@@ -5,6 +5,7 @@ import { Dialog } from "radix-ui";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { claimInfo } from "@/content/design-c";
+import { cn } from "@/lib/utils";
 
 type Step = "choose" | "online" | "glass";
 
@@ -19,7 +20,13 @@ const TITLES: Record<Step, string> = {
  * lodging online, a windscreen or glass claim, and calling. Choosing online or
  * glass swaps in a second step with what to have ready, or the glass process.
  */
-export function ClaimDialog({ trigger = "ghost" }: { trigger?: "ghost" | "pill" }) {
+export function ClaimDialog({
+  trigger = "ghost",
+  className,
+}: {
+  trigger?: "ghost" | "pill" | "text" | "outline";
+  className?: string;
+}) {
   const [step, setStep] = useState<Step>("choose");
 
   return (
@@ -34,6 +41,20 @@ export function ClaimDialog({ trigger = "ghost" }: { trigger?: "ghost" | "pill" 
             </Button>
           </Dialog.Trigger>
         </div>
+      ) : trigger === "text" ? (
+        // Design F's utility strip.
+        <Dialog.Trigger asChild>
+          <button type="button" className={cn("hover:underline", className)}>
+            {claimInfo.buttonLabel}
+          </button>
+        </Dialog.Trigger>
+      ) : trigger === "outline" ? (
+        // Design F's pinned mobile action.
+        <Dialog.Trigger asChild>
+          <Button variant="outline" size="small" className={className}>
+            {claimInfo.buttonLabel}
+          </Button>
+        </Dialog.Trigger>
       ) : (
         <Dialog.Trigger asChild>
           <Button variant="ghostWhite" size="wide" className="mt-3 sm:mt-0">
