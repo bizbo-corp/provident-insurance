@@ -7,7 +7,9 @@ import { Hero } from "@/components/sections/hero";
 import { IconCardGrid } from "@/components/sections/icon-card-grid";
 import { PromoBanner, PromoStrip } from "@/components/sections/promo-banner";
 import { TwoColumnBlock } from "@/components/sections/two-column-block";
+import { ClaimDialog } from "@/components/sections/claim-dialog";
 import type { DesignProps } from "@/components/designs/types";
+import { designCHeroCta } from "@/content/design-c";
 import {
   carHero,
   closedPlans,
@@ -20,12 +22,18 @@ import { carInsuranceFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
 import { carPromo, promoStrip, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
-/** Design C. As "after", but the hero card shows only the Google rating, with no scrolling testimonials. */
+/** Design C. As "after", but the hero says "Get a quote", adds a "Make a claim" button, and its card shows only the Google rating. */
 export function CarDesignC({ reviews }: DesignProps) {
   return (
     <>
       <PromoStrip {...promoStrip} />
-      <Hero hero={carHero} reviews={reviews} rating={googleRating} reviewCard="rating" />
+      <Hero
+        hero={{ ...carHero, ctaLabel: designCHeroCta }}
+        reviews={reviews}
+        rating={googleRating}
+        reviewCard="rating"
+        secondaryAction={<ClaimDialog />}
+      />
       <PromoBanner promo={carPromo} />
       <IconCardGrid title={coverLevelsIntro.title} intro={coverLevelsIntro.body} cards={coverLevels} />
       <CoverComparison />

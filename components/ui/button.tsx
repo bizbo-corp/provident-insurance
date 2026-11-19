@@ -12,6 +12,8 @@ const buttonVariants = cva(
         primary: "bg-primary text-primary-foreground",
         outline: "border border-primary bg-transparent text-dark-grey",
         white: "bg-white text-primary",
+        /** Design C only: a secondary action on the red hero panel. */
+        ghostWhite: "border border-white bg-transparent text-white",
       },
       size: {
         default: "px-4 py-2 md:px-8 md:py-3",

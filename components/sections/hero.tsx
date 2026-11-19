@@ -13,6 +13,7 @@ export function Hero({
   reviews,
   rating,
   reviewCard = "carousel",
+  secondaryAction,
 }: {
   hero: HeroData;
   /** The page's Google reviews for the "after" review card under the hero. */
@@ -20,6 +21,8 @@ export function Hero({
   rating?: GoogleRating;
   /** What the "after" card under the hero shows: scrolling reviews with the rating, or the rating alone. */
   reviewCard?: "carousel" | "rating";
+  /** A second button beside the CTA, such as design C's "Make a claim". */
+  secondaryAction?: React.ReactNode;
 }) {
   const socialProof = useFeature("social-proof");
   return (
@@ -42,6 +45,7 @@ export function Hero({
               <Button asChild variant="white" size="wide" className="sm:mr-2">
                 <Link href={hero.ctaHref}>{hero.ctaLabel}</Link>
               </Button>
+              {secondaryAction}
             </div>
           </div>
           {reviewCard === "rating" ? (
