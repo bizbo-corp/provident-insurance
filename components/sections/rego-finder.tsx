@@ -1,6 +1,5 @@
 "use client";
 
-import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -26,7 +25,13 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
   const manualValid = /^(19|20)\d{2}$/.test(car.year) && car.make.trim() !== "";
   const text = onRed ? "text-white" : "text-dark-grey";
 
-  const find = () => valid && setFound(true);
+  const [hint, setHint] = useState(false);
+  // Always looks ready. With too few characters it just points back at the plate.
+  const find = () => {
+    setHint(!valid);
+    if (valid) setFound(true);
+    else document.getElementById(`rego-${tone}`)?.focus();
+  };
   const toQuote = (params: Record<string, string>) =>
     router.push(`${QUOTE_HREF}?${new URLSearchParams(params)}`);
   const switchToManual = () => {
@@ -113,25 +118,22 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               onChange={(event) => {
                 setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
                 setFound(false);
+                setHint(false);
               }}
               className="size-full bg-transparent text-center text-3xl font-bold tracking-[0.2em] text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25"
             />
           </div>
           <button
             type="submit"
-            disabled={!valid}
-            aria-label={regoFinder.findLabel}
-            className={cn(
-              "flex size-14 shrink-0 items-center justify-center rounded-lg hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-40",
-              onRed ? "bg-white text-primary" : "bg-primary text-white",
-            )}
+            className="h-14 shrink-0 rounded-lg bg-black px-6 font-bold text-white hover:opacity-80"
           >
-            <Search className="size-7" aria-hidden="true" />
+            {regoFinder.findLabel}
           </button>
         </div>
       </form>
 
       <div aria-live="polite">
+        {hint && <p className={cn("mt-2 text-sm font-bold", text)}>{regoFinder.hintLabel}</p>}
         {found && (
           <div className="mt-4 rounded-card bg-light-grey p-4 text-dark-grey">
             <p className="text-lg leading-tight font-bold">{regoFinder.sampleVehicle.title}</p>
