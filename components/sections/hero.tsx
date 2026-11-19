@@ -24,7 +24,6 @@ export function Hero({
   panelPosition = "centre",
   cta,
   reviewsQuoteAction,
-  reviewsAlign = "left",
 }: {
   hero: HeroData;
   /** The page's Google reviews for the "after" review card under the hero. */
@@ -40,19 +39,20 @@ export function Hero({
   /**
    * Desktop only. "centre" centres the red panel on the image. "skyline" floats the
    * panel's bottom edge SKYLINE_GAP above the image's skyline (`hero.skyline`, a percentage from
-   * the top), so it reads above centre on every width. Phones stack as usual.
+   * the top), so it reads above centre on every width. "stack" puts the panel at the top
+   * and the review cards at the foot, and lets the hero grow taller when the panel needs
+   * room (design E's rego finder), so the two never overlap. Phones stack as usual.
    */
-  panelPosition?: "centre" | "skyline";
+  panelPosition?: "centre" | "skyline" | "stack";
   /** Replaces the default quote button, such as design E's quote modal or rego finder. */
   cta?: React.ReactNode;
   /** Replaces the "Get a quote" link in design D's reviews modal. */
   reviewsQuoteAction?: React.ReactNode;
-  /** Desktop only: which side the pinned review cards sit, so a tall panel never runs into them. */
-  reviewsAlign?: "left" | "right";
 }) {
   const socialProof = useFeature("social-proof");
+  const stack = panelPosition === "stack";
   return (
-    <div className="relative">
+    <div className={cn("relative", stack && "lg:flex lg:min-h-[760px] lg:flex-col lg:justify-between")}>
       <Image
         src={hero.image}
         alt=""
@@ -60,17 +60,22 @@ export function Hero({
         height={680}
         priority
         // The review card makes the overlay taller, so give the image room for it.
-        className={cn("w-full", socialProof && "object-cover lg:min-h-[760px]")}
+        className={cn(
+          "w-full",
+          socialProof && "object-cover lg:min-h-[760px]",
+          stack && "lg:absolute lg:inset-0 lg:size-full lg:min-h-0",
+        )}
       />
       <div
         className={cn(
-          "relative w-full lg:absolute lg:inset-0 lg:z-20 lg:flex",
+          "relative w-full lg:z-20 lg:flex",
+          !stack && "lg:absolute lg:inset-0",
           panelPosition === "skyline" ? "lg:bottom-auto lg:h-[calc(var(--hero-skyline)-var(--hero-skyline-gap))] lg:min-h-fit lg:items-end" : "lg:items-center",
         )}
         style={panelPosition === "skyline" ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%`, "--hero-skyline-gap": `${SKYLINE_GAP}%` } as React.CSSProperties) : undefined}
       >
-        <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0")}>
-          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition === "skyline" && "lg:mb-0")}>
+        <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0", stack && "lg:pt-10")}>
+          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0")}>
             <h1 className="text-2xl font-bold text-white md:text-5xl">{hero.title}</h1>
             <div className="mt-4 whitespace-pre-wrap text-white">{hero.subtitle}</div>
             <div className="mt-8">
@@ -92,8 +97,13 @@ export function Hero({
       {/* The review cards are pinned to the foot of the image on desktop, and follow the panel on phones. The full-width strip lets clicks through to the panel; only the cards catch them. */}
       {reviewCard !== "carousel" && (
         <Feature id="social-proof">
-          <div className="lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-20">
-            <div className={cn("lg:container lg:mx-auto lg:px-8 lg:pb-12 lg:*:pointer-events-auto", reviewsAlign === "right" && "lg:flex lg:justify-end")}>
+          <div
+            className={cn(
+              "lg:z-20",
+              stack ? "relative lg:pt-6" : "lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0",
+            )}
+          >
+            <div className="lg:container lg:mx-auto lg:px-8 lg:pb-12 lg:*:pointer-events-auto">
               {reviewCard === "fade" ? (
                 <HeroReviewsPanel reviews={reviews ?? []} rating={rating ?? googleRating} quoteAction={reviewsQuoteAction} />
               ) : (

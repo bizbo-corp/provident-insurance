@@ -11,7 +11,7 @@ export const designCHeroCta = "Get a quote";
 
 export const claimInfo = {
   buttonLabel: "Make a claim",
-  linkLabel: "Need to make a claim?",
+  pillPrompt: "Already insured with us?",
   title: "Making a claim",
   intro: [
     "We handle claims quickly and with a human touch.",

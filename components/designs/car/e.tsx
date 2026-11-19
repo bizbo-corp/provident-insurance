@@ -34,11 +34,10 @@ export function CarDesignE({ reviews }: DesignProps) {
         reviews={reviews}
         rating={googleRating}
         reviewCard="fade"
-        reviewsAlign="right"
-        cta={<RegoFinder tone="onRed" className="mb-4" />}
+        cta={<RegoFinder tone="onRed" />}
         reviewsQuoteAction={<QuoteDialogButton className="w-full text-center" />}
-        panelPosition="skyline"
-        secondaryAction={<ClaimDialog trigger="link" />}
+        panelPosition="stack"
+        secondaryAction={<ClaimDialog trigger="pill" />}
       />
       <PromoBanner promo={carPromo} />
       <IconCardGrid title={coverLevelsIntro.title} intro={coverLevelsIntro.body} cards={coverLevels} />

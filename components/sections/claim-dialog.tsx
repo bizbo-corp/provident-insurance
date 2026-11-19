@@ -19,23 +19,28 @@ const TITLES: Record<Step, string> = {
  * lodging online, a windscreen or glass claim, and calling. Choosing online or
  * glass swaps in a second step with what to have ready, or the glass process.
  */
-export function ClaimDialog({ trigger = "ghost" }: { trigger?: "ghost" | "link" }) {
+export function ClaimDialog({ trigger = "ghost" }: { trigger?: "ghost" | "pill" }) {
   const [step, setStep] = useState<Step>("choose");
 
   return (
     <Dialog.Root onOpenChange={(open) => !open && setStep("choose")}>
-      <Dialog.Trigger asChild>
-        {trigger === "link" ? (
-          // Design E's car page: a quiet text link, so the rego finder stays the one action.
-          <button type="button" className="text-sm text-white underline underline-offset-4">
-            {claimInfo.linkLabel}
-          </button>
-        ) : (
+      {trigger === "pill" ? (
+        // Design E's car page: set apart at the foot of the panel, under a hairline, so the rego finder stays the main action.
+        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/30 pt-5">
+          <span className="text-sm text-white">{claimInfo.pillPrompt}</span>
+          <Dialog.Trigger asChild>
+            <Button variant="ghostWhite" size="small" className="px-5">
+              {claimInfo.buttonLabel}
+            </Button>
+          </Dialog.Trigger>
+        </div>
+      ) : (
+        <Dialog.Trigger asChild>
           <Button variant="ghostWhite" size="wide" className="mt-3 sm:mt-0">
             {claimInfo.buttonLabel}
           </Button>
-        )}
-      </Dialog.Trigger>
+        </Dialog.Trigger>
+      )}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-sm" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
