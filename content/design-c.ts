@@ -17,7 +17,9 @@ export const claimInfo = {
   phone: PHONE,
   phoneHref: `tel:${PHONE.replace(/\s/g, "")}`,
   callLabel: `Call ${PHONE}`,
+  callPrompt: "[Prefer to talk to someone?]",
   checklistTitle: "Have these ready",
+  checklistIntro: "[Having these to hand makes your claim quicker to assess.]",
   checklist: [
     "[Your policy number]",
     "[Your car's registration number]",
@@ -27,10 +29,13 @@ export const claimInfo = {
     "[Details of anyone else involved]",
   ],
   formLabel: "Lodge your claim online",
+  formContinueLabel: "Continue to the claim form",
   formHref: "https://www.providentinsurance.co.nz/claim-policy",
   glass: {
+    buttonLabel: "Windscreen or glass only",
     title: "Windscreen or glass only?",
     body: "[Take your car to your preferred glass repairer and ask them to email provident@nzcs.org with your registration number and the repair cost. We'll take care of the rest.]",
   },
+  backLabel: "Back",
   closeLabel: "Close",
 };

@@ -1,14 +1,29 @@
 "use client";
 
-import { X } from "lucide-react";
+import { ChevronLeft, X } from "lucide-react";
 import { Dialog } from "radix-ui";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { claimInfo } from "@/content/design-c";
 
-/** Design C: a ghost "Make a claim" button that opens the claims phone number and what to have ready. */
+type Step = "choose" | "online" | "glass";
+
+const TITLES: Record<Step, string> = {
+  choose: claimInfo.title,
+  online: claimInfo.checklistTitle,
+  glass: claimInfo.glass.title,
+};
+
+/**
+ * Design C: a ghost "Make a claim" button. The first step offers, in order,
+ * lodging online, a windscreen or glass claim, and calling. Choosing online or
+ * glass swaps in a second step with what to have ready, or the glass process.
+ */
 export function ClaimDialog() {
+  const [step, setStep] = useState<Step>("choose");
+
   return (
-    <Dialog.Root>
+    <Dialog.Root onOpenChange={(open) => !open && setStep("choose")}>
       <Dialog.Trigger asChild>
         <Button variant="ghostWhite" size="wide" className="mt-3 sm:mt-0">
           {claimInfo.buttonLabel}
@@ -17,37 +32,64 @@ export function ClaimDialog() {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-100 bg-black/50" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
-          <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{claimInfo.title}</Dialog.Title>
-          <Dialog.Description asChild>
-            <div className="mt-3 space-y-2">
-              {claimInfo.intro.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-          </Dialog.Description>
+          {step !== "choose" && (
+            <button
+              type="button"
+              onClick={() => setStep("choose")}
+              className="-ml-1 mb-2 inline-flex items-center gap-1 text-sm hover:underline"
+            >
+              <ChevronLeft className="size-4" aria-hidden="true" />
+              {claimInfo.backLabel}
+            </button>
+          )}
+          <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{TITLES[step]}</Dialog.Title>
 
-          <Button asChild variant="primary" size="wide" className="mt-6 w-full text-center">
-            <a href={claimInfo.phoneHref}>{claimInfo.callLabel}</a>
-          </Button>
+          {step === "choose" && (
+            <>
+              <Dialog.Description asChild>
+                <div className="mt-3 space-y-2">
+                  {claimInfo.intro.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+              </Dialog.Description>
 
-          <h3 className="mt-6 text-lg font-bold">{claimInfo.checklistTitle}</h3>
-          <ul className="mt-2 list-inside list-disc space-y-1">
-            {claimInfo.checklist.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+              <Button variant="primary" size="wide" className="mt-6 w-full" onClick={() => setStep("online")}>
+                {claimInfo.formLabel}
+              </Button>
+              <Button variant="outline" size="wide" className="mt-3 w-full" onClick={() => setStep("glass")}>
+                {claimInfo.glass.buttonLabel}
+              </Button>
 
-          <Button asChild variant="outline" size="wide" className="mt-6 w-full text-center">
-            <a href={claimInfo.formHref} target="_blank" rel="noopener noreferrer">
-              {claimInfo.formLabel}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </Button>
+              <p className="mt-6 border-t border-lighter-grey pt-4 text-center">
+                {claimInfo.callPrompt}{" "}
+                <a href={claimInfo.phoneHref} className="font-bold text-primary underline underline-offset-4">
+                  {claimInfo.callLabel}
+                </a>
+              </p>
+            </>
+          )}
 
-          <div className="mt-6 rounded-card bg-light-grey p-4">
-            <h3 className="text-lg font-bold">{claimInfo.glass.title}</h3>
-            <p className="mt-1">{claimInfo.glass.body}</p>
-          </div>
+          {step === "online" && (
+            <>
+              <Dialog.Description className="mt-3">{claimInfo.checklistIntro}</Dialog.Description>
+              <ul className="mt-3 list-inside list-disc space-y-1">
+                {claimInfo.checklist.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <Button asChild variant="primary" size="wide" className="mt-6 w-full text-center">
+                <a href={claimInfo.formHref} target="_blank" rel="noopener noreferrer">
+                  {claimInfo.formContinueLabel}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </Button>
+            </>
+          )}
+
+          {step === "glass" && (
+            <Dialog.Description className="mt-3">{claimInfo.glass.body}</Dialog.Description>
+          )}
 
           <Dialog.Close
             aria-label={claimInfo.closeLabel}
