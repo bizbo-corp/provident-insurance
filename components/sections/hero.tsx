@@ -3,8 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeroRatingCard, HeroReviewCard } from "@/components/sections/hero-review-card";
+import { HeroReviewsPanel } from "@/components/sections/hero-reviews-panel";
 import { Button } from "@/components/ui/button";
 import { Feature, useFeature } from "@/components/variants/variant-provider";
+import { googleRating } from "@/content/google-reviews";
 import type { GoogleRating, GoogleReview, Hero as HeroData } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -25,8 +27,11 @@ export function Hero({
   /** The page's Google reviews for the "after" review card under the hero. */
   reviews?: GoogleReview[];
   rating?: GoogleRating;
-  /** What the "after" card under the hero shows: scrolling reviews with the rating, or the rating alone. */
-  reviewCard?: "carousel" | "rating";
+  /**
+   * What the "after" card under the hero shows: scrolling reviews with the rating,
+   * the rating alone, or (design D) fading quotes on a dark card over the rating.
+   */
+  reviewCard?: "carousel" | "rating" | "fade";
   /** A second button beside the CTA, such as design C's "Make a claim". */
   secondaryAction?: React.ReactNode;
   /**
@@ -74,11 +79,15 @@ export function Hero({
         </div>
       </div>
       {/* The rating alone is pinned to the foot of the image on desktop, and follows the panel on phones. */}
-      {reviewCard === "rating" && (
+      {reviewCard !== "carousel" && (
         <Feature id="social-proof">
           <div className="lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-20">
             <div className="lg:container lg:mx-auto lg:px-8 lg:pb-12">
-              <HeroRatingCard rating={rating} />
+              {reviewCard === "fade" ? (
+                <HeroReviewsPanel reviews={reviews ?? []} rating={rating ?? googleRating} />
+              ) : (
+                <HeroRatingCard rating={rating} />
+              )}
             </div>
           </div>
         </Feature>

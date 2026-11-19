@@ -15,6 +15,9 @@ export const googleRating: GoogleRating = {
   score: 4.7,
   count: 687,
   url: "https://maps.google.com/?cid=13629226034528313794",
+  // The #lrd fragment opens the reviews list over Google Search, rather than the Maps page.
+  reviewsUrl:
+    "https://www.google.com/search?q=Provident+Insurance+Corporation+Limited#lrd=0x6d0d39d7e437848f:0xbd24bcde1f90e1c2,1,,,,",
 };
 
 const reviews = {

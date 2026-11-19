@@ -98,15 +98,10 @@ export function HeroReviewFooter({ review }: { review: GoogleReview }) {
   );
 }
 
-/** The overall Google rating: score, stars and the link out to Google. */
-function HeroRatingLink({ rating, className }: { rating: GoogleRating; className?: string }) {
+/** Score, stars and review count. Shared with design D's reviews panel. */
+export function HeroRatingContent({ rating }: { rating: GoogleRating }) {
   return (
-    <a
-      href={rating.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn("flex items-center gap-3 px-4 py-3 no-underline hover:opacity-100 lg:px-8", className)}
-    >
+    <>
       <span className="text-2xl leading-none font-bold text-dark-grey">
         {rating.score.toFixed(1)}
       </span>
@@ -120,6 +115,20 @@ function HeroRatingLink({ rating, className }: { rating: GoogleRating; className
           </span>
         </span>
       </span>
+    </>
+  );
+}
+
+/** The overall Google rating: score, stars and the link out to Google. */
+function HeroRatingLink({ rating, className }: { rating: GoogleRating; className?: string }) {
+  return (
+    <a
+      href={rating.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn("flex items-center gap-3 px-4 py-3 no-underline hover:opacity-100 lg:px-8", className)}
+    >
+      <HeroRatingContent rating={rating} />
       <span className="sr-only">(opens Google in a new tab)</span>
     </a>
   );
