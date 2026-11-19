@@ -89,7 +89,7 @@ export function HeroReviewsPanel({
                 <span className="sr-only">({reviewsDialog.openLabel})</span>
               </button>
             </Dialog.Trigger>
-            {/* Arrows sit just outside the card, and show on hover or keyboard focus. */}
+            {/* Arrows sit just outside the card. On desktop they show only while hovered, or while a keyboard user is focused inside. */}
             {reviews.length > 1 && (
               <>
                 <ArrowButton
@@ -232,7 +232,7 @@ function ArrowButton({
       onClick={onClick}
       className={cn(
         "absolute top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white text-dark-grey shadow-md transition-opacity hover:opacity-100 focus-visible:opacity-100",
-        "opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100",
+        "opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:group-has-focus-visible:opacity-100",
         side === "left"
           ? "-left-3 lg:-left-[18px]"
           : "-right-3 lg:-right-[18px]",
