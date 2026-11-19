@@ -3,22 +3,26 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useVariants } from "@/components/variants/variant-provider";
-import { ALL_FEATURES, FEATURES, type FeatureId } from "@/lib/variants";
+import { ALL_FEATURES, designsForPath, FEATURES, type FeatureId } from "@/lib/variants";
 import { cn } from "@/lib/utils";
 
 const SEGMENT = "rounded-full px-3 py-1 hover:opacity-100";
 
 /** Review tool only, not part of the site. Sized in px so it ignores the site's rem scale. */
 export function VariantToggle() {
-  const { enabled, setEnabled } = useVariants();
+  const { design, enabled, setEnabled, setVariant } = useVariants();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
   // The client review page links to before and after itself.
   if (pathname.startsWith("/review") || pathname.startsWith("/unlock")) return null;
 
-  const isBefore = enabled.length === 0;
-  const isAfter = enabled.length === ALL_FEATURES.length;
+  // Named designs only show on the pages that have them, such as Home and Car insurance.
+  const designs = designsForPath(pathname);
+  const activeDesign = designs.find((item) => item.id === design);
+  const allOn = enabled.length === ALL_FEATURES.length;
+  const isBefore = !activeDesign && enabled.length === 0;
+  const isAfter = !activeDesign && allOn;
 
   const toggle = (id: FeatureId) =>
     setEnabled(enabled.includes(id) ? enabled.filter((item) => item !== id) : [...enabled, id]);
@@ -46,7 +50,7 @@ export function VariantToggle() {
           type="button"
           aria-pressed={isBefore}
           className={cn(SEGMENT, isBefore && "bg-[#e09a85] font-semibold text-[#1d1d1f]")}
-          onClick={() => setEnabled([])}
+          onClick={() => setVariant({ design: null, enabled: [] })}
         >
           Before
         </button>
@@ -54,15 +58,29 @@ export function VariantToggle() {
           type="button"
           aria-pressed={isAfter}
           className={cn(SEGMENT, isAfter && "bg-[#98af3a] font-semibold text-[#293021]")}
-          onClick={() => setEnabled(ALL_FEATURES)}
+          onClick={() => setVariant({ design: null, enabled: ALL_FEATURES })}
         >
           After
         </button>
+        {designs.map((item) => {
+          const active = activeDesign?.id === item.id && allOn;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={active}
+              className={cn(SEGMENT, active && "bg-[#8fb8de] font-semibold text-[#1d1d1f]")}
+              onClick={() => setVariant({ design: item.id, enabled: ALL_FEATURES })}
+            >
+              {item.label}
+            </button>
+          );
+        })}
         <button
           type="button"
           aria-expanded={open}
           aria-label="Choose individual changes"
-          className={cn(SEGMENT, !isBefore && !isAfter && "bg-white text-black")}
+          className={cn(SEGMENT, !isBefore && !isAfter && !(activeDesign && allOn) && "bg-white text-black")}
           onClick={() => setOpen(!open)}
         >
           {open ? "Close" : "Pick"}

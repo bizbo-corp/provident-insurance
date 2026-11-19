@@ -1,15 +1,26 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import { serialiseVariant, VARIANT_COOKIE, type FeatureId } from "@/lib/variants";
+import {
+  ALL_FEATURES,
+  serialiseVariant,
+  VARIANT_COOKIE,
+  type DesignId,
+  type DesignPage,
+  type FeatureId,
+  type VariantState,
+} from "@/lib/variants";
 
-type VariantContextValue = {
-  enabled: FeatureId[];
+type VariantContextValue = VariantState & {
+  setVariant: (state: VariantState) => void;
+  /** Changes features only and keeps the current design. */
   setEnabled: (features: FeatureId[]) => void;
 };
 
 const VariantContext = createContext<VariantContextValue>({
-  enabled: [],
+  design: null,
+  enabled: ALL_FEATURES,
+  setVariant: () => {},
   setEnabled: () => {},
 });
 
@@ -17,21 +28,29 @@ export function VariantProvider({
   initial,
   children,
 }: {
-  initial: FeatureId[];
+  initial: VariantState;
   children: React.ReactNode;
 }) {
-  const [enabled, setEnabledState] = useState(initial);
+  const [state, setState] = useState(initial);
 
-  const setEnabled = useCallback((features: FeatureId[]) => {
-    setEnabledState(features);
-    document.cookie = `${VARIANT_COOKIE}=${serialiseVariant(features)}; path=/; samesite=lax`;
+  const setVariant = useCallback((next: VariantState) => {
+    setState(next);
+    document.cookie = `${VARIANT_COOKIE}=${serialiseVariant(next)}; path=/; samesite=lax`;
     // Drop any ?v= from the address bar so a refresh keeps this choice.
     const url = new URL(window.location.href);
     url.searchParams.delete("v");
     window.history.replaceState(window.history.state, "", url);
   }, []);
 
-  const value = useMemo(() => ({ enabled, setEnabled }), [enabled, setEnabled]);
+  const setEnabled = useCallback(
+    (enabled: FeatureId[]) => setVariant({ design: state.design, enabled }),
+    [setVariant, state.design],
+  );
+
+  const value = useMemo(
+    () => ({ ...state, setVariant, setEnabled }),
+    [state, setVariant, setEnabled],
+  );
   return <VariantContext.Provider value={value}>{children}</VariantContext.Provider>;
 }
 
@@ -42,6 +61,11 @@ export function useVariants() {
 /** True when this change is switched on. Everything defaults to the live baseline. */
 export function useFeature(id: FeatureId) {
   return useContext(VariantContext).enabled.includes(id);
+}
+
+/** The named design that's switched on, or null for plain before/after. */
+export function useDesign() {
+  return useContext(VariantContext).design;
 }
 
 /** Renders `children` only in the after state, or `before` otherwise. */
@@ -55,4 +79,21 @@ export function Feature({
   children: React.ReactNode;
 }) {
   return <>{useFeature(id) ? children : before}</>;
+}
+
+/**
+ * Shows a page's named design when one is switched on, or `children` (the
+ * before/after page) otherwise. `page` is only there to keep the call site
+ * readable and tied to `DESIGN_PAGES`.
+ */
+export function PageDesigns({
+  designs,
+  children,
+}: {
+  page: DesignPage;
+  designs: Partial<Record<DesignId, React.ReactNode>>;
+  children: React.ReactNode;
+}) {
+  const design = useDesign();
+  return <>{(design && designs[design]) ?? children}</>;
 }

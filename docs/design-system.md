@@ -35,6 +35,17 @@ Live is two products with separate themes, so tokens are kept apart.
 - When a change is approved, it becomes baseline only once it's on the live site. Remove its switch at that point.
 - Tokens listed under "after only" in `globals.css` must not appear in baseline markup.
 
+### Named designs (C and on)
+
+The home page and car insurance page can also show whole alternative designs, picked from the same floating switch (Before, After, C, Pick). The extra buttons only appear on pages that have that design.
+
+- Designs are listed in `DESIGNS` in `lib/variants.ts`, with the pages each one covers.
+- Each page's designs live in `components/designs/<page>/`. `base.tsx` is before and after, `c.tsx` is design C. The page file only fetches data and picks one with `<PageDesigns>`.
+- A named design runs with every feature on, so shared sections such as the hero show their "after" state.
+- Share a design with `?v=c`.
+- To add design D: add `{ id: "d", label: "D", pages: ["home", "car"] }` to `DESIGNS`, copy `c.tsx` to `d.tsx` in each page folder, rename the component, and add `d: <HomeDesignD reviews={reviews} />` to that page's `designs` map.
+- Never edit `base.tsx` to suit a named design. If a design needs a shared section to look different, give that section a prop.
+
 ## Tokens
 
 | Token | Value | Use |
