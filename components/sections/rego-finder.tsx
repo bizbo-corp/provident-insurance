@@ -135,9 +135,15 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             {regoFinder.label}
           </label>
         )}
-        <div className={cn("flex gap-2", onRed ? "mt-2" : "mt-3")}>
+        <div className={cn("flex gap-2", onRed ? "mt-2 flex-col sm:flex-row" : "mt-3")}>
           {/* A number plate: white, dotted corners, big spaced letters. */}
-          <div className="relative h-14 flex-1 rounded-lg border-2 border-dark-grey/40 bg-white">
+          {/* Sized for a plate of up to 7 characters. On red it gets a solid black edge so it stands out. */}
+          <div
+            className={cn(
+              "relative rounded-lg bg-white",
+              onRed ? "h-16 w-full shrink-0 border-[3px] border-black sm:w-[13.5rem]" : "h-14 flex-1 border-2 border-dark-grey/40",
+            )}
+          >
             {["top-2 left-2", "top-2 right-2", "bottom-2 left-2", "right-2 bottom-2"].map((spot) => (
               <span key={spot} aria-hidden="true" className={cn("absolute size-1.5 rounded-full bg-dark-grey/30", spot)} />
             ))}
@@ -154,14 +160,20 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                 setFound(false);
                 setHint(false);
               }}
-              className="size-full bg-transparent text-center text-3xl font-bold tracking-[0.2em] text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25"
+              className={cn(
+                "size-full bg-transparent text-center font-bold text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25",
+                onRed ? "text-4xl tracking-wide" : "text-3xl tracking-[0.2em]",
+              )}
             />
           </div>
           <button
             type="submit"
-            className="h-14 shrink-0 rounded-lg bg-black px-6 font-bold text-white hover:opacity-80"
+            className={cn(
+              "shrink-0 rounded-lg bg-black font-bold text-white hover:opacity-80",
+              onRed ? "h-16 px-6 text-lg whitespace-nowrap sm:flex-1" : "h-14 px-6",
+            )}
           >
-            {regoFinder.findLabel}
+            {onRed ? regoFinder.onRedFindLabel : regoFinder.findLabel}
           </button>
         </div>
       </form>
