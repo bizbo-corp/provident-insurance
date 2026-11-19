@@ -137,11 +137,11 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
         )}
         <div className={cn("flex gap-2", onRed ? "mt-2 flex-col sm:flex-row" : "mt-3")}>
           {/* A number plate: white, dotted corners, big spaced letters. */}
-          {/* Sized for a plate of up to 7 characters. On red it gets a solid black edge so it stands out. */}
+          {/* On red the plate takes most of the row, with a solid black edge so it stands out. */}
           <div
             className={cn(
               "relative rounded-lg bg-white",
-              onRed ? "h-16 w-full shrink-0 border-[3px] border-black sm:w-[13.5rem]" : "h-14 flex-1 border-2 border-dark-grey/40",
+              onRed ? "h-16 w-full border-[3px] border-black sm:flex-1" : "h-14 flex-1 border-2 border-dark-grey/40",
             )}
           >
             {["top-2 left-2", "top-2 right-2", "bottom-2 left-2", "right-2 bottom-2"].map((spot) => (
@@ -162,7 +162,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               }}
               className={cn(
                 "size-full bg-transparent text-center font-bold text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25",
-                onRed ? "font-plate text-[2.6rem] tracking-wide" : "text-3xl tracking-[0.2em]",
+                onRed ? "text-4xl tracking-wide" : "text-3xl tracking-[0.2em]",
               )}
             />
           </div>
@@ -170,7 +170,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             type="submit"
             className={cn(
               "shrink-0 rounded-lg bg-black font-bold text-white hover:opacity-80",
-              onRed ? "h-16 px-6 text-lg whitespace-nowrap sm:flex-1" : "h-14 px-6",
+              onRed ? "h-16 px-6 text-xl sm:w-24" : "h-14 px-6",
             )}
           >
             {onRed ? regoFinder.onRedFindLabel : regoFinder.findLabel}

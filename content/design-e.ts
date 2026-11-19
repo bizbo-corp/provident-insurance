@@ -3,10 +3,10 @@ import { homeProducts } from "@/content/home";
 /** Copy for design E only. New copy, not on the live site, except the product blurbs. */
 export const regoFinder = {
   label: "Enter your car's registration number",
-  onRedHeading: "Get a quote",
+  onRedHeading: "Got a minute? Get a quote",
   placeholder: "MYREGO",
   findLabel: "Search",
-  onRedFindLabel: "Get a quote",
+  onRedFindLabel: "Go",
   hintLabel: "Enter your rego, up to 6 letters and numbers.",
   /** Stands in for the live registration lookup, which we can't call locally. Matches the quote form's sample. */
   sampleVehicle: { title: "2019 Toyota Highlander", detail: "GSU55R GXL Wagon 7st 5dr Spts Auto 8sp 4x4 3.5i" },
