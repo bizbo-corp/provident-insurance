@@ -5,7 +5,7 @@ import { GoogleReviews } from "@/components/sections/google-reviews";
 import { HelpStrip } from "@/components/sections/help-strip";
 import { Hero } from "@/components/sections/hero";
 import { IconCardGrid } from "@/components/sections/icon-card-grid";
-import { PromoBanner, PromoStrip } from "@/components/sections/promo-banner";
+import { PromoBanner } from "@/components/sections/promo-banner";
 import { TwoColumnBlock } from "@/components/sections/two-column-block";
 import { ClaimDialog } from "@/components/sections/claim-dialog";
 import { QuoteDialogButton } from "@/components/sections/quote-dialog";
@@ -23,13 +23,12 @@ import {
 } from "@/content/car-insurance";
 import { carInsuranceFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
-import { carPromo, promoStrip, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
+import { carPromo, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
 /** Design E. As D, but "Get a quote" opens a quote modal with the rego finder and other insurance. The red panel holds the rego finder itself. */
 export function CarDesignE({ reviews }: DesignProps) {
   return (
     <>
-      <PromoStrip {...promoStrip} />
       <Hero
         hero={{ ...carHero, ...carHeroCopy, ctaLabel: designCHeroCta }}
         reviews={reviews}

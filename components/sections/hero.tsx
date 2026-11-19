@@ -52,7 +52,7 @@ export function Hero({
   const socialProof = useFeature("social-proof");
   const stack = panelPosition === "stack";
   return (
-    <div className={cn("relative", stack && "lg:flex lg:min-h-[max(760px,calc(100vw*680/1440))] lg:flex-col lg:justify-between")}>
+    <div className={cn("relative", stack && "lg:flex lg:min-h-[calc(100svh-var(--nav-height,97px))] lg:flex-col lg:justify-between")}>
       <Image
         src={hero.image}
         alt=""
@@ -74,7 +74,7 @@ export function Hero({
         )}
         style={panelPosition === "skyline" ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%`, "--hero-skyline-gap": `${SKYLINE_GAP}%` } as React.CSSProperties) : undefined}
       >
-        <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0", stack && "lg:pt-10")}>
+        <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0", stack && "lg:py-6")}>
           <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0")}>
             {hero.eyebrow ? (
               <>
@@ -107,10 +107,10 @@ export function Hero({
           <div
             className={cn(
               "lg:z-20",
-              stack ? "relative lg:pt-6" : "lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0",
+              stack ? "relative" : "lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0",
             )}
           >
-            <div className="lg:container lg:mx-auto lg:px-8 lg:pb-12 lg:*:pointer-events-auto">
+            <div className={cn("lg:container lg:mx-auto lg:px-8 lg:*:pointer-events-auto", stack ? "lg:pb-8" : "lg:pb-12")}>
               {reviewCard === "fade" ? (
                 <HeroReviewsPanel reviews={reviews ?? []} rating={rating ?? googleRating} quoteAction={reviewsQuoteAction} />
               ) : (
