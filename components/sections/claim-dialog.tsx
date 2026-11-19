@@ -73,7 +73,7 @@ export function ClaimDialog() {
           {step === "online" && (
             <>
               <Dialog.Description className="mt-3">{claimInfo.checklistIntro}</Dialog.Description>
-              <ul className="mt-3 list-inside list-disc space-y-1">
+              <ul className="mt-3 list-outside list-disc space-y-1 pl-5">
                 {claimInfo.checklist.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
