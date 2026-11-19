@@ -5,7 +5,6 @@ export const regoFinder = {
   label: "Enter your car's registration number",
   placeholder: "MYREGO",
   findLabel: "Find my car",
-  foundLabel: "Found:",
   /** Stands in for the live registration lookup, which we can't call locally. Matches the quote form's sample. */
   sampleVehicle: { title: "2019 Toyota Highlander", detail: "GSU55R GXL Wagon 7st 5dr Spts Auto 8sp 4x4 3.5i" },
   notYoursTitle: "Not your car?",

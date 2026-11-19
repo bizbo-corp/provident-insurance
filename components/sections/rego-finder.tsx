@@ -1,6 +1,6 @@
 "use client";
 
-import { Car, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -133,15 +133,9 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
 
       <div aria-live="polite">
         {found && (
-          <div className="mt-4 flex overflow-hidden rounded-card bg-white text-dark-grey shadow-md">
-            <div className="flex w-20 shrink-0 items-center justify-center bg-light-grey">
-              <Car className="size-9 text-dark-grey/60" aria-hidden="true" />
-            </div>
-            <div className="p-4">
-              <p className="text-sm">{regoFinder.foundLabel}</p>
-              <p className="text-lg leading-tight font-bold">{regoFinder.sampleVehicle.title}</p>
-              <p className="mt-1 text-sm text-dark-grey/70">{regoFinder.sampleVehicle.detail}</p>
-            </div>
+          <div className="mt-4 rounded-card bg-light-grey p-4 text-dark-grey">
+            <p className="text-lg leading-tight font-bold">{regoFinder.sampleVehicle.title}</p>
+            <p className="mt-1 text-sm text-dark-grey/70">{regoFinder.sampleVehicle.detail}</p>
           </div>
         )}
       </div>
