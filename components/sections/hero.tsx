@@ -52,7 +52,7 @@ export function Hero({
   const socialProof = useFeature("social-proof");
   const stack = panelPosition === "stack";
   return (
-    <div className={cn("relative", stack && "lg:flex lg:min-h-[760px] lg:flex-col lg:justify-between")}>
+    <div className={cn("relative", stack && "lg:flex lg:min-h-[max(760px,calc(100vw*680/1440))] lg:flex-col lg:justify-between")}>
       <Image
         src={hero.image}
         alt=""
@@ -69,7 +69,7 @@ export function Hero({
       <div
         className={cn(
           "relative w-full lg:z-20 lg:flex",
-          !stack && "lg:absolute lg:inset-0",
+          stack ? "lg:flex-1" : "lg:absolute lg:inset-0",
           panelPosition === "skyline" ? "lg:bottom-auto lg:h-[calc(var(--hero-skyline)-var(--hero-skyline-gap))] lg:min-h-fit lg:items-end" : "lg:items-center",
         )}
         style={panelPosition === "skyline" ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%`, "--hero-skyline-gap": `${SKYLINE_GAP}%` } as React.CSSProperties) : undefined}
