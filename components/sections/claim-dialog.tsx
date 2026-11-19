@@ -88,7 +88,20 @@ export function ClaimDialog() {
           )}
 
           {step === "glass" && (
-            <Dialog.Description className="mt-3">{claimInfo.glass.body}</Dialog.Description>
+            <>
+              <Dialog.Description className="mt-3">{claimInfo.glass.intro}</Dialog.Description>
+              <ol className="mt-4 space-y-3">
+                {claimInfo.glass.steps.map((item, index) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <span className="pt-0.5">{item}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-5 rounded-card bg-light-grey p-4 text-sm">{claimInfo.glass.dealerNote}</p>
+            </>
           )}
 
           <Dialog.Close
