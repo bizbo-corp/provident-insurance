@@ -13,7 +13,7 @@ import {
   QuoteField,
   QuoteStepActions,
 } from "@/components/quote/quote-question";
-import { useFeature } from "@/components/variants/variant-provider";
+import { useDesign, useFeature } from "@/components/variants/variant-provider";
 import { nextQuoteStep, quoteStep, quoteStepHref } from "@/lib/quote-flow";
 
 type YesNo = "yes" | "no" | null;
@@ -64,6 +64,8 @@ function PlateDots() {
 export default function QuoteCarPage() {
   const router = useRouter();
   const hierarchy = useFeature("button-hierarchy");
+  // Design E shows one way of finding the car at a time (rego, or year and make), with a link between them.
+  const oneWay = useDesign() === "e";
 
   const [rego, setRego] = useState("");
   const [vehicle, setVehicle] = useState<typeof SAMPLE_VEHICLE | null>(null);
@@ -132,62 +134,92 @@ export default function QuoteCarPage() {
         Let&rsquo;s get you a car insurance quote
       </h2>
 
-      <Question done={answers[0]} title="Enter your car registration number" isLast={isLast(0)}>
+      <Question
+        done={answers[0]}
+        title={oneWay && manual ? "Enter your car's details" : "Enter your car registration number"}
+        isLast={isLast(0)}
+      >
         <HelpLink />
-        <p>If you don&apos;t know your registration number, just leave it blank for now.</p>
-
-        <div className="relative h-14 w-[310px] max-w-full rounded-lg border border-black/30">
-          <PlateDots />
-          <input
-            aria-label="Registration number"
-            value={rego}
-            maxLength={6}
-            autoComplete="off"
-            placeholder="M Y R E G O"
-            onChange={(event) => {
-              setRego(event.target.value.toUpperCase());
-              setVehicle(null);
-            }}
-            className="size-full bg-transparent text-center text-4xl uppercase outline-none placeholder:text-black/25"
-          />
-        </div>
-
-        <div>
-          {vehicle ? (
-            <QuoteButton variant="outline" onClick={() => setVehicle(null)}>
-              Search again
-            </QuoteButton>
-          ) : (
-            <QuoteButton
-              variant={hierarchy ? "dark-wide" : "outline"}
-              disabled={!REGO_PATTERN.test(rego)}
-              onClick={() => setVehicle(SAMPLE_VEHICLE)}
-            >
-              Find my Car
-            </QuoteButton>
-          )}
-        </div>
-
-        {vehicle && (
-          <div className={hierarchy ? "space-y-4 rounded-lg bg-light-grey p-4" : "space-y-4"} aria-live="polite">
-            <p className="text-lg font-bold">{vehicle.year}</p>
-            <p><strong>Model:</strong> {vehicle.model}</p>
-          </div>
-        )}
-
-        {manual ? (
+        {oneWay && manual ? (
           <div className="space-y-4">
-            <p>Or enter your car&apos;s details:</p>
             <QuoteField label="Year" value={year} onChange={(e) => setYear(e.target.value)} />
             <QuoteField label="Make" value={make} onChange={(e) => setMake(e.target.value)} />
+            <p>
+              Know your registration number?{" "}
+              <button type="button" className="text-quote-muted underline" onClick={() => setManual(false)}>
+                Search by rego
+              </button>
+            </p>
           </div>
         ) : (
-          <p>
-            Or{" "}
-            <button type="button" className="text-quote-muted underline" onClick={() => setManual(true)}>
-              enter your car&apos;s details
-            </button>
-          </p>
+          <>
+            <p>If you don&apos;t know your registration number, just leave it blank for now.</p>
+
+            <div className="relative h-14 w-[310px] max-w-full rounded-lg border border-black/30">
+              <PlateDots />
+              <input
+                aria-label="Registration number"
+                value={rego}
+                maxLength={6}
+                autoComplete="off"
+                placeholder="M Y R E G O"
+                onChange={(event) => {
+                  setRego(event.target.value.toUpperCase());
+                  setVehicle(null);
+                }}
+                className="size-full bg-transparent text-center text-4xl uppercase outline-none placeholder:text-black/25"
+              />
+            </div>
+
+            <div>
+              {vehicle ? (
+                <QuoteButton variant="outline" onClick={() => setVehicle(null)}>
+                  Search again
+                </QuoteButton>
+              ) : (
+                <QuoteButton
+                  variant={hierarchy ? "dark-wide" : "outline"}
+                  disabled={!REGO_PATTERN.test(rego)}
+                  onClick={() => setVehicle(SAMPLE_VEHICLE)}
+                >
+                  Find my Car
+                </QuoteButton>
+              )}
+            </div>
+
+            {vehicle && (
+              <div className={hierarchy ? "space-y-4 rounded-lg bg-light-grey p-4" : "space-y-4"} aria-live="polite">
+                <p className="text-lg font-bold">{vehicle.year}</p>
+                <p><strong>Model:</strong> {vehicle.model}</p>
+              </div>
+            )}
+
+            {oneWay ? (
+              <p>
+                Don&apos;t know your registration number?{" "}
+                <button type="button" className="text-quote-muted underline" onClick={() => setManual(true)}>
+                  Enter your car&apos;s details
+                </button>
+              </p>
+            ) : (
+              <>
+                {manual ? (
+                  <div className="space-y-4">
+                    <p>Or enter your car&apos;s details:</p>
+                    <QuoteField label="Year" value={year} onChange={(e) => setYear(e.target.value)} />
+                    <QuoteField label="Make" value={make} onChange={(e) => setMake(e.target.value)} />
+                  </div>
+                ) : (
+                  <p>
+                    Or{" "}
+                    <button type="button" className="text-quote-muted underline" onClick={() => setManual(true)}>
+                      enter your car&apos;s details
+                    </button>
+                  </p>
+                )}
+              </>
+            )}
+          </>
         )}
       </Question>
 
