@@ -20,12 +20,12 @@ import { carInsuranceFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
 import { carPromo, promoStrip, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
-/** Design C. Starts as a copy of "after": change freely, it touches no other design. */
+/** Design C. As "after", but the hero card shows only the Google rating, with no scrolling testimonials. */
 export function CarDesignC({ reviews }: DesignProps) {
   return (
     <>
       <PromoStrip {...promoStrip} />
-      <Hero hero={carHero} reviews={reviews} rating={googleRating} />
+      <Hero hero={carHero} reviews={reviews} rating={googleRating} reviewCard="rating" />
       <PromoBanner promo={carPromo} />
       <IconCardGrid title={coverLevelsIntro.title} intro={coverLevelsIntro.body} cards={coverLevels} />
       <CoverComparison />

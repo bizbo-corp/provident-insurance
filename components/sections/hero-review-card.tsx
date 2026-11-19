@@ -98,6 +98,42 @@ export function HeroReviewFooter({ review }: { review: GoogleReview }) {
   );
 }
 
+/** The overall Google rating: score, stars and the link out to Google. */
+function HeroRatingLink({ rating, className }: { rating: GoogleRating; className?: string }) {
+  return (
+    <a
+      href={rating.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn("flex items-center gap-3 px-4 py-3 no-underline hover:opacity-100 lg:px-8", className)}
+    >
+      <span className="text-2xl leading-none font-bold text-dark-grey">
+        {rating.score.toFixed(1)}
+      </span>
+      <span className="flex flex-col gap-1">
+        <Stars score={rating.score} className="text-base" />
+        <span className="flex items-center gap-1.5 text-xs text-dark-grey">
+          <GoogleMark className="size-3.5" />
+          <span className="underline underline-offset-4">
+            Average from over {rating.count.toLocaleString("en-NZ")} Google
+            reviews
+          </span>
+        </span>
+      </span>
+      <span className="sr-only">(opens Google in a new tab)</span>
+    </a>
+  );
+}
+
+/** The Google rating on its own, with no scrolling testimonials. Same card and width as HeroReviewCard. */
+export function HeroRatingCard({ rating = googleRating }: { rating?: GoogleRating }) {
+  return (
+    <div className="mx-4 my-4 overflow-hidden rounded-card bg-white shadow-md lg:mx-0 lg:my-0 lg:w-[384px]">
+      <HeroRatingLink rating={rating} className="lg:py-4" />
+    </div>
+  );
+}
+
 export function HeroReviewCard({
   reviews = homeReviews,
   rating = googleRating,
@@ -205,27 +241,7 @@ export function HeroReviewCard({
         </div>
 
         {/* The overall Google rating, combined into the card under a hairline. */}
-        <a
-          href={rating.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-3 border-t border-lighter-grey px-4 py-3 no-underline hover:opacity-100 lg:px-8"
-        >
-          <span className="text-2xl leading-none font-bold text-dark-grey">
-            {rating.score.toFixed(1)}
-          </span>
-          <span className="flex flex-col gap-1">
-            <Stars score={rating.score} className="text-base" />
-            <span className="flex items-center gap-1.5 text-xs text-dark-grey">
-              <GoogleMark className="size-3.5" />
-              <span className="underline underline-offset-4">
-                Average from over {rating.count.toLocaleString("en-NZ")} Google
-                reviews
-              </span>
-            </span>
-          </span>
-          <span className="sr-only">(opens Google in a new tab)</span>
-        </a>
+        <HeroRatingLink rating={rating} className="border-t border-lighter-grey" />
       </div>
 
       {/* Dots sit under the card: the current review in red, the rest white. On phones the card sits on white, so the white dots get a grey ring. */}

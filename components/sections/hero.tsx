@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { HeroReviewCard } from "@/components/sections/hero-review-card";
+import { HeroRatingCard, HeroReviewCard } from "@/components/sections/hero-review-card";
 import { Button } from "@/components/ui/button";
 import { Feature, useFeature } from "@/components/variants/variant-provider";
 import type { GoogleRating, GoogleReview, Hero as HeroData } from "@/content/types";
@@ -12,11 +12,14 @@ export function Hero({
   hero,
   reviews,
   rating,
+  reviewCard = "carousel",
 }: {
   hero: HeroData;
   /** The page's Google reviews for the "after" review card under the hero. */
   reviews?: GoogleReview[];
   rating?: GoogleRating;
+  /** What the "after" card under the hero shows: scrolling reviews with the rating, or the rating alone. */
+  reviewCard?: "carousel" | "rating";
 }) {
   const socialProof = useFeature("social-proof");
   return (
@@ -41,10 +44,16 @@ export function Hero({
               </Button>
             </div>
           </div>
-          {reviews?.length !== 0 && (
+          {reviewCard === "rating" ? (
             <Feature id="social-proof">
-              <HeroReviewCard reviews={reviews} rating={rating} />
+              <HeroRatingCard rating={rating} />
             </Feature>
+          ) : (
+            reviews?.length !== 0 && (
+              <Feature id="social-proof">
+                <HeroReviewCard reviews={reviews} rating={rating} />
+              </Feature>
+            )
           )}
         </div>
       </div>

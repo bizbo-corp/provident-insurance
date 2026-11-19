@@ -11,11 +11,11 @@ import { googleRating } from "@/content/google-reviews";
 import { homeHero, homeProducts } from "@/content/home";
 import { homePromo, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
-/** Design C. Starts as a copy of "after": change freely, it touches no other design. */
+/** Design C. As "after", but the hero card shows only the Google rating, with no scrolling testimonials. */
 export function HomeDesignC({ reviews }: DesignProps) {
   return (
     <>
-      <Hero hero={homeHero} reviews={reviews} rating={googleRating} />
+      <Hero hero={homeHero} reviews={reviews} rating={googleRating} reviewCard="rating" />
       <PromoBanner promo={homePromo} />
       <ProductCards title="How we can help." products={homeProducts} />
       <IconCardGrid title="Why choose us" intro={whyChooseUsIntro} cards={whyChooseUs} />
