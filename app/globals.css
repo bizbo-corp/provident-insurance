@@ -13,6 +13,8 @@
 
   --font-sans: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
+  /* Design E only: number plate lettering. NZ plates use a condensed DIN-style face; these are installed system fonts, so no download. */
+  --font-plate: "DIN Condensed", "DIN Alternate", "Bahnschrift SemiCondensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", sans-serif;
 
   /* Marketing site palette */
   --color-primary-dark: #bb000e;

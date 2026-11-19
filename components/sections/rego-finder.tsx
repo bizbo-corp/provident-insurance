@@ -145,7 +145,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             )}
           >
             {["top-2 left-2", "top-2 right-2", "bottom-2 left-2", "right-2 bottom-2"].map((spot) => (
-              <span key={spot} aria-hidden="true" className={cn("absolute size-1.5 rounded-full bg-dark-grey/30", spot)} />
+              <span key={spot} aria-hidden="true" className={cn("absolute size-1.5 rounded-full", onRed ? "bg-black" : "bg-dark-grey/30", spot)} />
             ))}
             <input
               id={`rego-${tone}`}
@@ -162,7 +162,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               }}
               className={cn(
                 "size-full bg-transparent text-center font-bold text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25",
-                onRed ? "text-4xl tracking-wide" : "text-3xl tracking-[0.2em]",
+                onRed ? "font-plate text-[2.6rem] tracking-wide" : "text-3xl tracking-[0.2em]",
               )}
             />
           </div>
