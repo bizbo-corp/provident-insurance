@@ -89,11 +89,11 @@ export function Hero({
           )}
         </div>
       </div>
-      {/* The rating alone is pinned to the foot of the image on desktop, and follows the panel on phones. */}
+      {/* The review cards are pinned to the foot of the image on desktop, and follow the panel on phones. The full-width strip lets clicks through to the panel; only the cards catch them. */}
       {reviewCard !== "carousel" && (
         <Feature id="social-proof">
-          <div className="lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-20">
-            <div className={cn("lg:container lg:mx-auto lg:px-8 lg:pb-12", reviewsAlign === "right" && "lg:flex lg:justify-end")}>
+          <div className="lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-20">
+            <div className={cn("lg:container lg:mx-auto lg:px-8 lg:pb-12 lg:*:pointer-events-auto", reviewsAlign === "right" && "lg:flex lg:justify-end")}>
               {reviewCard === "fade" ? (
                 <HeroReviewsPanel reviews={reviews ?? []} rating={rating ?? googleRating} quoteAction={reviewsQuoteAction} />
               ) : (

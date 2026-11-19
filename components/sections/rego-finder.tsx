@@ -3,11 +3,15 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Combobox } from "@/components/ui/combobox";
 import { regoFinder } from "@/content/design-e";
 import { QUOTE_HREF } from "@/content/site";
+import { BODY_TYPES, VEHICLE_MAKES, VEHICLE_MODELS } from "@/content/vehicles";
 import { cn } from "@/lib/utils";
 
 const REGO_PATTERN = /^[A-Z0-9]{1,6}$/;
+const FIELD =
+  "h-12 w-full rounded-lg border-2 border-dark-grey/40 bg-white px-3 text-dark-grey outline-none placeholder:text-dark-grey/30 focus:border-dark-grey";
 
 /**
  * Design E: the quote form's first question, brought forward. Finding a car shows
@@ -19,10 +23,12 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
   const [rego, setRego] = useState("");
   const [found, setFound] = useState(false);
   const [manual, setManual] = useState(false);
-  const [car, setCar] = useState({ year: "", make: "", model: "" });
+  const [car, setCar] = useState({ year: "", make: "", model: "", body: "" });
   const onRed = tone === "onRed";
   const valid = REGO_PATTERN.test(rego);
-  const manualValid = /^(19|20)\d{2}$/.test(car.year) && car.make.trim() !== "";
+  const manualValid = /^(19|20)\d{2}$/.test(car.year) && car.make.trim() !== "" && car.model.trim() !== "";
+  // Models follow the chosen make, as on the live quote app.
+  const models = VEHICLE_MODELS[car.make] ?? [];
   const text = onRed ? "text-white" : "text-dark-grey";
 
   const [hint, setHint] = useState(false);
@@ -46,31 +52,53 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
         onSubmit={(event) => {
           event.preventDefault();
           if (manualValid)
-            toQuote({ year: car.year, make: [car.make, car.model].map((part) => part.trim()).filter(Boolean).join(" ") });
+            toQuote({ year: car.year, make: car.make.trim(), model: car.model.trim(), body: car.body.trim() });
         }}
       >
         <p className={cn("font-bold", onRed ? "text-sm text-white" : "text-dark-grey")}>{regoFinder.manualTitle}</p>
-        <div className="mt-2 grid grid-cols-[5.5rem_1fr_1fr] gap-2">
-          {(
-            [
-              ["year", regoFinder.yearLabel, "numeric"],
-              ["make", regoFinder.makeLabel, "text"],
-              ["model", regoFinder.modelLabel, "text"],
-            ] as const
-          ).map(([key, label, mode]) => (
-            <label key={key} className="block">
-              <span className={cn("text-xs", text)}>{label}</span>
-              <input
-                value={car[key]}
-                inputMode={mode}
-                maxLength={key === "year" ? 4 : 40}
-                autoComplete="off"
-                placeholder={regoFinder.placeholders[key]}
-                onChange={(event) => setCar({ ...car, [key]: event.target.value })}
-                className="mt-1 h-12 w-full rounded-lg border-2 border-dark-grey/40 bg-white px-3 text-dark-grey outline-none placeholder:text-dark-grey/30 focus:border-dark-grey"
-              />
-            </label>
-          ))}
+        <div className="mt-2 grid grid-cols-[6rem_1fr] gap-2">
+          <label className="block">
+            <span className={cn("block text-xs", text)}>{regoFinder.yearLabel}</span>
+            <input
+              value={car.year}
+              inputMode="numeric"
+              maxLength={4}
+              autoComplete="off"
+              placeholder={regoFinder.placeholders.year}
+              onChange={(event) => setCar({ ...car, year: event.target.value.replace(/\D/g, "") })}
+              className={cn(FIELD, "mt-1")}
+            />
+          </label>
+          <Combobox
+            label={regoFinder.makeLabel}
+            value={car.make}
+            onChange={(make) => setCar({ ...car, make, model: make === car.make ? car.model : "" })}
+            options={VEHICLE_MAKES}
+            placeholder={regoFinder.placeholders.make}
+            labelClassName={cn("text-xs", text)}
+            inputClassName={FIELD}
+          />
+        </div>
+        <div className="mt-2 space-y-2">
+          <Combobox
+            label={regoFinder.modelLabel}
+            value={car.model}
+            onChange={(model) => setCar({ ...car, model })}
+            options={models}
+            disabled={models.length === 0}
+            placeholder={models.length ? regoFinder.placeholders.model : regoFinder.chooseMakeFirst}
+            labelClassName={cn("text-xs", text)}
+            inputClassName={FIELD}
+          />
+          <Combobox
+            label={regoFinder.bodyLabel}
+            value={car.body}
+            onChange={(body) => setCar({ ...car, body })}
+            options={BODY_TYPES}
+            placeholder={regoFinder.placeholders.body}
+            labelClassName={cn("text-xs", text)}
+            inputClassName={FIELD}
+          />
         </div>
         <Button
           type="submit"

@@ -13,7 +13,10 @@ import {
   QuoteField,
   QuoteStepActions,
 } from "@/components/quote/quote-question";
+import { Combobox } from "@/components/ui/combobox";
 import { useDesign, useFeature } from "@/components/variants/variant-provider";
+import { BODY_TYPES, VEHICLE_MAKES, VEHICLE_MODELS } from "@/content/vehicles";
+import { cn } from "@/lib/utils";
 import { nextQuoteStep, quoteStep, quoteStepHref } from "@/lib/quote-flow";
 
 type YesNo = "yes" | "no" | null;
@@ -72,6 +75,8 @@ export default function QuoteCarPage() {
   const [manual, setManual] = useState(false);
   const [year, setYear] = useState("");
   const [make, setMake] = useState("");
+  const [model, setModel] = useState("");
+  const [body, setBody] = useState("");
   const [usage, setUsage] = useState<(typeof USAGE)[number]["value"] | null>(null);
   const [owesMoney, setOwesMoney] = useState<YesNo>(null);
   const [modified, setModified] = useState<YesNo>(null);
@@ -94,6 +99,8 @@ export default function QuoteCarPage() {
       setManual(true);
       setYear(params.get("year") ?? "");
       setMake(params.get("make") ?? "");
+      setModel(params.get("model") ?? "");
+      setBody(params.get("body") ?? "");
     }
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
@@ -143,7 +150,35 @@ export default function QuoteCarPage() {
         {oneWay && manual ? (
           <div className="space-y-4">
             <QuoteField label="Year" value={year} onChange={(e) => setYear(e.target.value)} />
-            <QuoteField label="Make" value={make} onChange={(e) => setMake(e.target.value)} />
+            <Combobox
+              label="Make"
+              value={make}
+              onChange={(value) => {
+                if (value !== make) setModel("");
+                setMake(value);
+              }}
+              options={VEHICLE_MAKES}
+              labelClassName="text-sm font-bold"
+              inputClassName={cn(QUOTE_FIELD, "text-base")}
+            />
+            <Combobox
+              label="Model"
+              value={model}
+              onChange={setModel}
+              options={VEHICLE_MODELS[make] ?? []}
+              disabled={!VEHICLE_MODELS[make]}
+              placeholder={VEHICLE_MODELS[make] ? undefined : "Choose a make first"}
+              labelClassName="text-sm font-bold"
+              inputClassName={cn(QUOTE_FIELD, "text-base")}
+            />
+            <Combobox
+              label="Body type"
+              value={body}
+              onChange={setBody}
+              options={BODY_TYPES}
+              labelClassName="text-sm font-bold"
+              inputClassName={cn(QUOTE_FIELD, "text-base")}
+            />
             <p>
               Know your registration number?{" "}
               <button type="button" className="text-quote-muted underline" onClick={() => setManual(false)}>
