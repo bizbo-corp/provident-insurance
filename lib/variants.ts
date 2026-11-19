@@ -32,6 +32,7 @@ export type DesignPage = keyof typeof DESIGN_PAGES;
 export const DESIGNS = [
   { id: "c", label: "C", pages: ["home", "car"] },
   { id: "d", label: "D", pages: ["home", "car"] },
+  { id: "e", label: "E", pages: ["home", "car"] },
 ] as const satisfies readonly { id: string; label: string; pages: readonly DesignPage[] }[];
 
 export type DesignId = (typeof DESIGNS)[number]["id"];

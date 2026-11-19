@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useReportAnswers } from "@/lib/quote-progress";
 import {
   ChoiceGroup,
@@ -78,6 +78,15 @@ export default function QuoteCarPage() {
   const [addressSearch, setAddressSearch] = useState("");
   const [address, setAddress] = useState(EMPTY_ADDRESS);
   const [parking, setParking] = useState<(typeof PARKING)[number]["value"] | null>(null);
+
+  // Design E's rego finder hands over ?rego=, so the car is already found on arrival.
+  useEffect(() => {
+    const handed = new URLSearchParams(window.location.search).get("rego")?.toUpperCase() ?? "";
+    if (!REGO_PATTERN.test(handed)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the address once, after hydration
+    setRego(handed);
+    setVehicle(SAMPLE_VEHICLE);
+  }, []);
 
   const carKnown = vehicle !== null || (manual && year !== "" && make !== "");
 

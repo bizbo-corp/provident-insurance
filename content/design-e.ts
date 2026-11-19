@@ -1,0 +1,29 @@
+import { homeProducts } from "@/content/home";
+
+/** Copy for design E only. New copy, not on the live site, except the product blurbs. */
+export const regoFinder = {
+  label: "Enter your car's registration number",
+  placeholder: "MYREGO",
+  findLabel: "Find my car",
+  foundLabel: "Found:",
+  /** Stands in for the live registration lookup, which we can't call locally. Matches the quote form's sample. */
+  sampleVehicle: { title: "2019 Toyota Highlander", detail: "GSU55R GXL Wagon 7st 5dr Spts Auto 8sp 4x4 3.5i" },
+  notYoursTitle: "Not your car?",
+  searchAgainLabel: "Search again",
+  manualLabel: "enter your car's details",
+  noRegoLabel: "Don't know your rego?",
+  noRegoLink: "Start without it",
+  nextLabel: "Next",
+};
+
+export const quoteDialog = {
+  title: "Get a quote",
+  buttonLabel: "Get a quote",
+  carTab: "Car insurance",
+  otherTab: "Other insurance",
+  otherIntro: "Looking to protect something else? Find out more about our other cover.",
+  moreLabel: "Find out more",
+  closeLabel: "Close",
+  /** Everything except car insurance, with the live site's own blurbs. */
+  otherProducts: homeProducts.slice(1),
+};

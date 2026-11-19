@@ -19,15 +19,22 @@ const TITLES: Record<Step, string> = {
  * lodging online, a windscreen or glass claim, and calling. Choosing online or
  * glass swaps in a second step with what to have ready, or the glass process.
  */
-export function ClaimDialog() {
+export function ClaimDialog({ trigger = "ghost" }: { trigger?: "ghost" | "link" }) {
   const [step, setStep] = useState<Step>("choose");
 
   return (
     <Dialog.Root onOpenChange={(open) => !open && setStep("choose")}>
       <Dialog.Trigger asChild>
-        <Button variant="ghostWhite" size="wide" className="mt-3 sm:mt-0">
-          {claimInfo.buttonLabel}
-        </Button>
+        {trigger === "link" ? (
+          // Design E's car page: a quiet text link, so the rego finder stays the one action.
+          <button type="button" className="text-sm text-white underline underline-offset-4">
+            {claimInfo.linkLabel}
+          </button>
+        ) : (
+          <Button variant="ghostWhite" size="wide" className="mt-3 sm:mt-0">
+            {claimInfo.buttonLabel}
+          </Button>
+        )}
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-100 bg-black/50" />

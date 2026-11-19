@@ -22,6 +22,9 @@ export function Hero({
   reviewCard = "carousel",
   secondaryAction,
   panelPosition = "centre",
+  cta,
+  reviewsQuoteAction,
+  reviewsAlign = "left",
 }: {
   hero: HeroData;
   /** The page's Google reviews for the "after" review card under the hero. */
@@ -40,6 +43,12 @@ export function Hero({
    * the top), so it reads above centre on every width. Phones stack as usual.
    */
   panelPosition?: "centre" | "skyline";
+  /** Replaces the default quote button, such as design E's quote modal or rego finder. */
+  cta?: React.ReactNode;
+  /** Replaces the "Get a quote" link in design D's reviews modal. */
+  reviewsQuoteAction?: React.ReactNode;
+  /** Desktop only: which side the pinned review cards sit, so a tall panel never runs into them. */
+  reviewsAlign?: "left" | "right";
 }) {
   const socialProof = useFeature("social-proof");
   return (
@@ -65,9 +74,11 @@ export function Hero({
             <h1 className="text-2xl font-bold text-white md:text-5xl">{hero.title}</h1>
             <div className="mt-4 whitespace-pre-wrap text-white">{hero.subtitle}</div>
             <div className="mt-8">
-              <Button asChild variant="white" size="wide" className="sm:mr-2">
-                <Link href={hero.ctaHref}>{hero.ctaLabel}</Link>
-              </Button>
+              {cta ?? (
+                <Button asChild variant="white" size="wide" className="sm:mr-2">
+                  <Link href={hero.ctaHref}>{hero.ctaLabel}</Link>
+                </Button>
+              )}
               {secondaryAction}
             </div>
           </div>
@@ -82,9 +93,9 @@ export function Hero({
       {reviewCard !== "carousel" && (
         <Feature id="social-proof">
           <div className="lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-20">
-            <div className="lg:container lg:mx-auto lg:px-8 lg:pb-12">
+            <div className={cn("lg:container lg:mx-auto lg:px-8 lg:pb-12", reviewsAlign === "right" && "lg:flex lg:justify-end")}>
               {reviewCard === "fade" ? (
-                <HeroReviewsPanel reviews={reviews ?? []} rating={rating ?? googleRating} />
+                <HeroReviewsPanel reviews={reviews ?? []} rating={rating ?? googleRating} quoteAction={reviewsQuoteAction} />
               ) : (
                 <HeroRatingCard rating={rating} />
               )}

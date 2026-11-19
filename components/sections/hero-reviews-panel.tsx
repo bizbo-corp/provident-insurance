@@ -27,9 +27,12 @@ import { cn } from "@/lib/utils";
 export function HeroReviewsPanel({
   reviews,
   rating,
+  quoteAction,
 }: {
   reviews: GoogleReview[];
   rating: GoogleRating;
+  /** Replaces the "Get a quote" link, such as design E's quote modal. */
+  quoteAction?: React.ReactNode;
 }) {
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -175,14 +178,16 @@ export function HeroReviewsPanel({
           <div className="border-t border-lighter-grey p-6 md:px-8">
             <h3 className="text-lg font-bold">{reviewsDialog.ctaTitle}</h3>
             <div className="mt-3 flex flex-col gap-3">
-              <Button
-                asChild
-                variant="primary"
-                size="wide"
-                className="w-full text-center"
-              >
-                <Link href={QUOTE_HREF}>{reviewsDialog.ctaLabel}</Link>
-              </Button>
+              {quoteAction ?? (
+                <Button
+                  asChild
+                  variant="primary"
+                  size="wide"
+                  className="w-full text-center"
+                >
+                  <Link href={QUOTE_HREF}>{reviewsDialog.ctaLabel}</Link>
+                </Button>
+              )}
               <Button
                 asChild
                 variant="outline"

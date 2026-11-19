@@ -1,0 +1,93 @@
+"use client";
+
+import { ArrowRight, X } from "lucide-react";
+import { Dialog, Tabs } from "radix-ui";
+import { RegoFinder } from "@/components/sections/rego-finder";
+import { Button } from "@/components/ui/button";
+import { quoteDialog } from "@/content/design-e";
+
+/**
+ * Design E: "Get a quote" opens this instead of going straight to the quote form.
+ * Car insurance, the usual pick, opens first with the rego finder. "Other insurance"
+ * lists the other products. `children` is the trigger button.
+ */
+export function QuoteDialog({ children }: { children: React.ReactNode }) {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger asChild>{children}</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-100 bg-black/50" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
+          <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{quoteDialog.title}</Dialog.Title>
+          <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>
+
+          <Tabs.Root defaultValue="car" className="mt-4">
+            <Tabs.List className="flex gap-6 border-b border-lighter-grey">
+              {[
+                ["car", quoteDialog.carTab],
+                ["other", quoteDialog.otherTab],
+              ].map(([value, label]) => (
+                <Tabs.Trigger
+                  key={value}
+                  value={value}
+                  className="-mb-px border-b-[3px] border-transparent pb-2 font-bold text-dark-grey/60 hover:text-dark-grey data-[state=active]:border-primary data-[state=active]:text-dark-grey"
+                >
+                  {label}
+                </Tabs.Trigger>
+              ))}
+            </Tabs.List>
+
+            <Tabs.Content value="car" className="pt-6 outline-none">
+              <RegoFinder />
+            </Tabs.Content>
+
+            <Tabs.Content value="other" className="pt-6 outline-none">
+              <p>{quoteDialog.otherIntro}</p>
+              <ul className="mt-4 space-y-3">
+                {quoteDialog.otherProducts.map((product) => (
+                  <li key={product.href}>
+                    <a
+                      href={product.href}
+                      className="group block rounded-card border border-lighter-grey p-4 no-underline hover:border-primary hover:opacity-100"
+                    >
+                      <span className="block font-bold text-primary-dark">{product.title}</span>
+                      <span className="mt-1 line-clamp-2 text-sm">{product.body}</span>
+                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary">
+                        {quoteDialog.moreLabel}
+                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Tabs.Content>
+          </Tabs.Root>
+
+          <Dialog.Close
+            aria-label={quoteDialog.closeLabel}
+            className="absolute top-4 right-4 rounded-full p-2 hover:bg-light-grey"
+          >
+            <X className="size-5" />
+          </Dialog.Close>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+/** A "Get a quote" button that opens the quote modal. */
+export function QuoteDialogButton({
+  variant = "primary",
+  className,
+}: {
+  variant?: "primary" | "white";
+  className?: string;
+}) {
+  return (
+    <QuoteDialog>
+      <Button variant={variant} size="wide" className={className}>
+        {quoteDialog.buttonLabel}
+      </Button>
+    </QuoteDialog>
+  );
+}
