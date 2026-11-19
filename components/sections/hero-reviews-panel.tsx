@@ -121,7 +121,7 @@ export function HeroReviewsPanel({
       </div>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-100 bg-black/50" />
+        <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-sm" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-100 flex max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-card bg-white text-dark-grey shadow-lg">
           <div className="border-b border-lighter-grey p-6 pr-14 md:px-8">
             <Dialog.Title className="text-2xl font-bold text-primary-dark">

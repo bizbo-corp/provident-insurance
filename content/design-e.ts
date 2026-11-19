@@ -11,8 +11,15 @@ export const regoFinder = {
   notYoursTitle: "Not your car?",
   searchAgainLabel: "Search again",
   manualLabel: "enter your car's details",
-  noRegoLabel: "Don't know your rego?",
-  noRegoLink: "Start without it",
+  noRegoLabel: "Don't know?",
+  noRegoLink: "Enter make and model",
+  manualTitle: "Enter your car's details",
+  yearLabel: "Year",
+  makeLabel: "Make",
+  modelLabel: "Model",
+  placeholders: { year: "2019", make: "Toyota", model: "Highlander" },
+  knowRegoLabel: "Know your rego?",
+  knowRegoLink: "Search by rego",
   nextLabel: "Next",
 };
 

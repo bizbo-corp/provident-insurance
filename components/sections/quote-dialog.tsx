@@ -16,7 +16,7 @@ export function QuoteDialog({ children }: { children: React.ReactNode }) {
     <Dialog.Root>
       <Dialog.Trigger asChild>{children}</Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-100 bg-black/50" />
+        <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-sm" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
           <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{quoteDialog.title}</Dialog.Title>
           <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>

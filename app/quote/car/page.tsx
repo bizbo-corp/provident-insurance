@@ -79,13 +79,21 @@ export default function QuoteCarPage() {
   const [address, setAddress] = useState(EMPTY_ADDRESS);
   const [parking, setParking] = useState<(typeof PARKING)[number]["value"] | null>(null);
 
-  // Design E's rego finder hands over ?rego=, so the car is already found on arrival.
+  // Design E's rego finder hands over ?rego= (or ?year=&make=), so the car is already known on arrival.
   useEffect(() => {
-    const handed = new URLSearchParams(window.location.search).get("rego")?.toUpperCase() ?? "";
-    if (!REGO_PATTERN.test(handed)) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the address once, after hydration
-    setRego(handed);
-    setVehicle(SAMPLE_VEHICLE);
+    const params = new URLSearchParams(window.location.search);
+    const handed = params.get("rego")?.toUpperCase() ?? "";
+    /* eslint-disable react-hooks/set-state-in-effect -- reads the address once, after hydration */
+    if (REGO_PATTERN.test(handed)) {
+      setRego(handed);
+      setVehicle(SAMPLE_VEHICLE);
+    } else if (params.get("year") && params.get("make")) {
+      // Or the car's details, when the rego wasn't known.
+      setManual(true);
+      setYear(params.get("year") ?? "");
+      setMake(params.get("make") ?? "");
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   const carKnown = vehicle !== null || (manual && year !== "" && make !== "");

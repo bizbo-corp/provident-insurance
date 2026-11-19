@@ -19,12 +19,72 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
   const router = useRouter();
   const [rego, setRego] = useState("");
   const [found, setFound] = useState(false);
+  const [manual, setManual] = useState(false);
+  const [car, setCar] = useState({ year: "", make: "", model: "" });
   const onRed = tone === "onRed";
   const valid = REGO_PATTERN.test(rego);
+  const manualValid = /^(19|20)\d{2}$/.test(car.year) && car.make.trim() !== "";
+  const text = onRed ? "text-white" : "text-dark-grey";
 
   const find = () => valid && setFound(true);
-  const toQuote = (withRego: boolean) =>
-    router.push(withRego ? `${QUOTE_HREF}?rego=${encodeURIComponent(rego)}` : QUOTE_HREF);
+  const toQuote = (params: Record<string, string>) =>
+    router.push(`${QUOTE_HREF}?${new URLSearchParams(params)}`);
+  const switchToManual = () => {
+    setManual(true);
+    setFound(false);
+  };
+
+  if (manual) {
+    return (
+      <form
+        className={cn("w-full max-w-md", className)}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (manualValid)
+            toQuote({ year: car.year, make: [car.make, car.model].map((part) => part.trim()).filter(Boolean).join(" ") });
+        }}
+      >
+        <p className={cn("font-bold", onRed ? "text-sm text-white" : "text-dark-grey")}>{regoFinder.manualTitle}</p>
+        <div className="mt-2 grid grid-cols-[5.5rem_1fr_1fr] gap-2">
+          {(
+            [
+              ["year", regoFinder.yearLabel, "numeric"],
+              ["make", regoFinder.makeLabel, "text"],
+              ["model", regoFinder.modelLabel, "text"],
+            ] as const
+          ).map(([key, label, mode]) => (
+            <label key={key} className="block">
+              <span className={cn("text-xs", text)}>{label}</span>
+              <input
+                value={car[key]}
+                inputMode={mode}
+                maxLength={key === "year" ? 4 : 40}
+                autoComplete="off"
+                placeholder={regoFinder.placeholders[key]}
+                onChange={(event) => setCar({ ...car, [key]: event.target.value })}
+                className="mt-1 h-12 w-full rounded-lg border-2 border-dark-grey/40 bg-white px-3 text-dark-grey outline-none placeholder:text-dark-grey/30 focus:border-dark-grey"
+              />
+            </label>
+          ))}
+        </div>
+        <Button
+          type="submit"
+          variant={onRed ? "white" : "primary"}
+          size="wide"
+          disabled={!manualValid}
+          className="mt-4 w-full text-center disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {regoFinder.nextLabel}
+        </Button>
+        <p className={cn("mt-3 text-sm", text)}>
+          {regoFinder.knowRegoLabel}{" "}
+          <button type="button" className="underline underline-offset-4" onClick={() => setManual(false)}>
+            {regoFinder.knowRegoLink}
+          </button>
+        </p>
+      </form>
+    );
+  }
 
   return (
     <div className={cn("w-full max-w-md", className)}>
@@ -94,7 +154,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               {regoFinder.searchAgainLabel}
             </button>{" "}
             or{" "}
-            <button type="button" className="underline underline-offset-4" onClick={() => toQuote(false)}>
+            <button type="button" className="underline underline-offset-4" onClick={switchToManual}>
               {regoFinder.manualLabel}
             </button>
           </p>
@@ -102,7 +162,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             variant={onRed ? "white" : "primary"}
             size="wide"
             className="mt-4 w-full text-center"
-            onClick={() => toQuote(true)}
+            onClick={() => toQuote({ rego })}
           >
             {regoFinder.nextLabel}
           </Button>
@@ -110,7 +170,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
       ) : (
         <p className={cn("mt-3 text-sm", onRed ? "text-white" : "text-dark-grey")}>
           {regoFinder.noRegoLabel}{" "}
-          <button type="button" className="underline underline-offset-4" onClick={() => toQuote(false)}>
+          <button type="button" className="font-bold underline underline-offset-4" onClick={switchToManual}>
             {regoFinder.noRegoLink}
           </button>
         </p>
