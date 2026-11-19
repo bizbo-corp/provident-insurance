@@ -31,6 +31,8 @@ export type Hero = {
   subtitle: string;
   ctaLabel: string;
   ctaHref: string;
+  /** Where the skyline sits in the image, as a percentage from the top. Used by `panelPosition="skyline"`. */
+  skyline?: number;
 };
 
 export type Promo = {

@@ -32,6 +32,7 @@ export function CarDesignC({ reviews }: DesignProps) {
         reviews={reviews}
         rating={googleRating}
         reviewCard="rating"
+        panelPosition="skyline"
         secondaryAction={<ClaimDialog />}
       />
       <PromoBanner promo={carPromo} />

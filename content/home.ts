@@ -7,6 +7,8 @@ export const homeHero: Hero = {
   subtitle: "Driven by care:  fair pricing, no-surprises claims, local support.",
   ctaLabel: "Get a car insurance quote",
   ctaHref: QUOTE_HREF,
+  // The hills meet the sky about 55% down the photo.
+  skyline: 55,
 };
 
 const [car, mbi, credit, gap] = productLinks;
