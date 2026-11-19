@@ -169,8 +169,9 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
           <button
             type="submit"
             className={cn(
-              "shrink-0 rounded-lg font-bold hover:opacity-80",
-              onRed ? "h-16 bg-white px-6 text-lg whitespace-nowrap text-primary" : "h-14 bg-black px-6 text-white",
+              "shrink-0 font-bold hover:opacity-80",
+              // On red it matches the site's pill buttons (white, red text); the plate keeps its squarer shape.
+              onRed ? "h-16 rounded-full bg-white px-8 text-lg whitespace-nowrap text-primary" : "h-14 rounded-lg bg-black px-6 text-white",
             )}
           >
             {onRed ? regoFinder.onRedFindLabel : regoFinder.findLabel}

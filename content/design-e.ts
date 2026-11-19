@@ -3,7 +3,7 @@ import { homeProducts } from "@/content/home";
 /** Copy for design E only. New copy, not on the live site, except the product blurbs. */
 export const regoFinder = {
   label: "Enter your car's registration number",
-  onRedHeading: "Got a minute? Get a quote",
+  onRedHeading: "Got a minute?",
   placeholder: "MYREGO",
   findLabel: "Search",
   onRedFindLabel: "Get a quote",
