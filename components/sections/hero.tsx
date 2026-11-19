@@ -38,7 +38,7 @@ export function Hero({
       />
       <div className="relative w-full lg:absolute lg:inset-0 lg:z-20 lg:flex lg:items-center">
         <div className="mx-0 lg:container lg:mx-auto lg:p-8">
-          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && (reviewCard === "rating" ? "lg:mb-32" : "lg:mb-8"))}>
+          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8")}>
             <h1 className="text-2xl font-bold text-white md:text-5xl">{hero.title}</h1>
             <div className="mt-4 whitespace-pre-wrap text-white">{hero.subtitle}</div>
             <div className="mt-8">
@@ -48,19 +48,23 @@ export function Hero({
               {secondaryAction}
             </div>
           </div>
-          {reviewCard === "rating" ? (
+          {reviewCard === "carousel" && reviews?.length !== 0 && (
             <Feature id="social-proof">
-              <HeroRatingCard rating={rating} />
+              <HeroReviewCard reviews={reviews} rating={rating} />
             </Feature>
-          ) : (
-            reviews?.length !== 0 && (
-              <Feature id="social-proof">
-                <HeroReviewCard reviews={reviews} rating={rating} />
-              </Feature>
-            )
           )}
         </div>
       </div>
+      {/* The rating alone is pinned to the foot of the image on desktop, and follows the panel on phones. */}
+      {reviewCard === "rating" && (
+        <Feature id="social-proof">
+          <div className="lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-20">
+            <div className="lg:container lg:mx-auto lg:px-8 lg:pb-12">
+              <HeroRatingCard rating={rating} />
+            </div>
+          </div>
+        </Feature>
+      )}
     </div>
   );
 }
