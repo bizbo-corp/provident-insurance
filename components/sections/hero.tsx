@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 
 /** Where the skyline sits in a hero photo, as a percentage from the top, when a photo doesn't set its own. */
 const DEFAULT_SKYLINE = 55;
+/** How far above the skyline the panel's bottom edge floats, as a percentage of the image height. */
+const SKYLINE_GAP = 12;
 
 export function Hero({
   hero,
@@ -28,8 +30,8 @@ export function Hero({
   /** A second button beside the CTA, such as design C's "Make a claim". */
   secondaryAction?: React.ReactNode;
   /**
-   * Desktop only. "centre" centres the red panel on the image. "skyline" sits the
-   * panel's bottom edge on the image's skyline (`hero.skyline`, a percentage from
+   * Desktop only. "centre" centres the red panel on the image. "skyline" floats the
+   * panel's bottom edge SKYLINE_GAP above the image's skyline (`hero.skyline`, a percentage from
    * the top), so it reads above centre on every width. Phones stack as usual.
    */
   panelPosition?: "centre" | "skyline";
@@ -49,9 +51,9 @@ export function Hero({
       <div
         className={cn(
           "relative w-full lg:absolute lg:inset-0 lg:z-20 lg:flex",
-          panelPosition === "skyline" ? "lg:bottom-auto lg:h-(--hero-skyline) lg:items-end" : "lg:items-center",
+          panelPosition === "skyline" ? "lg:bottom-auto lg:h-[calc(var(--hero-skyline)-var(--hero-skyline-gap))] lg:min-h-fit lg:items-end" : "lg:items-center",
         )}
-        style={panelPosition === "skyline" ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%` } as React.CSSProperties) : undefined}
+        style={panelPosition === "skyline" ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%`, "--hero-skyline-gap": `${SKYLINE_GAP}%` } as React.CSSProperties) : undefined}
       >
         <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0")}>
           <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition === "skyline" && "lg:mb-0")}>
