@@ -36,3 +36,12 @@ export const quoteDialog = {
   /** Everything except car insurance, with the live site's own blurbs. */
   otherProducts: homeProducts.slice(1),
 };
+
+/**
+ * Design E's car page hero. Facts from live: "100% NZ owned and driven" (About,
+ * Our company) and "more than 250,000 Kiwi drivers" (Why choose us card).
+ */
+export const carHeroCopy = {
+  title: "Trusted by over 250,000 Kiwi drivers",
+  subtitle: "We're 100% New Zealand owned, with a friendly local team who'll help you from your quote to your claim.",
+};

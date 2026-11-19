@@ -12,6 +12,7 @@ import { QuoteDialogButton } from "@/components/sections/quote-dialog";
 import { RegoFinder } from "@/components/sections/rego-finder";
 import type { DesignProps } from "@/components/designs/types";
 import { designCHeroCta } from "@/content/design-c";
+import { carHeroCopy } from "@/content/design-e";
 import {
   carHero,
   closedPlans,
@@ -30,7 +31,7 @@ export function CarDesignE({ reviews }: DesignProps) {
     <>
       <PromoStrip {...promoStrip} />
       <Hero
-        hero={{ ...carHero, ctaLabel: designCHeroCta }}
+        hero={{ ...carHero, ...carHeroCopy, ctaLabel: designCHeroCta }}
         reviews={reviews}
         rating={googleRating}
         reviewCard="fade"
