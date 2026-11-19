@@ -3,6 +3,7 @@ import { homeProducts } from "@/content/home";
 /** Copy for design E only. New copy, not on the live site, except the product blurbs. */
 export const regoFinder = {
   label: "Enter your car's registration number",
+  onRedHeading: "Get a quote",
   placeholder: "MYREGO",
   findLabel: "Search",
   hintLabel: "Enter your rego, up to 6 letters and numbers.",
@@ -42,6 +43,8 @@ export const quoteDialog = {
  * Our company) and "more than 250,000 Kiwi drivers" (Why choose us card).
  */
 export const carHeroCopy = {
+  /** The page's h1, as a small eyebrow above the headline. */
+  eyebrow: "Car insurance",
   title: "Trusted by over 250,000 Kiwi drivers",
   subtitle: "We're 100% New Zealand owned, with a friendly local team who'll help you from your quote to your claim.",
 };

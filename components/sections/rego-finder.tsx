@@ -127,9 +127,14 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
           find();
         }}
       >
-        <label htmlFor={`rego-${tone}`} className={cn("block font-bold", onRed ? "text-sm text-white" : "text-dark-grey")}>
-          {regoFinder.label}
-        </label>
+        {onRed ? (
+          // On the red panel the heading is the call to action; the plate keeps its own label for screen readers.
+          <p className="text-xl font-bold text-white">{regoFinder.onRedHeading}</p>
+        ) : (
+          <label htmlFor={`rego-${tone}`} className="block font-bold text-dark-grey">
+            {regoFinder.label}
+          </label>
+        )}
         <div className={cn("flex gap-2", onRed ? "mt-2" : "mt-3")}>
           {/* A number plate: white, dotted corners, big spaced letters. */}
           <div className="relative h-14 flex-1 rounded-lg border-2 border-dark-grey/40 bg-white">
@@ -138,6 +143,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             ))}
             <input
               id={`rego-${tone}`}
+              aria-label={onRed ? regoFinder.label : undefined}
               value={rego}
               maxLength={6}
               autoComplete="off"

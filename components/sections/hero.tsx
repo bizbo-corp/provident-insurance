@@ -76,7 +76,14 @@ export function Hero({
       >
         <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0", stack && "lg:pt-10")}>
           <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0")}>
-            <h1 className="text-2xl font-bold text-white md:text-5xl">{hero.title}</h1>
+            {hero.eyebrow ? (
+              <>
+                <h1 className="mb-2 text-sm font-bold tracking-widest text-white/85 uppercase">{hero.eyebrow}</h1>
+                <p className="text-2xl font-bold text-white md:text-5xl">{hero.title}</p>
+              </>
+            ) : (
+              <h1 className="text-2xl font-bold text-white md:text-5xl">{hero.title}</h1>
+            )}
             <div className="mt-4 whitespace-pre-wrap text-white">{hero.subtitle}</div>
             <div className="mt-8">
               {cta ?? (

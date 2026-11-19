@@ -26,7 +26,7 @@ export function ClaimDialog({ trigger = "ghost" }: { trigger?: "ghost" | "pill" 
     <Dialog.Root onOpenChange={(open) => !open && setStep("choose")}>
       {trigger === "pill" ? (
         // Design E's car page: set apart at the foot of the panel, under a hairline, so the rego finder stays the main action.
-        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/30 pt-5">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-white/30 pt-5">
           <span className="text-sm text-white">{claimInfo.pillPrompt}</span>
           <Dialog.Trigger asChild>
             <Button variant="ghostWhite" size="small" className="px-5">

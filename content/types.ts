@@ -40,6 +40,8 @@ export type Hero = {
   ctaHref: string;
   /** Where the skyline sits in the image, as a percentage from the top. Used by `panelPosition="skyline"`. */
   skyline?: number;
+  /** Shown as a small h1 above the headline, which then becomes a paragraph. */
+  eyebrow?: string;
 };
 
 export type Promo = {
