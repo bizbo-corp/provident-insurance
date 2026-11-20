@@ -152,9 +152,9 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                 className={cn(
                   "relative h-16 rounded-[14px] sm:w-[266px] sm:shrink-0",
                   flatPlate
-                    ? // Design G: a flat take on a plate. No border; a hard-stop (no blur) split from white to the
-                      // light-grey token, and an inset rim drawn with zero-blur shadows: 5px of white, then a 2px grey line.
-                      "bg-[linear-gradient(to_bottom,white_50%,var(--color-light-grey)_50%)] shadow-[inset_0_0_0_5px_white,inset_0_0_0_7px_var(--color-lighter-grey)]"
+                    ? // Design G: a flat plate. No border; instead a hard (zero-blur) shadow offset 2px right and down,
+                      // in 30% black, which reads on the red as a darker red.
+                      "bg-white shadow-[2px_2px_0_0_rgb(0_0_0/0.3)]"
                     : "border-[3px] border-black/30 bg-white bg-clip-padding",
                 )}
               >
