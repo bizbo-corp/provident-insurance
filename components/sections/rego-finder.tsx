@@ -154,12 +154,12 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
               {/*
                 The edge is 3px of 30% black over the red (bg-clip-padding keeps the white out from under it),
-                so it reads as a darker red. Dark grey screw holes sit on the centres of the 14px corner radius:
-                14px radius - 3px border - 4px dot radius = 7px in.
+                so it reads as a darker red. Screw holes sit on each corner's diagonal, 11px in from the outer edge on both axes, like a real
+                plate. (Dead on the 7px radius centre would jam them into the corner.) F: 11 - 3 border - 3 = 5px; G: 8px.
               */}
               <div
                 className={cn(
-                  "relative h-16 rounded-[14px] sm:w-[266px] sm:shrink-0",
+                  "relative h-16 rounded-[7px] sm:w-[266px] sm:shrink-0",
                   // Focused: a thin, faint white halo set 6px out, clear of the 4px shadow, so it just says "type here".
                   "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
                   flatPlate
@@ -170,10 +170,10 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                 )}
               >
                 {(flatPlate
-                  ? ["top-[10px] left-[10px]", "top-[10px] right-[10px]", "bottom-[10px] left-[10px]", "right-[10px] bottom-[10px]"]
-                  : ["top-[7px] left-[7px]", "top-[7px] right-[7px]", "bottom-[7px] left-[7px]", "right-[7px] bottom-[7px]"]
+                  ? ["top-[8px] left-[8px]", "top-[8px] right-[8px]", "bottom-[8px] left-[8px]", "right-[8px] bottom-[8px]"]
+                  : ["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"]
                 ).map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-[8px] rounded-full", flatPlate && !rego ? "bg-dark-grey/25" : "bg-dark-grey/80", spot)} />
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", flatPlate && !rego ? "bg-dark-grey/25" : "bg-dark-grey/80", spot)} />
                 ))}
                 <input
                   ref={plateRef}
