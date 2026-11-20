@@ -41,11 +41,11 @@ export function usePublishHeight<T extends HTMLElement>() {
 }
 
 
-/** True when design F's navigation and footer should show: F, or G (built on F), on a page that has it. */
+/** True when design F's navigation and footer should show: F, or G and H (built on F), on a page that has it. */
 export function useNavF() {
   const pathname = usePathname();
   const design = useDesign();
-  return (design === "f" || design === "g") && designsForPath(pathname).some((item) => item.id === design);
+  return (design === "f" || design === "g" || design === "h") && designsForPath(pathname).some((item) => item.id === design);
 }
 
 /** True when the given design is switched on, on a page that has it. */

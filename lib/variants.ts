@@ -37,6 +37,8 @@ export const DESIGNS = [
   { id: "f", label: "F", pages: ["home", "car"] },
   // G is F with a flat number plate: plain white, no border or shadow.
   { id: "g", label: "G", pages: ["home", "car"] },
+  // H is G with a black NZ number plate, so the white "Get my quote" stands out more.
+  { id: "h", label: "H", pages: ["home", "car"] },
 ] as const satisfies readonly { id: string; label: string; pages: readonly DesignPage[] }[];
 
 export type DesignId = (typeof DESIGNS)[number]["id"];

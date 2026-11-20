@@ -40,7 +40,10 @@ export function RegoFinder({
   const [car, setCar] = useState({ year: "", make: "", model: "", body: "" });
   const onRed = tone === "onRed";
   // Design G tries a flat, borderless plate; everything else is shared with E and F.
-  const flatPlate = useDesign() === "g";
+  const design = useDesign();
+  const blackPlate = design === "h";
+  // G and H both use the flat plate shape; H makes it a black NZ plate so the white button stands out.
+  const flatPlate = design === "g" || blackPlate;
   const plateRef = useRef<HTMLInputElement>(null);
 
   // Desktop only: put the cursor in the plate on load so people can just start typing. Skipped on touch
@@ -179,7 +182,10 @@ export function RegoFinder({
                   "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
                   flatPlate
                     ? // Design G: a flat plate, white on the red with no border or shadow.
-                      "bg-white"
+                      blackPlate
+                      ? // Design H: a black NZ plate, 95% black over the red so a trace of the brand shows through.
+                        "bg-black/95"
+                      : "bg-white"
                     : "border-[3px] border-black/30 bg-white bg-clip-padding",
                 )}
               >
@@ -187,7 +193,11 @@ export function RegoFinder({
                   ? ["top-[8px] left-[8px]", "top-[8px] right-[8px]", "bottom-[8px] left-[8px]", "right-[8px] bottom-[8px]"]
                   : ["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"]
                 ).map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80", spot)} />
+                  <span key={spot} aria-hidden="true" className={cn(
+                      "absolute size-[6px] rounded-full",
+                      blackPlate ? (rego ? "bg-white/70" : "bg-white/35") : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
+                      spot,
+                    )} />
                 ))}
                 <input
                   ref={plateRef}
@@ -202,7 +212,12 @@ export function RegoFinder({
                     setFound(false);
                     setHint(false);
                   }}
-                  className="size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/40 motion-safe:animate-[reveal-in_900ms_ease-out_250ms_both]"
+                  className={cn(
+                    "size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] uppercase outline-none motion-safe:animate-[reveal-in_900ms_ease-out_250ms_both]",
+                    blackPlate
+                      ? "text-white caret-white placeholder:text-white/40"
+                      : "text-dark-grey placeholder:text-dark-grey/40",
+                  )}
                 />
               </div>
               <Button
