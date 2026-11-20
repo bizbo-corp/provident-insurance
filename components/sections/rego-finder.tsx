@@ -31,36 +31,13 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
   const flatPlate = useDesign() === "g";
   const plateRef = useRef<HTMLInputElement>(null);
 
-  // Desktop only: type "MYREGO" into the empty plate, then put the cursor there so people can just start
-  // typing. Skipped on touch screens (focusing pops the keyboard over the page), when arriving at an
-  // #anchor, and for anyone who prefers reduced motion (they get the focus without the animation).
+  // Desktop only: put the cursor in the plate on load so people can just start typing. Skipped on touch
+  // screens (focusing pops the keyboard over the page) and when arriving at an #anchor. MYREGO fades in
+  // with CSS alone (see the input's animation), so there's no script for that.
   useEffect(() => {
-    const show = () => plateRef.current?.setAttribute("data-typed", "true");
-    if (!onRed || window.location.hash) return show();
-    if (!window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) return show();
-    const input = plateRef.current;
-    if (!input) return;
-    // The placeholder starts hidden on desktop (see data-typed below), so it never flashes before typing.
-    input.dataset.typed = "true";
-    const focus = () => input.focus({ preventScroll: true });
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return focus();
-
-    // Written straight to the input, so the animation doesn't re-render the component.
-    const word = regoFinder.placeholder;
-    let shown = 0;
-    input.placeholder = "";
-    const timer = window.setInterval(() => {
-      shown += 1;
-      input.placeholder = word.slice(0, shown);
-      if (shown >= word.length) {
-        window.clearInterval(timer);
-        focus();
-      }
-    }, 110);
-    return () => {
-      window.clearInterval(timer);
-      input.placeholder = word;
-    };
+    if (!onRed || window.location.hash) return;
+    if (!window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) return;
+    plateRef.current?.focus({ preventScroll: true });
   }, [onRed]);
   const valid = REGO_PATTERN.test(rego);
   const manualValid = /^(19|20)\d{2}$/.test(car.year) && car.make.trim() !== "" && car.model.trim() !== "";
@@ -167,7 +144,8 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
         {onRed ? (
           <>
             {/* Each line does one job: the label says where to start, the button says what you get, the note says how long. */}
-            <label htmlFor={`rego-${tone}`} className="block text-xl font-bold text-white">
+            {/* A keyline and a generous gap set the form apart from the headline and subheading above. */}
+            <label htmlFor={`rego-${tone}`} className="mt-4 block border-t border-white/35 pt-8 text-xl font-bold text-white">
               {regoFinder.onRedHeading}
             </label>
             {/*
@@ -187,9 +165,8 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                   // Focused: a thin, faint white halo set 6px out, clear of the 4px shadow, so it just says "type here".
                   "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
                   flatPlate
-                    ? // Design G: a flat plate. No border; instead a hard (zero-blur) shadow offset 4px right and down,
-                      // in 30% black, which reads on the red as a darker red.
-                      "bg-white shadow-[4px_4px_0_0_rgb(0_0_0/0.3)]"
+                    ? // Design G: a flat plate, white on the red with no border or shadow.
+                      "bg-white"
                     : "border-[3px] border-black/30 bg-white bg-clip-padding",
                 )}
               >
@@ -212,7 +189,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                     setFound(false);
                     setHint(false);
                   }}
-                  className="size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/40 lg:not-data-typed:placeholder:text-transparent"
+                  className="size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/40 motion-safe:animate-[reveal-in_900ms_ease-out_250ms_both]"
                 />
               </div>
               <Button

@@ -35,7 +35,7 @@ export const DESIGNS = [
   { id: "e", label: "E", pages: ["home", "car"] },
   // F is E's pages with a new header, so it picks up every change made to E.
   { id: "f", label: "F", pages: ["home", "car"] },
-  // G is F with a borderless number plate and a hard, offset darker-red shadow.
+  // G is F with a flat number plate: plain white, no border or shadow.
   { id: "g", label: "G", pages: ["home", "car"] },
 ] as const satisfies readonly { id: string; label: string; pages: readonly DesignPage[] }[];
 
