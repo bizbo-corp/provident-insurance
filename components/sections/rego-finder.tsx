@@ -121,7 +121,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
   }
 
   return (
-    <div className={cn("w-full max-w-md", className)}>
+    <div className={cn("w-full", !onRed && "max-w-md", className)}>
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -141,13 +141,13 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             */}
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
               {/*
-                The edge is 2px of 30% black over the red (bg-clip-padding keeps the white out from under it),
-                so it reads as a darker red. Screw holes sit on the centres of the 14px corner radius:
-                14px radius - 2px border - 4px dot radius = 8px in from the inner edge.
+                The edge is 4px of 30% black over the red (bg-clip-padding keeps the white out from under it),
+                so it reads as a darker red. The screw holes are mixed to that same darker red, and sit on the
+                centres of the 14px corner radius: 14px radius - 4px border - 4px dot radius = 6px in.
               */}
-              <div className="relative h-16 rounded-[14px] border-2 border-black/30 bg-white bg-clip-padding sm:w-[266px] sm:shrink-0">
-                {["top-[8px] left-[8px]", "top-[8px] right-[8px]", "bottom-[8px] left-[8px]", "right-[8px] bottom-[8px]"].map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-[8px] rounded-full bg-dark-grey/30", spot)} />
+              <div className="relative h-16 rounded-[14px] border-4 border-black/30 bg-white bg-clip-padding sm:w-[266px] sm:shrink-0">
+                {["top-[6px] left-[6px]", "top-[6px] right-[6px]", "bottom-[6px] left-[6px]", "right-[6px] bottom-[6px]"].map((spot) => (
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[8px] rounded-full bg-[color-mix(in_srgb,var(--color-primary)_70%,black)]", spot)} />
                 ))}
                 <input
                   id={`rego-${tone}`}
