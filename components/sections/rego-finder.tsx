@@ -180,15 +180,15 @@ export function RegoFinder({
                   "relative h-16 min-w-0 rounded-[7px]",
                   // Focused: a thin, faint white halo set 6px out, clear of the 4px shadow, so it just says "type here".
                   blackPlate
-                    ? // H: the focus ring is the plate's own black, so it reads as part of the plate.
-                      "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-black/90"
+                    ? // H: the focus ring is the plate's own grey, so it reads as part of the plate.
+                      "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-dark-grey"
                     : "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
                   flatPlate
                     ? // Design G: a flat plate, white on the red with no border or shadow.
                       blackPlate
-                      ? // Design H: a black NZ plate with a soft, slightly neumorphic finish: a faint top-to-bottom sheen,
-                        // a 1px light edge top-left and a dark edge bottom-right (pressed metal), and a soft drop below.
-                        "bg-[linear-gradient(to_bottom,rgb(38_38_39/0.95),rgb(8_8_8/0.95))] shadow-[inset_1px_1px_0_rgb(255_255_255/0.12),inset_-1px_-1px_0_rgb(0_0_0/0.7),0_3px_8px_rgb(0_0_0/0.28)]"
+                      ? // Design H: a dark plate in the logo grey (dark-grey, #4A4B4C), with a barely-there top-to-bottom
+                        // gradient (the bottom is 6% darker) and one soft shadow underneath. No bevel.
+                        "bg-[linear-gradient(to_bottom,var(--color-dark-grey),color-mix(in_srgb,var(--color-dark-grey)_94%,black))] shadow-[0_2px_6px_rgb(0_0_0/0.18)]"
                       : "bg-white"
                     : "border-[3px] border-black/30 bg-white bg-clip-padding",
                 )}
@@ -201,8 +201,8 @@ export function RegoFinder({
                 ).map((spot) => (
                   <span key={spot} aria-hidden="true" className={cn(
                       "absolute size-[6px] rounded-full",
-                      // H: subtle screw caps in the logo grey, with a hint of a domed highlight.
-                      blackPlate ? "bg-dark-grey shadow-[inset_0_1px_0_rgb(255_255_255/0.15)]" : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
+                      // H: subtle screw caps, a touch darker than the plate.
+                      blackPlate ? "bg-black/25" : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
                       spot,
                     )} />
                 ))}
@@ -222,9 +222,8 @@ export function RegoFinder({
                   className={cn(
                     "size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] uppercase outline-none motion-safe:animate-[reveal-in_900ms_ease-out_250ms_both]",
                     blackPlate
-                      ? // H: lettering is the logo grey lifted towards white so it reads on black; the placeholder is
-                        // the logo grey itself, so it sits quietly until a rego is typed.
-                        "text-[color-mix(in_srgb,var(--color-dark-grey)_40%,white)] caret-[color-mix(in_srgb,var(--color-dark-grey)_40%,white)] placeholder:text-dark-grey"
+                      ? // H: near-white lettering on the grey plate; the placeholder is a soft white that sits back.
+                        "text-white/90 caret-white placeholder:text-white/35"
                       : "text-dark-grey placeholder:text-dark-grey/40",
                   )}
                 />
