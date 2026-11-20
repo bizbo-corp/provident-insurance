@@ -128,7 +128,6 @@ export function SiteHeaderF() {
               <Phone className="size-3.5" aria-hidden="true" />
               {utility.phone}
             </a>
-            <ClaimDialog trigger="text" className="font-bold" />
           </div>
         </div>
 
@@ -156,7 +155,7 @@ export function SiteHeaderF() {
           </ul>
 
           <div className="ml-auto flex items-center gap-2 xl:ml-6">
-            <ClaimDialog trigger="outline" className="hidden sm:inline-block xl:hidden" />
+            <ClaimDialog trigger="outline" className="hidden px-6 py-2 sm:inline-block" />
             <QuoteDialogButton className="hidden px-6 py-2 sm:inline-block" />
             <button
               type="button"

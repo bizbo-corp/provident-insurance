@@ -171,11 +171,11 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               {regoFinder.onRedHeading}
             </label>
             {/*
-              A real plate (white, screw holes, a faint see-through edge against the red) beside the design
-              system's white pill button, which fills the rest of the row. White on red makes "Get my quote"
+              A real plate (white, screw holes, a faint see-through edge against the red) and the design
+              system's white pill button, split 50/50 so the rego reads as the real first step. White on red makes "Get my quote"
               the strongest thing on the page.
             */}
-            <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {/*
                 The edge is 3px of 30% black over the red (bg-clip-padding keeps the white out from under it),
                 so it reads as a darker red. Screw holes sit on each corner's diagonal, 11px in from the outer edge on both axes, like a real
@@ -183,7 +183,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               */}
               <div
                 className={cn(
-                  "relative h-16 rounded-[7px] sm:w-[266px] sm:shrink-0",
+                  "relative h-16 min-w-0 rounded-[7px]",
                   // Focused: a thin, faint white halo set 6px out, clear of the 4px shadow, so it just says "type here".
                   "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
                   flatPlate
@@ -197,7 +197,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                   ? ["top-[8px] left-[8px]", "top-[8px] right-[8px]", "bottom-[8px] left-[8px]", "right-[8px] bottom-[8px]"]
                   : ["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"]
                 ).map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", flatPlate && !rego ? "bg-dark-grey/25" : "bg-dark-grey/80", spot)} />
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80", spot)} />
                 ))}
                 <input
                   ref={plateRef}
@@ -212,13 +212,13 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                     setFound(false);
                     setHint(false);
                   }}
-                  className="size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/25 lg:not-data-typed:placeholder:text-transparent"
+                  className="size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/40 lg:not-data-typed:placeholder:text-transparent"
                 />
               </div>
               <Button
                 type="submit"
                 variant="white"
-                className="inline-flex h-16 flex-1 items-center justify-center gap-2 px-6 text-xl font-bold whitespace-nowrap shadow-md hover:opacity-90"
+                className="inline-flex h-16 min-w-0 items-center justify-center gap-2 px-4 text-lg font-bold whitespace-nowrap shadow-md hover:opacity-90 md:px-4"
               >
                 {regoFinder.onRedFindLabel}
                 <ArrowRight className="size-5" aria-hidden="true" />

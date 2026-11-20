@@ -47,3 +47,10 @@ export function useNavF() {
   const design = useDesign();
   return (design === "f" || design === "g") && designsForPath(pathname).some((item) => item.id === design);
 }
+
+/** True when the given design is switched on, on a page that has it. */
+export function useDesignOnPage(id: string) {
+  const pathname = usePathname();
+  const design = useDesign();
+  return design === id && designsForPath(pathname).some((item) => item.id === id);
+}

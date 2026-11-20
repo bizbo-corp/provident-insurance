@@ -5,7 +5,6 @@ import { Hero } from "@/components/sections/hero";
 import { IconCardGrid } from "@/components/sections/icon-card-grid";
 import { ProductCards } from "@/components/sections/product-cards";
 import { PromoBanner } from "@/components/sections/promo-banner";
-import { ClaimDialog } from "@/components/sections/claim-dialog";
 import { QuoteDialogButton } from "@/components/sections/quote-dialog";
 import type { DesignProps } from "@/components/designs/types";
 import { designCHeroCta } from "@/content/design-c";
@@ -26,7 +25,6 @@ export function HomeDesignE({ reviews }: DesignProps) {
         cta={<QuoteDialogButton variant="white" className="sm:mr-2" />}
         reviewsQuoteAction={<QuoteDialogButton className="w-full text-center" />}
         panelPosition="skyline"
-        secondaryAction={<ClaimDialog />}
       />
       <PromoBanner promo={homePromo} />
       <ProductCards title="How we can help." products={homeProducts} />

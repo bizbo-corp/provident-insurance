@@ -7,7 +7,6 @@ import { Hero } from "@/components/sections/hero";
 import { IconCardGrid } from "@/components/sections/icon-card-grid";
 import { PromoBanner } from "@/components/sections/promo-banner";
 import { TwoColumnBlock } from "@/components/sections/two-column-block";
-import { ClaimDialog } from "@/components/sections/claim-dialog";
 import { QuoteDialogButton } from "@/components/sections/quote-dialog";
 import { RegoFinder } from "@/components/sections/rego-finder";
 import type { DesignProps } from "@/components/designs/types";
@@ -37,7 +36,6 @@ export function CarDesignE({ reviews }: DesignProps) {
         cta={<RegoFinder tone="onRed" />}
         reviewsQuoteAction={<QuoteDialogButton className="w-full text-center" />}
         panelPosition="stack"
-        secondaryAction={<ClaimDialog trigger="pill" />}
       />
       <PromoBanner promo={carPromo} />
       <IconCardGrid title={coverLevelsIntro.title} intro={coverLevelsIntro.body} cards={coverLevels} />

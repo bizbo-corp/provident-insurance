@@ -84,8 +84,8 @@ export function Hero({
             ) : (
               <h1 className="text-2xl font-bold text-white md:text-5xl">{hero.title}</h1>
             )}
-            <div className={cn("mt-4 whitespace-pre-wrap text-white", stack && "lg:mt-5")}>{hero.subtitle}</div>
-            <div className={cn("mt-8", stack && "lg:mt-10")}>
+            <div className="mt-4 whitespace-pre-wrap text-white">{hero.subtitle}</div>
+            <div className="mt-8">
               {cta ?? (
                 <Button asChild variant="white" size="wide" className="sm:mr-2">
                   <Link href={hero.ctaHref}>{hero.ctaLabel}</Link>

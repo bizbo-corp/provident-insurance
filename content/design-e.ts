@@ -49,6 +49,6 @@ export const quoteDialog = {
 export const carHeroCopy = {
   /** The page's h1, as a small eyebrow above the headline. */
   eyebrow: "Car insurance",
-  title: "Trusted by over 250,000 Kiwi drivers",
+  title: "Over 250,000 Kiwi drivers helped, and counting",
   subtitle: "We're 100% New Zealand owned, with a friendly local team who'll help you from your quote to your claim.",
 };

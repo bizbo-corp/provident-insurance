@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CircleMinus, CirclePlus, X } from "lucide-react";
-import { useHideOnScrollDown, useNavF, usePublishHeight } from "@/components/layout/header-hooks";
+import { useDesignOnPage, useHideOnScrollDown, useNavF, usePublishHeight } from "@/components/layout/header-hooks";
+import { ClaimDialog } from "@/components/sections/claim-dialog";
 import { NavLink } from "@/components/layout/nav-link";
 import { SiteHeaderF } from "@/components/layout/site-header-f";
 import { Button } from "@/components/ui/button";
@@ -62,6 +63,7 @@ function MobileItem({ item }: { item: NavItem }) {
 }
 
 function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const claimInMenu = useDesignOnPage("e");
   return (
     <>
       <div
@@ -85,6 +87,11 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
           {mainNav.map((item) => (
             <MobileItem key={item.label} item={item} />
           ))}
+          {claimInMenu && (
+            <li className="mb-2">
+              <ClaimDialog trigger="ghost" />
+            </li>
+          )}
           <li>
             <Button asChild variant="outline" className="mt-4 border-white text-base text-white">
               <a href={DEALER_LOGIN_URL} target="_blank">Dealer login</a>
@@ -109,6 +116,7 @@ export function SiteHeader() {
 }
 
 function LiveHeader() {
+  const claimInHeader = useDesignOnPage("e");
   const visible = useHideOnScrollDown();
   const [menuOpen, setMenuOpen] = useState(false);
   const ref = usePublishHeight<HTMLElement>();
@@ -155,7 +163,9 @@ function LiveHeader() {
             </span>
           </button>
         </div>
-        <div className="ml-8 hidden flex-none md:flex xl:ml-12">
+        <div className="ml-8 hidden flex-none gap-3 md:flex xl:ml-12">
+          {/* Design E: "Make a claim" moves out of the red card into the header, as a secondary action. */}
+          {claimInHeader && <ClaimDialog trigger="outline" className="px-4 py-2 text-base md:px-8 md:py-3" />}
           <Button asChild variant="outline">
             <a href={DEALER_LOGIN_URL} target="_blank">Dealer login</a>
           </Button>
