@@ -30,51 +30,63 @@ export function QuoteDialog({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-sm" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
-          <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{quoteDialog.title}</Dialog.Title>
-          <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>
+          {initialRego ? (
+            // From the car page with a rego already found: no tabs, just confirm the car and carry on.
+            <>
+              <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{quoteDialog.confirmTitle}</Dialog.Title>
+              <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>
+              <div className="mt-5">
+                <RegoFinder key={initialRego} initialRego={initialRego} />
+              </div>
+            </>
+          ) : (
+            <>
+            <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{quoteDialog.title}</Dialog.Title>
+            <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>
 
-          <Tabs.Root defaultValue="car" className="mt-4">
-            <Tabs.List className="flex gap-6 border-b border-lighter-grey">
-              {[
-                ["car", quoteDialog.carTab],
-                ["other", quoteDialog.otherTab],
-              ].map(([value, label]) => (
-                <Tabs.Trigger
-                  key={value}
-                  value={value}
-                  className="-mb-px border-b-[3px] border-transparent pb-2 font-bold text-dark-grey/60 hover:text-dark-grey data-[state=active]:border-primary data-[state=active]:text-dark-grey"
-                >
-                  {label}
-                </Tabs.Trigger>
-              ))}
-            </Tabs.List>
-
-            <Tabs.Content value="car" className="pt-6 outline-none">
-              {/* Keyed on the rego, so a new search from the red card starts fresh. */}
-              <RegoFinder key={initialRego} initialRego={initialRego} />
-            </Tabs.Content>
-
-            <Tabs.Content value="other" className="pt-6 outline-none">
-              <p>{quoteDialog.otherIntro}</p>
-              <ul className="mt-4 space-y-3">
-                {quoteDialog.otherProducts.map((product) => (
-                  <li key={product.href}>
-                    <a
-                      href={product.href}
-                      className="group block rounded-card border border-lighter-grey p-4 no-underline hover:border-primary hover:opacity-100"
-                    >
-                      <span className="block font-bold text-primary-dark">{product.title}</span>
-                      <span className="mt-1 line-clamp-2 text-sm">{product.body}</span>
-                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary">
-                        {quoteDialog.moreLabel}
-                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                      </span>
-                    </a>
-                  </li>
+            <Tabs.Root defaultValue="car" className="mt-4">
+              <Tabs.List className="flex gap-6 border-b border-lighter-grey">
+                {[
+                  ["car", quoteDialog.carTab],
+                  ["other", quoteDialog.otherTab],
+                ].map(([value, label]) => (
+                  <Tabs.Trigger
+                    key={value}
+                    value={value}
+                    className="-mb-px border-b-[3px] border-transparent pb-2 font-bold text-dark-grey/60 hover:text-dark-grey data-[state=active]:border-primary data-[state=active]:text-dark-grey"
+                  >
+                    {label}
+                  </Tabs.Trigger>
                 ))}
-              </ul>
-            </Tabs.Content>
-          </Tabs.Root>
+              </Tabs.List>
+
+              <Tabs.Content value="car" className="pt-6 outline-none">
+                <RegoFinder />
+              </Tabs.Content>
+
+              <Tabs.Content value="other" className="pt-6 outline-none">
+                <p>{quoteDialog.otherIntro}</p>
+                <ul className="mt-4 space-y-3">
+                  {quoteDialog.otherProducts.map((product) => (
+                    <li key={product.href}>
+                      <a
+                        href={product.href}
+                        className="group block rounded-card border border-lighter-grey p-4 no-underline hover:border-primary hover:opacity-100"
+                      >
+                        <span className="block font-bold text-primary-dark">{product.title}</span>
+                        <span className="mt-1 line-clamp-2 text-sm">{product.body}</span>
+                        <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary">
+                          {quoteDialog.moreLabel}
+                          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Tabs.Content>
+            </Tabs.Root>
+            </>
+          )}
 
           <Dialog.Close
             aria-label={quoteDialog.closeLabel}

@@ -10,6 +10,7 @@ export const regoFinder = {
   placeholder: "MYREGO",
   findLabel: "Search",
   onRedFindLabel: "Get my quote",
+  searchingLabel: "Finding your car",
   hintLabel: "Enter your rego, up to 6 letters and numbers.",
   /** Stands in for the live registration lookup, which we can't call locally. Matches the quote form's sample. */
   sampleVehicle: { title: "2019 Toyota Highlander", detail: "GSU55R GXL Wagon 7st 5dr Spts Auto 8sp 4x4 3.5i" },
@@ -34,6 +35,8 @@ export const quoteDialog = {
   title: "Get a quote",
   buttonLabel: "Get a quote",
   carTab: "Car insurance",
+  /** Title when arriving from the car page with a rego already found. */
+  confirmTitle: "Is this your car?",
   otherTab: "Other insurance",
   otherIntro: "Looking to protect something else? Find out more about our other cover.",
   moreLabel: "Find out more",
