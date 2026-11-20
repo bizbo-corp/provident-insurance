@@ -189,13 +189,23 @@ export function RegoFinder({
                     : "border-[3px] border-black/30 bg-white bg-clip-padding",
                 )}
               >
-                {(flatPlate
+                {/*
+                  Design H: a pressed-plate rim, flat. A 2px line in the logo's grey (dark-grey, #4A4B4C) set 4px in from
+                  the edge, like the raised border on a real NZ plate.
+                */}
+                {blackPlate && (
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-[4px] rounded-[4px] border-2 border-dark-grey" />
+                )}
+                {(blackPlate
+                  ? ["top-[12px] left-[12px]", "top-[12px] right-[12px]", "bottom-[12px] left-[12px]", "right-[12px] bottom-[12px]"]
+                  : flatPlate
                   ? ["top-[8px] left-[8px]", "top-[8px] right-[8px]", "bottom-[8px] left-[8px]", "right-[8px] bottom-[8px]"]
                   : ["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"]
                 ).map((spot) => (
                   <span key={spot} aria-hidden="true" className={cn(
                       "absolute size-[6px] rounded-full",
-                      blackPlate ? (rego ? "bg-white/70" : "bg-white/35") : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
+                      // H: subtle screw caps in the logo grey, just lifted off the black.
+                      blackPlate ? "bg-dark-grey" : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
                       spot,
                     )} />
                 ))}
@@ -215,7 +225,9 @@ export function RegoFinder({
                   className={cn(
                     "size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] uppercase outline-none motion-safe:animate-[reveal-in_900ms_ease-out_250ms_both]",
                     blackPlate
-                      ? "text-white caret-white placeholder:text-white/40"
+                      ? // H: lettering is the logo grey lifted towards white so it reads on black; the placeholder is
+                        // the logo grey itself, so it sits quietly until a rego is typed.
+                        "text-[color-mix(in_srgb,var(--color-dark-grey)_40%,white)] caret-[color-mix(in_srgb,var(--color-dark-grey)_40%,white)] placeholder:text-dark-grey"
                       : "text-dark-grey placeholder:text-dark-grey/40",
                   )}
                 />
