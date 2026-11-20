@@ -152,9 +152,9 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                 className={cn(
                   "relative h-16 rounded-[14px] sm:w-[266px] sm:shrink-0",
                   flatPlate
-                    ? // Design G: a flat plate. No border; instead a hard (zero-blur) shadow offset 2px right and down,
+                    ? // Design G: a flat plate. No border; instead a hard (zero-blur) shadow offset 4px right and down,
                       // in 30% black, which reads on the red as a darker red.
-                      "bg-white shadow-[2px_2px_0_0_rgb(0_0_0/0.3)]"
+                      "bg-white shadow-[4px_4px_0_0_rgb(0_0_0/0.3)]"
                     : "border-[3px] border-black/30 bg-white bg-clip-padding",
                 )}
               >
@@ -162,7 +162,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                   ? ["top-[10px] left-[10px]", "top-[10px] right-[10px]", "bottom-[10px] left-[10px]", "right-[10px] bottom-[10px]"]
                   : ["top-[7px] left-[7px]", "top-[7px] right-[7px]", "bottom-[7px] left-[7px]", "right-[7px] bottom-[7px]"]
                 ).map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-[8px] rounded-full bg-dark-grey/80", spot)} />
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[8px] rounded-full", flatPlate && !rego ? "bg-dark-grey/25" : "bg-dark-grey/80", spot)} />
                 ))}
                 <input
                   id={`rego-${tone}`}
