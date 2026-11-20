@@ -175,7 +175,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               system's white pill button, split 50/50 so the rego reads as the real first step. White on red makes "Get my quote"
               the strongest thing on the page.
             */}
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="mt-3 grid gap-4 sm:grid-cols-2 sm:gap-6">
               {/*
                 The edge is 3px of 30% black over the red (bg-clip-padding keeps the white out from under it),
                 so it reads as a darker red. Screw holes sit on each corner's diagonal, 11px in from the outer edge on both axes, like a real
