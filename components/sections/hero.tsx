@@ -75,7 +75,7 @@ export function Hero({
         style={panelPosition === "skyline" ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%`, "--hero-skyline-gap": `${SKYLINE_GAP}%` } as React.CSSProperties) : undefined}
       >
         <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0", stack && "lg:py-6")}>
-          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0")}>
+          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0", stack && "lg:max-w-[38rem] lg:p-10")}>
             {hero.eyebrow ? (
               <>
                 <h1 className="mb-2 text-sm font-bold tracking-widest text-white/85 uppercase">{hero.eyebrow}</h1>
@@ -84,8 +84,8 @@ export function Hero({
             ) : (
               <h1 className="text-2xl font-bold text-white md:text-5xl">{hero.title}</h1>
             )}
-            <div className="mt-4 whitespace-pre-wrap text-white">{hero.subtitle}</div>
-            <div className="mt-8">
+            <div className={cn("mt-4 whitespace-pre-wrap text-white", stack && "lg:mt-5")}>{hero.subtitle}</div>
+            <div className={cn("mt-8", stack && "lg:mt-10")}>
               {cta ?? (
                 <Button asChild variant="white" size="wide" className="sm:mr-2">
                   <Link href={hero.ctaHref}>{hero.ctaLabel}</Link>

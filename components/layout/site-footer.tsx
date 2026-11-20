@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useNavF } from "@/components/layout/header-hooks";
 import { NavLink } from "@/components/layout/nav-link";
+import { SiteFooterF } from "@/components/layout/site-footer-f";
 import { footerNav, legalLinks, productLinks } from "@/content/site";
 import type { NavLink as NavLinkData } from "@/content/types";
 
@@ -19,6 +23,11 @@ function FooterMenu({ links }: { links: NavLinkData[] }) {
 }
 
 export function SiteFooter() {
+  // Design F has a fuller footer, so nothing its slimmer navigation dropped goes missing.
+  return useNavF() ? <SiteFooterF /> : <LiveFooter />;
+}
+
+function LiveFooter() {
   return (
     <footer data-site-footer className="bg-dark-grey p-8 text-sm text-white">
       <div className="grid grid-cols-1 gap-8 md:grid-cols-4">

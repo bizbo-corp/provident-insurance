@@ -1,6 +1,9 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useDesign } from "@/components/variants/variant-provider";
+import { designsForPath } from "@/lib/variants";
 
 const SCROLL_DELTA = 6;
 
@@ -37,3 +40,10 @@ export function usePublishHeight<T extends HTMLElement>() {
   return ref;
 }
 
+
+/** True when design F's navigation and footer should show: design F is on, on a page that has it. */
+export function useNavF() {
+  const pathname = usePathname();
+  const design = useDesign();
+  return design === "f" && designsForPath(pathname).some((item) => item.id === "f");
+}

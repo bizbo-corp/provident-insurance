@@ -128,55 +128,70 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
         }}
       >
         {onRed ? (
-          // On the red panel the heading is the call to action; the plate keeps its own label for screen readers.
-          <p className="text-xl font-bold text-white">{regoFinder.onRedHeading}</p>
+          <>
+            {/* Each line does one job: the label says where to start, the button says what you get, the note says how long. */}
+            <label htmlFor={`rego-${tone}`} className="block text-xl font-bold text-white">
+              {regoFinder.onRedHeading}
+            </label>
+            {/* One control, like a search bar: the plate and the button share a white pill, so they read as a pair. */}
+            <div className="mt-3 flex h-16 items-center rounded-full border-[3px] border-black bg-white p-1.5 focus-within:ring-4 focus-within:ring-white/40">
+              <input
+                id={`rego-${tone}`}
+                value={rego}
+                maxLength={6}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder={regoFinder.placeholder}
+                onChange={(event) => {
+                  setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
+                  setFound(false);
+                  setHint(false);
+                }}
+                className="h-full min-w-0 flex-1 bg-transparent pl-5 text-2xl font-bold sm:text-3xl tracking-wide text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/30 sm:pl-6"
+              />
+              <button
+                type="submit"
+                className="h-full shrink-0 rounded-full bg-primary px-5 font-bold whitespace-nowrap text-white hover:opacity-85 sm:px-7"
+              >
+                {regoFinder.onRedFindLabel}
+              </button>
+            </div>
+          </>
         ) : (
-          <label htmlFor={`rego-${tone}`} className="block font-bold text-dark-grey">
-            {regoFinder.label}
-          </label>
-        )}
-        <div className={cn("flex gap-2", onRed ? "mt-2 flex-col sm:flex-row" : "mt-3")}>
-          {/* A number plate: white, dotted corners, big spaced letters. */}
-          {/* On red the plate takes most of the row, with a solid black edge so it stands out. */}
-          <div
-            className={cn(
-              "relative rounded-lg bg-white",
-              onRed ? "h-16 w-full border-[3px] border-black sm:flex-1" : "h-14 flex-1 border-2 border-dark-grey/40",
-            )}
-          >
-            {["top-2 left-2", "top-2 right-2", "bottom-2 left-2", "right-2 bottom-2"].map((spot) => (
-              <span key={spot} aria-hidden="true" className={cn("absolute size-1.5 rounded-full", onRed ? "bg-black" : "bg-dark-grey/30", spot)} />
-            ))}
-            <input
-              id={`rego-${tone}`}
-              aria-label={onRed ? regoFinder.label : undefined}
-              value={rego}
-              maxLength={6}
-              autoComplete="off"
-              spellCheck={false}
-              placeholder={regoFinder.placeholder}
-              onChange={(event) => {
-                setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
-                setFound(false);
-                setHint(false);
-              }}
-              className={cn(
-                "size-full bg-transparent text-center font-bold text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25",
-                onRed ? "text-4xl tracking-wide" : "text-3xl tracking-[0.2em]",
-              )}
-            />
+          <>
+            <label htmlFor={`rego-${tone}`} className="block font-bold text-dark-grey">
+              {regoFinder.label}
+            </label>
+            <div className="mt-3 flex gap-2">
+            {/* A number plate: white, dotted corners, big spaced letters. */}
+            <div className="relative h-14 flex-1 rounded-lg border-2 border-dark-grey/40 bg-white">
+              {["top-2 left-2", "top-2 right-2", "bottom-2 left-2", "right-2 bottom-2"].map((spot) => (
+                <span key={spot} aria-hidden="true" className={cn("absolute size-1.5 rounded-full bg-dark-grey/30", spot)} />
+              ))}
+              <input
+                id={`rego-${tone}`}
+                value={rego}
+                maxLength={6}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder={regoFinder.placeholder}
+                onChange={(event) => {
+                  setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
+                  setFound(false);
+                  setHint(false);
+                }}
+                className="size-full bg-transparent text-center text-3xl font-bold tracking-[0.2em] text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25"
+              />
+            </div>
+            <button
+              type="submit"
+              className="h-14 shrink-0 rounded-lg bg-black px-6 font-bold text-white hover:opacity-80"
+            >
+              {regoFinder.findLabel}
+            </button>
           </div>
-          <button
-            type="submit"
-            className={cn(
-              "shrink-0 font-bold hover:opacity-80",
-              // On red it matches the site's pill buttons (white, red text); the plate keeps its squarer shape.
-              onRed ? "h-16 rounded-full bg-white px-8 text-lg whitespace-nowrap text-primary" : "h-14 rounded-lg bg-black px-6 text-white",
-            )}
-          >
-            {onRed ? regoFinder.onRedFindLabel : regoFinder.findLabel}
-          </button>
-        </div>
+          </>
+        )}
       </form>
 
       <div aria-live="polite">
@@ -211,8 +226,9 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
           </Button>
         </>
       ) : (
-        <p className={cn("mt-3 text-sm", onRed ? "text-white" : "text-dark-grey")}>
-          {regoFinder.noRegoLabel}{" "}
+        <p className={cn("text-sm", onRed ? "mt-4 text-white" : "mt-3 text-dark-grey")}>
+          {onRed && <span className="font-bold">{regoFinder.timeNote} </span>}
+          {onRed ? regoFinder.onRedNoRegoLabel : regoFinder.noRegoLabel}{" "}
           <button type="button" className="font-bold underline underline-offset-4" onClick={switchToManual}>
             {regoFinder.noRegoLink}
           </button>

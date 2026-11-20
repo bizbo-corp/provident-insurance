@@ -2,17 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CircleMinus, CirclePlus, X } from "lucide-react";
-import { useHideOnScrollDown, usePublishHeight } from "@/components/layout/header-hooks";
+import { useHideOnScrollDown, useNavF, usePublishHeight } from "@/components/layout/header-hooks";
 import { NavLink } from "@/components/layout/nav-link";
 import { SiteHeaderF } from "@/components/layout/site-header-f";
-import { useDesign } from "@/components/variants/variant-provider";
 import { Button } from "@/components/ui/button";
 import { DEALER_LOGIN_URL, mainNav } from "@/content/site";
 import type { NavItem } from "@/content/types";
-import { designsForPath } from "@/lib/variants";
 import { cn } from "@/lib/utils";
 
 function DesktopItem({ item }: { item: NavItem }) {
@@ -107,11 +104,8 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 export function SiteHeader() {
-  const pathname = usePathname();
-  const design = useDesign();
   // Design F swaps in its own navigation, only on the pages that have design F.
-  const navF = design === "f" && designsForPath(pathname).some((item) => item.id === "f");
-  return navF ? <SiteHeaderF /> : <LiveHeader />;
+  return useNavF() ? <SiteHeaderF /> : <LiveHeader />;
 }
 
 function LiveHeader() {

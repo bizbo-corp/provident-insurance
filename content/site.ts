@@ -25,7 +25,7 @@ export const productLinks: NavLink[] = [
   link("Guaranteed Asset Protection", "/products/guaranteed-asset-protection-gapcover"),
 ];
 
-const aboutLinks: NavLink[] = [
+export const aboutLinks: NavLink[] = [
   link("Why us?", "/about/why-us"),
   link("Our company", "/about/our-company"),
   link("Meet our team", "/about/meet-our-team"),
@@ -37,7 +37,7 @@ const aboutLinks: NavLink[] = [
   link("Fair Conduct Programme", "/about/fair-conduct-programme"),
 ];
 
-const helpLinks: NavLink[] = [
+export const helpLinks: NavLink[] = [
   link("Contact", "/help-and-support/contact"),
   link("Complaints", "/help-and-support/complaints"),
   link("Customers Experiencing Vulnerability", "/help-and-support/vulnerable-customer-support"),

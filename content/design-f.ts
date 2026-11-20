@@ -1,4 +1,4 @@
-import { DEALER_LOGIN_URL, PHONE, siteHref } from "@/content/site";
+import { aboutLinks, DEALER_LOGIN_URL, helpLinks, PHONE, productLinks, siteHref } from "@/content/site";
 
 /**
  * Design F's navigation. New copy, not on the live site. Product lines are
@@ -45,4 +45,35 @@ export const navF = {
     phone: PHONE,
     phoneHref: `tel:${PHONE.replace(/\s/g, "")}`,
   },
+};
+
+/** Design F's footer: every link the live header had, plus F's own. */
+export const footerF = {
+  phone: PHONE,
+  phoneHref: `tel:${PHONE.replace(/\s/g, "")}`,
+  columns: [
+    {
+      title: "Cover",
+      links: [...productLinks, { label: "All products", href: siteHref("/products") }],
+    },
+    {
+      title: "Claims",
+      links: [
+        { label: "Make a claim", href: siteHref("/claims") },
+        { label: "Lodge a claim online", href: "https://www.providentinsurance.co.nz/claim-policy" },
+      ],
+    },
+    {
+      title: "Help",
+      links: [{ label: "FAQs", href: "/products/car-insurance#faqs" }, ...helpLinks],
+    },
+    { title: "About", links: aboutLinks },
+    {
+      title: "Partners",
+      links: [
+        { label: "For dealers and partners", href: siteHref("/partners") },
+        { label: "Dealer login", href: DEALER_LOGIN_URL },
+      ],
+    },
+  ],
 };
