@@ -141,12 +141,12 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             */}
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
               {/*
-                The edge is 2px of 30% black over the red (bg-clip-padding keeps the white out from under it),
+                The edge is 3px of 30% black over the red (bg-clip-padding keeps the white out from under it),
                 so it reads as a darker red. Dark grey screw holes sit on the centres of the 14px corner radius:
-                14px radius - 2px border - 4px dot radius = 8px in.
+                14px radius - 3px border - 4px dot radius = 7px in.
               */}
-              <div className="relative h-16 rounded-[14px] border-2 border-black/30 bg-white bg-clip-padding sm:w-[266px] sm:shrink-0">
-                {["top-[8px] left-[8px]", "top-[8px] right-[8px]", "bottom-[8px] left-[8px]", "right-[8px] bottom-[8px]"].map((spot) => (
+              <div className="relative h-16 rounded-[14px] border-[3px] border-black/30 bg-white bg-clip-padding sm:w-[266px] sm:shrink-0">
+                {["top-[7px] left-[7px]", "top-[7px] right-[7px]", "bottom-[7px] left-[7px]", "right-[7px] bottom-[7px]"].map((spot) => (
                   <span key={spot} aria-hidden="true" className={cn("absolute size-[8px] rounded-full bg-dark-grey", spot)} />
                 ))}
                 <input
