@@ -31,12 +31,36 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
   const flatPlate = useDesign() === "g";
   const plateRef = useRef<HTMLInputElement>(null);
 
-  // Desktop only: put the cursor in the plate on load so people can just start typing. Skipped on touch
-  // screens, where focusing would pop the keyboard up over the page, and when arriving at an #anchor.
+  // Desktop only: type "MYREGO" into the empty plate, then put the cursor there so people can just start
+  // typing. Skipped on touch screens (focusing pops the keyboard over the page), when arriving at an
+  // #anchor, and for anyone who prefers reduced motion (they get the focus without the animation).
   useEffect(() => {
-    if (!onRed || window.location.hash) return;
-    if (!window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) return;
-    plateRef.current?.focus({ preventScroll: true });
+    const show = () => plateRef.current?.setAttribute("data-typed", "true");
+    if (!onRed || window.location.hash) return show();
+    if (!window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) return show();
+    const input = plateRef.current;
+    if (!input) return;
+    // The placeholder starts hidden on desktop (see data-typed below), so it never flashes before typing.
+    input.dataset.typed = "true";
+    const focus = () => input.focus({ preventScroll: true });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return focus();
+
+    // Written straight to the input, so the animation doesn't re-render the component.
+    const word = regoFinder.placeholder;
+    let shown = 0;
+    input.placeholder = "";
+    const timer = window.setInterval(() => {
+      shown += 1;
+      input.placeholder = word.slice(0, shown);
+      if (shown >= word.length) {
+        window.clearInterval(timer);
+        focus();
+      }
+    }, 110);
+    return () => {
+      window.clearInterval(timer);
+      input.placeholder = word;
+    };
   }, [onRed]);
   const valid = REGO_PATTERN.test(rego);
   const manualValid = /^(19|20)\d{2}$/.test(car.year) && car.make.trim() !== "" && car.model.trim() !== "";
@@ -188,7 +212,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                     setFound(false);
                     setHint(false);
                   }}
-                  className="size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/25"
+                  className="size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/25 lg:not-data-typed:placeholder:text-transparent"
                 />
               </div>
               <Button
