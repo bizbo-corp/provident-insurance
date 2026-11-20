@@ -135,12 +135,12 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               {regoFinder.onRedHeading}
             </label>
             {/*
-              A real plate (white, screw holes) and the design system's white pill button, sat together in a
-              semi-transparent dark tray. The tray ties them into one unit and lets the red show through, and
-              white on red makes "Get my quote" the strongest thing on the page.
+              A real plate (white, screw holes, a faint see-through edge against the red) beside the design
+              system's white pill button, which fills the rest of the row. White on red makes "Get my quote"
+              the strongest thing on the page.
             */}
-            <div className="mt-3 flex flex-col gap-2 rounded-2xl bg-black/20 p-2 sm:flex-row">
-              <div className="relative h-16 rounded-lg border border-black/15 bg-white sm:flex-1">
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+              <div className="relative h-16 rounded-lg border border-black/35 bg-white sm:w-[15rem] sm:shrink-0">
                 {["top-2 left-2.5", "top-2 right-2.5", "bottom-2 left-2.5", "right-2.5 bottom-2"].map((spot) => (
                   <span key={spot} aria-hidden="true" className={cn("absolute size-2 rounded-full bg-dark-grey/30 shadow-inner", spot)} />
                 ))}
@@ -156,13 +156,13 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                     setFound(false);
                     setHint(false);
                   }}
-                  className="size-full bg-transparent px-8 text-center text-3xl font-bold tracking-[0.12em] text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25"
+                  className="size-full bg-transparent px-8 text-center font-plate text-[2rem] font-bold tracking-[0.08em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/25"
                 />
               </div>
               <Button
                 type="submit"
                 variant="white"
-                className="inline-flex h-16 items-center justify-center gap-2 px-8 text-lg font-bold whitespace-nowrap shadow-md hover:opacity-90"
+                className="inline-flex h-16 flex-1 items-center justify-center gap-2 px-6 text-xl font-bold whitespace-nowrap shadow-md hover:opacity-90"
               >
                 {regoFinder.onRedFindLabel}
                 <ArrowRight className="size-5" aria-hidden="true" />
