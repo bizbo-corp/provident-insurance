@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -133,28 +134,39 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             <label htmlFor={`rego-${tone}`} className="block text-xl font-bold text-white">
               {regoFinder.onRedHeading}
             </label>
-            {/* One control, like a search bar: the plate and the button share a white pill, so they read as a pair. */}
-            <div className="mt-3 flex h-16 items-center rounded-full border-[3px] border-black bg-white p-1.5 focus-within:ring-4 focus-within:ring-white/40">
-              <input
-                id={`rego-${tone}`}
-                value={rego}
-                maxLength={6}
-                autoComplete="off"
-                spellCheck={false}
-                placeholder={regoFinder.placeholder}
-                onChange={(event) => {
-                  setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
-                  setFound(false);
-                  setHint(false);
-                }}
-                className="h-full min-w-0 flex-1 bg-transparent pl-5 text-2xl font-bold sm:text-3xl tracking-wide text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/30 sm:pl-6"
-              />
-              <button
+            {/*
+              A real plate (white, screw holes) and the design system's white pill button, sat together in a
+              semi-transparent dark tray. The tray ties them into one unit and lets the red show through, and
+              white on red makes "Get my quote" the strongest thing on the page.
+            */}
+            <div className="mt-3 flex flex-col gap-2 rounded-2xl bg-black/20 p-2 sm:flex-row">
+              <div className="relative h-16 rounded-lg border border-black/15 bg-white sm:flex-1">
+                {["top-2 left-2.5", "top-2 right-2.5", "bottom-2 left-2.5", "right-2.5 bottom-2"].map((spot) => (
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-2 rounded-full bg-dark-grey/30 shadow-inner", spot)} />
+                ))}
+                <input
+                  id={`rego-${tone}`}
+                  value={rego}
+                  maxLength={6}
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder={regoFinder.placeholder}
+                  onChange={(event) => {
+                    setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
+                    setFound(false);
+                    setHint(false);
+                  }}
+                  className="size-full bg-transparent px-8 text-center text-3xl font-bold tracking-[0.12em] text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25"
+                />
+              </div>
+              <Button
                 type="submit"
-                className="h-full shrink-0 rounded-full bg-primary px-5 font-bold whitespace-nowrap text-white hover:opacity-85 sm:px-7"
+                variant="white"
+                className="inline-flex h-16 items-center justify-center gap-2 px-8 text-lg font-bold whitespace-nowrap shadow-md hover:opacity-90"
               >
                 {regoFinder.onRedFindLabel}
-              </button>
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </Button>
             </div>
           </>
         ) : (
