@@ -28,7 +28,7 @@ export const regoFinder = {
   placeholders: { year: "2019", make: "Start typing, e.g. Toyota", model: "Start typing, e.g. Corolla", body: "e.g. Hatchback" },
   knowRegoLabel: "Know your rego?",
   knowRegoLink: "Search by rego",
-  nextLabel: "Next",
+  nextLabel: "Confirm and proceed",
 };
 
 export const quoteDialog = {

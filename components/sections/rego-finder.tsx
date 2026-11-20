@@ -286,7 +286,12 @@ export function RegoFinder({
                   className="size-full bg-transparent px-[20px] text-center font-rego text-[34px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/40"
                 />
               </div>
-              <Button type="submit" variant="primary" className="inline-flex h-16 min-w-0 items-center justify-center gap-2 px-4 text-lg font-bold whitespace-nowrap md:px-4">
+              {/* Once a car is found, Search steps back to the outlined secondary style, so "Confirm and proceed" leads. */}
+              <Button
+                type="submit"
+                variant={found ? "outline" : "primary"}
+                className="inline-flex h-16 min-w-0 items-center justify-center gap-2 px-4 text-lg font-bold whitespace-nowrap md:px-4"
+              >
                 {regoFinder.findLabel}
                 <ArrowRight className="size-5" aria-hidden="true" />
               </Button>
