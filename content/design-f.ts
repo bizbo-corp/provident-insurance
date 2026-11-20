@@ -33,7 +33,7 @@ export const navF = {
     items: [
       { label: "FAQs", description: "Quick answers about cover, excess and claims.", href: "/products/car-insurance#faqs" },
       { label: "Contact us", description: `Call ${PHONE} or send us a message.`, href: siteHref("/help-and-support/contact") },
-      { label: "About us", description: "100% NZ owned, based in Takapuna.", href: siteHref("/about/our-company") },
+      { label: "About us", description: "100% NZ owned.", href: siteHref("/about/our-company") },
       { label: "Complaints", description: "How to raise a concern with us.", href: siteHref("/help-and-support/complaints") },
     ],
   },
