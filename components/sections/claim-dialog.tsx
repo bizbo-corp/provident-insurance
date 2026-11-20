@@ -24,7 +24,7 @@ export function ClaimDialog({
   trigger = "ghost",
   className,
 }: {
-  trigger?: "ghost" | "pill" | "text" | "outline";
+  trigger?: "ghost" | "pill" | "text" | "outline" | "menuItem";
   className?: string;
 }) {
   const [step, setStep] = useState<Step>("choose");
@@ -41,6 +41,14 @@ export function ClaimDialog({
             </Button>
           </Dialog.Trigger>
         </div>
+      ) : trigger === "menuItem" ? (
+        // Design H: the first item in the header's Claims menu.
+        <Dialog.Trigger asChild>
+          <button type="button" className="block w-full rounded-xl px-4 py-3 text-left hover:bg-light-grey">
+            <span className="block font-bold text-primary-dark">{claimInfo.buttonLabel}</span>
+            <span className="mt-0.5 block text-sm text-dark-grey">{claimInfo.menuDescription}</span>
+          </button>
+        </Dialog.Trigger>
       ) : trigger === "text" ? (
         // Design F's utility strip.
         <Dialog.Trigger asChild>

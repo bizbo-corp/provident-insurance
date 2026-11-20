@@ -26,7 +26,8 @@ function Dropdown({ label, items }: { label: string; items: MenuItem[] }) {
         <ChevronDown className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" aria-hidden="true" />
       </button>
       {/* pt-3 bridges the gap so the panel stays open as the pointer moves down to it. */}
-      <div className="invisible absolute top-full left-1/2 z-30 w-[22rem] -translate-x-1/2 pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+      {/* Left-aligned to its trigger: -ml-7 cancels the panel and item padding (12px + 16px) so the item text lines up with the label. */}
+      <div className="invisible absolute top-full left-0 z-30 -ml-7 w-[22rem] pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
         <ul className="rounded-card bg-white p-3 whitespace-normal shadow-lg">
           {items.map((item) => (
             <li key={item.label}>
@@ -43,6 +44,42 @@ function Dropdown({ label, items }: { label: string; items: MenuItem[] }) {
         </ul>
       </div>
     </li>
+  );
+}
+
+/**
+ * Design H: one "Claims" button in place of the Claims link and the Make a claim button. Its menu offers
+ * the two things people come for: make a claim now (opens the claim modal) or read how claims work.
+ */
+function ClaimsMenu({ className }: { className?: string }) {
+  return (
+    <div className={cn("group relative", className)}>
+      <button
+        type="button"
+        aria-haspopup="true"
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-full border border-primary bg-transparent text-dark-grey hover:opacity-75",
+          HEADER_BUTTON,
+        )}
+      >
+        {navF.claimsMenu.label}
+        <ChevronDown className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" aria-hidden="true" />
+      </button>
+      {/* Right-aligned to the button, as it sits near the edge of the page. */}
+      <div className="invisible absolute top-full right-0 z-30 w-[20rem] pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+        <ul className="rounded-card bg-white p-3 whitespace-normal shadow-lg">
+          <li>
+            <ClaimDialog trigger="menuItem" />
+          </li>
+          <li>
+            <a href={navF.claimsMenu.info.href} className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100">
+              <span className="block font-bold text-primary-dark">{navF.claimsMenu.info.label}</span>
+              <span className="mt-0.5 block text-sm text-dark-grey">{navF.claimsMenu.info.description}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
   );
 }
 
@@ -145,13 +182,23 @@ export function SiteHeaderF() {
             <li>
               <NavLink link={navF.car} className="py-2 no-underline hover:underline" />
             </li>
-            {/* H drops Other cover: those products sit under For dealers and in the footer. */}
-            {!isH && <Dropdown label={navF.otherCover.label} items={navF.otherCover.items} />}
-            <li>
-              <NavLink link={navF.claims} className="py-2 no-underline hover:underline" />
-            </li>
-            <Dropdown label={navF.help.label} items={navF.help.items} />
-            <Dropdown label={navF.dealers.label} items={navF.dealers.items} />
+            {isH ? (
+              // H: Other cover goes (its products sit under For dealers and in the footer), Claims moves into the
+              // Claims button on the right, and Help sits last, next to the phone number.
+              <>
+                <Dropdown label={navF.dealers.label} items={navF.dealers.items} />
+                <Dropdown label={navF.help.label} items={navF.help.items} />
+              </>
+            ) : (
+              <>
+                <Dropdown label={navF.otherCover.label} items={navF.otherCover.items} />
+                <li>
+                  <NavLink link={navF.claims} className="py-2 no-underline hover:underline" />
+                </li>
+                <Dropdown label={navF.help.label} items={navF.help.items} />
+                <Dropdown label={navF.dealers.label} items={navF.dealers.items} />
+              </>
+            )}
             {/* The phone number joins the bar on wide screens (from xl in H, which has one less menu); below that it's in the menu. */}
             <li className={cn("hidden", isH ? "xl:block" : "2xl:block")}>
               <a
@@ -170,7 +217,11 @@ export function SiteHeaderF() {
           </ul>
 
           <div className="ml-auto flex items-center gap-2 xl:ml-6">
-            <ClaimDialog trigger="outline" className={cn("hidden sm:inline-block", HEADER_BUTTON)} />
+            {isH ? (
+              <ClaimsMenu className="hidden sm:block" />
+            ) : (
+              <ClaimDialog trigger="outline" className={cn("hidden sm:inline-block", HEADER_BUTTON)} />
+            )}
             <QuoteDialogButton className={cn("hidden border border-transparent sm:inline-block", HEADER_BUTTON)} />
             <button
               type="button"

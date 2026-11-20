@@ -58,6 +58,15 @@ export const navF = {
       },
     ],
   },
+  /** Design H: the Claims button's menu. */
+  claimsMenu: {
+    label: "Claims",
+    info: {
+      label: "How claims work",
+      description: "What to expect, and who'll look after your claim.",
+      href: siteHref("/claims"),
+    },
+  },
   quoteLabel: "Get a quote",
   menuLabel: "Menu",
   utility: {
