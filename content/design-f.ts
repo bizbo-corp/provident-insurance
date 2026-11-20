@@ -37,6 +37,27 @@ export const navF = {
       { label: "Complaints", description: "How to raise a concern with us.", href: siteHref("/help-and-support/complaints") },
     ],
   },
+  dealers: {
+    label: "For dealers",
+    items: [
+      { label: "Dealer login", description: "Sign in to the Provident dealer portal.", href: DEALER_LOGIN_URL, external: true },
+      {
+        label: "Mechanical Breakdown Insurance",
+        description: "Protect your customers against sudden mechanical or electrical failure.",
+        href: siteHref("/products/mechanical-breakdown-insurance"),
+      },
+      {
+        label: "CreditCare Insurance",
+        description: "Help your customers keep up loan repayments if life takes an unexpected turn.",
+        href: siteHref("/products/credit-contract-indemnity"),
+      },
+      {
+        label: "GAP insurance",
+        description: "Cover the gap between a write-off payout and what your customer still owes.",
+        href: siteHref("/products/guaranteed-asset-protection-gapcover"),
+      },
+    ],
+  },
   quoteLabel: "Get a quote",
   menuLabel: "Menu",
   utility: {

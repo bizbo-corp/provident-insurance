@@ -11,10 +11,10 @@ import { QuoteDialogButton } from "@/components/sections/quote-dialog";
 import { navF } from "@/content/design-f";
 import { cn } from "@/lib/utils";
 
-type MenuItem = { label: string; description: string; href: string };
+type MenuItem = { label: string; description: string; href: string; external?: boolean };
 
 /** Header buttons share one size: the design system's pill, with a 1px edge on both so they match exactly. */
-const HEADER_BUTTON = "px-6 py-2 text-base md:px-6 md:py-2.5";
+const HEADER_BUTTON = "px-6 py-2 text-base whitespace-nowrap md:px-6 md:py-2.5 xl:px-5 2xl:px-6";
 
 /** A top-level item with a panel of links, each with a one-line description. Opens on hover or keyboard focus. */
 function Dropdown({ label, items }: { label: string; items: MenuItem[] }) {
@@ -26,10 +26,14 @@ function Dropdown({ label, items }: { label: string; items: MenuItem[] }) {
       </button>
       {/* pt-3 bridges the gap so the panel stays open as the pointer moves down to it. */}
       <div className="invisible absolute top-full left-1/2 z-30 w-[22rem] -translate-x-1/2 pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-        <ul className="rounded-card bg-white p-3 shadow-lg">
+        <ul className="rounded-card bg-white p-3 whitespace-normal shadow-lg">
           {items.map((item) => (
             <li key={item.label}>
-              <a href={item.href} className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100">
+              <a
+                href={item.href}
+                {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100"
+              >
                 <span className="block font-bold text-primary-dark">{item.label}</span>
                 <span className="mt-0.5 block text-sm text-dark-grey">{item.description}</span>
               </a>
@@ -83,6 +87,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
       </ul>
       {section(navF.otherCover.label, navF.otherCover.items)}
       {section(navF.help.label, navF.help.items)}
+      {section(navF.dealers.label, navF.dealers.items)}
       <div className="space-y-2 border-t border-lighter-grey py-4 text-sm">
         <a href={utility.phoneHref} className="flex items-center gap-2 font-bold no-underline">
           <Phone className="size-4" aria-hidden="true" /> {utility.phone}
@@ -97,8 +102,8 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 /**
- * Design F: navigation proposal. A slim utility strip for dealers, phone and
- * claims; a main bar with Car insurance, Other cover, Claims and Help; and a
+ * Design F: navigation proposal. A main bar with Car insurance, Other cover, Claims,
+ * Help, For dealers and the phone number; Make a claim beside a
  * red "Get a quote" as the anchor. On phones, Get a quote and Make a claim stay
  * pinned in the bar, with everything else in the menu.
  */
@@ -121,19 +126,6 @@ export function SiteHeaderF() {
           visible ? "translate-y-0 shadow-bar-down" : "-translate-y-full",
         )}
       >
-        <div className="hidden bg-dark-grey text-sm text-white md:block">
-          <div className="flex items-center justify-end gap-6 px-8 py-2">
-            <NavLink link={utility.partners} className="no-underline hover:underline" />
-            <a href={utility.dealerLogin.href} target="_blank" rel="noopener noreferrer" className="no-underline hover:underline">
-              {utility.dealerLogin.label}
-            </a>
-            <a href={utility.phoneHref} className="inline-flex items-center gap-1.5 font-bold no-underline hover:underline">
-              <Phone className="size-3.5" aria-hidden="true" />
-              {utility.phone}
-            </a>
-          </div>
-        </div>
-
         <nav className="flex items-center gap-4 bg-light-grey px-4 py-3 text-dark-grey md:px-8">
           <Link href="/" className="block h-12 flex-none md:h-16">
             <Image
@@ -146,7 +138,7 @@ export function SiteHeaderF() {
             />
           </Link>
 
-          <ul className="ml-auto hidden items-center gap-8 xl:flex">
+          <ul className="ml-auto hidden items-center gap-6 whitespace-nowrap xl:flex 2xl:gap-8">
             <li>
               <NavLink link={navF.car} className="py-2 no-underline hover:underline" />
             </li>
@@ -155,6 +147,14 @@ export function SiteHeaderF() {
               <NavLink link={navF.claims} className="py-2 no-underline hover:underline" />
             </li>
             <Dropdown label={navF.help.label} items={navF.help.items} />
+            <Dropdown label={navF.dealers.label} items={navF.dealers.items} />
+            {/* The phone number joins the bar on wide screens; below that it's in the menu. */}
+            <li className="hidden 2xl:block">
+              <a href={utility.phoneHref} className="inline-flex items-center gap-1.5 py-2 font-bold whitespace-nowrap no-underline hover:underline">
+                <Phone className="size-4" aria-hidden="true" />
+                {utility.phone}
+              </a>
+            </li>
           </ul>
 
           <div className="ml-auto flex items-center gap-2 xl:ml-6">
