@@ -6,11 +6,11 @@ import { PageDesigns } from "@/components/variants/variant-provider";
 import { visibleTestimonials } from "@/lib/testimonial-store";
 
 export default async function HomePage() {
-  // Design F reuses E's page as is; only the header changes (see SiteHeader).
+  // Designs F and G reuse E's page as is; F changes the header (see SiteHeader), G also the plate (see RegoFinder).
   // Testimonials unticked on /review/testimonials are left out straight away.
   const reviews = await visibleTestimonials("home");
   return (
-    <PageDesigns page="home" designs={{ c: <HomeDesignC reviews={reviews} />, d: <HomeDesignD reviews={reviews} />, e: <HomeDesignE reviews={reviews} />, f: <HomeDesignE reviews={reviews} /> }}>
+    <PageDesigns page="home" designs={{ c: <HomeDesignC reviews={reviews} />, d: <HomeDesignD reviews={reviews} />, e: <HomeDesignE reviews={reviews} />, f: <HomeDesignE reviews={reviews} />, g: <HomeDesignE reviews={reviews} /> }}>
       <HomeBase reviews={reviews} />
     </PageDesigns>
   );

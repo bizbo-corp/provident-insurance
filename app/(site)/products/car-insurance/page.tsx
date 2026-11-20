@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default async function CarInsurancePage() {
-  // Design F reuses E's page as is; only the header changes (see SiteHeader).
+  // Designs F and G reuse E's page as is; F changes the header (see SiteHeader), G also the plate (see RegoFinder).
   // Testimonials unticked on /review/testimonials are left out straight away.
   const reviews = await visibleTestimonials("car");
   return (
-    <PageDesigns page="car" designs={{ c: <CarDesignC reviews={reviews} />, d: <CarDesignD reviews={reviews} />, e: <CarDesignE reviews={reviews} />, f: <CarDesignE reviews={reviews} /> }}>
+    <PageDesigns page="car" designs={{ c: <CarDesignC reviews={reviews} />, d: <CarDesignD reviews={reviews} />, e: <CarDesignE reviews={reviews} />, f: <CarDesignE reviews={reviews} />, g: <CarDesignE reviews={reviews} /> }}>
       <CarBase reviews={reviews} />
     </PageDesigns>
   );

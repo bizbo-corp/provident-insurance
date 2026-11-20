@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
+import { useDesign } from "@/components/variants/variant-provider";
 import { regoFinder } from "@/content/design-e";
 import { QUOTE_HREF } from "@/content/site";
 import { BODY_TYPES, VEHICLE_MAKES, VEHICLE_MODELS } from "@/content/vehicles";
@@ -26,6 +27,8 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
   const [manual, setManual] = useState(false);
   const [car, setCar] = useState({ year: "", make: "", model: "", body: "" });
   const onRed = tone === "onRed";
+  // Design G tries a flat, borderless plate; everything else is shared with E and F.
+  const flatPlate = useDesign() === "g";
   const valid = REGO_PATTERN.test(rego);
   const manualValid = /^(19|20)\d{2}$/.test(car.year) && car.make.trim() !== "" && car.model.trim() !== "";
   // Models follow the chosen make, as on the live quote app.
@@ -145,8 +148,20 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                 so it reads as a darker red. Dark grey screw holes sit on the centres of the 14px corner radius:
                 14px radius - 3px border - 4px dot radius = 7px in.
               */}
-              <div className="relative h-16 rounded-[14px] border-[3px] border-black/30 bg-white bg-clip-padding sm:w-[266px] sm:shrink-0">
-                {["top-[7px] left-[7px]", "top-[7px] right-[7px]", "bottom-[7px] left-[7px]", "right-[7px] bottom-[7px]"].map((spot) => (
+              <div
+                className={cn(
+                  "relative h-16 rounded-[14px] sm:w-[266px] sm:shrink-0",
+                  flatPlate
+                    ? // Design G: a flat take on a plate. No border; a hard-stop (no blur) split from white to the
+                      // light-grey token, and an inset rim drawn with zero-blur shadows: 5px of white, then a 2px grey line.
+                      "bg-[linear-gradient(to_bottom,white_50%,var(--color-light-grey)_50%)] shadow-[inset_0_0_0_5px_white,inset_0_0_0_7px_var(--color-lighter-grey)]"
+                    : "border-[3px] border-black/30 bg-white bg-clip-padding",
+                )}
+              >
+                {(flatPlate
+                  ? ["top-[10px] left-[10px]", "top-[10px] right-[10px]", "bottom-[10px] left-[10px]", "right-[10px] bottom-[10px]"]
+                  : ["top-[7px] left-[7px]", "top-[7px] right-[7px]", "bottom-[7px] left-[7px]", "right-[7px] bottom-[7px]"]
+                ).map((spot) => (
                   <span key={spot} aria-hidden="true" className={cn("absolute size-[8px] rounded-full bg-dark-grey/80", spot)} />
                 ))}
                 <input
