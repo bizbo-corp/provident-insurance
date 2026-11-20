@@ -7,6 +7,7 @@ export const regoFinder = {
   onRedHeading: "Start with your rego",
   timeNote: "Takes around 2 minutes.",
   onRedNoRegoLabel: "No rego handy?",
+  startTypingHint: "Just start typing",
   placeholder: "MYREGO",
   findLabel: "Search",
   onRedFindLabel: "Get my quote",

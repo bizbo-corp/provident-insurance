@@ -2,7 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { useDesign } from "@/components/variants/variant-provider";
@@ -29,6 +29,18 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
   const onRed = tone === "onRed";
   // Design G tries a flat, borderless plate; everything else is shared with E and F.
   const flatPlate = useDesign() === "g";
+  const plateRef = useRef<HTMLInputElement>(null);
+  const [plateFocused, setPlateFocused] = useState(false);
+
+  // Desktop only: put the cursor in the plate on load so people can just start typing. Skipped on touch
+  // screens, where focusing would pop the keyboard up over the page, and when arriving at an #anchor.
+  useEffect(() => {
+    if (!onRed || window.location.hash) return;
+    if (!window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) return;
+    plateRef.current?.focus({ preventScroll: true });
+    // The focus event can land before React is listening, so sync the hint state by hand.
+    setPlateFocused(document.activeElement === plateRef.current);
+  }, [onRed]);
   const valid = REGO_PATTERN.test(rego);
   const manualValid = /^(19|20)\d{2}$/.test(car.year) && car.make.trim() !== "" && car.model.trim() !== "";
   // Models follow the chosen make, as on the live quote app.
@@ -134,9 +146,21 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
         {onRed ? (
           <>
             {/* Each line does one job: the label says where to start, the button says what you get, the note says how long. */}
-            <label htmlFor={`rego-${tone}`} className="block text-xl font-bold text-white">
-              {regoFinder.onRedHeading}
-            </label>
+            <div className="flex items-baseline justify-between gap-3">
+              <label htmlFor={`rego-${tone}`} className="block text-xl font-bold text-white">
+                {regoFinder.onRedHeading}
+              </label>
+              {/* A quiet nudge while the plate is focused and empty, so the blinking cursor isn't the only sign. */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "hidden text-sm text-white/85 transition-opacity duration-300 lg:inline",
+                  plateFocused && !rego ? "opacity-100" : "opacity-0",
+                )}
+              >
+                {regoFinder.startTypingHint}
+              </span>
+            </div>
             {/*
               A real plate (white, screw holes, a faint see-through edge against the red) beside the design
               system's white pill button, which fills the rest of the row. White on red makes "Get my quote"
@@ -151,6 +175,8 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               <div
                 className={cn(
                   "relative h-16 rounded-[14px] sm:w-[266px] sm:shrink-0",
+                  // Focused: a soft white halo, so the plate visibly says "type here".
+                  "focus-within:outline-4 focus-within:outline-offset-2 focus-within:outline-white/60",
                   flatPlate
                     ? // Design G: a flat plate. No border; instead a hard (zero-blur) shadow offset 4px right and down,
                       // in 30% black, which reads on the red as a darker red.
@@ -165,7 +191,10 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                   <span key={spot} aria-hidden="true" className={cn("absolute size-[8px] rounded-full", flatPlate && !rego ? "bg-dark-grey/25" : "bg-dark-grey/80", spot)} />
                 ))}
                 <input
+                  ref={plateRef}
                   id={`rego-${tone}`}
+                  onFocus={() => setPlateFocused(true)}
+                  onBlur={() => setPlateFocused(false)}
                   value={rego}
                   maxLength={6}
                   autoComplete="off"
