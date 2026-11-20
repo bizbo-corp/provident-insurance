@@ -20,10 +20,22 @@ const FIELD =
  * what was found, and Next carries the rego into the quote form. `tone` suits
  * either a white modal or the red hero panel.
  */
-export function RegoFinder({ tone = "light", className }: { tone?: "light" | "onRed"; className?: string }) {
+export function RegoFinder({
+  tone = "light",
+  className,
+  initialRego = "",
+  onFind,
+}: {
+  tone?: "light" | "onRed";
+  className?: string;
+  /** Opens with this rego already searched, such as one handed over from the red card. */
+  initialRego?: string;
+  /** When set, a valid search calls this instead of showing the result here (the red card hands off to the modal). */
+  onFind?: (rego: string) => void;
+}) {
   const router = useRouter();
-  const [rego, setRego] = useState("");
-  const [found, setFound] = useState(false);
+  const [rego, setRego] = useState(initialRego);
+  const [found, setFound] = useState(REGO_PATTERN.test(initialRego));
   const [manual, setManual] = useState(false);
   const [car, setCar] = useState({ year: "", make: "", model: "", body: "" });
   const onRed = tone === "onRed";
@@ -49,7 +61,8 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
   // Always looks ready. With too few characters it just points back at the plate.
   const find = () => {
     setHint(!valid);
-    if (valid) setFound(true);
+    if (valid && onFind) onFind(rego);
+    else if (valid) setFound(true);
     else document.getElementById(`rego-${tone}`)?.focus();
   };
   const toQuote = (params: Record<string, string>) =>
@@ -207,34 +220,32 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
             <label htmlFor={`rego-${tone}`} className="block font-bold text-dark-grey">
               {regoFinder.label}
             </label>
-            <div className="mt-3 flex gap-2">
-            {/* A number plate: white, dotted corners, big spaced letters. */}
-            <div className="relative h-14 flex-1 rounded-lg border-2 border-dark-grey/40 bg-white">
-              {["top-2 left-2", "top-2 right-2", "bottom-2 left-2", "right-2 bottom-2"].map((spot) => (
-                <span key={spot} aria-hidden="true" className={cn("absolute size-1.5 rounded-full bg-dark-grey/30", spot)} />
-              ))}
-              <input
-                id={`rego-${tone}`}
-                value={rego}
-                maxLength={6}
-                autoComplete="off"
-                spellCheck={false}
-                placeholder={regoFinder.placeholder}
-                onChange={(event) => {
-                  setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
-                  setFound(false);
-                  setHint(false);
-                }}
-                className="size-full bg-transparent text-center text-3xl font-bold tracking-[0.2em] text-dark-grey uppercase outline-none placeholder:font-normal placeholder:text-dark-grey/25"
-              />
+            {/* Same build as the red card: a plate with screw holes beside a pill button, split 50/50. */}
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              <div className="relative h-16 min-w-0 rounded-[7px] border-2 border-dark-grey/30 bg-white">
+                {["top-[6px] left-[6px]", "top-[6px] right-[6px]", "bottom-[6px] left-[6px]", "right-[6px] bottom-[6px]"].map((spot) => (
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", rego ? "bg-dark-grey/80" : "bg-dark-grey/40", spot)} />
+                ))}
+                <input
+                  id={`rego-${tone}`}
+                  value={rego}
+                  maxLength={6}
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder={regoFinder.placeholder}
+                  onChange={(event) => {
+                    setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
+                    setFound(false);
+                    setHint(false);
+                  }}
+                  className="size-full bg-transparent px-[20px] text-center font-rego text-[34px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/40"
+                />
+              </div>
+              <Button type="submit" variant="primary" className="inline-flex h-16 min-w-0 items-center justify-center gap-2 px-4 text-lg font-bold whitespace-nowrap md:px-4">
+                {regoFinder.findLabel}
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </Button>
             </div>
-            <button
-              type="submit"
-              className="h-14 shrink-0 rounded-lg bg-black px-6 font-bold text-white hover:opacity-80"
-            >
-              {regoFinder.findLabel}
-            </button>
-          </div>
           </>
         )}
       </form>

@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, X } from "lucide-react";
+import { useState } from "react";
 import { Dialog, Tabs } from "radix-ui";
 import { RegoFinder } from "@/components/sections/rego-finder";
 import { Button } from "@/components/ui/button";
@@ -11,10 +12,21 @@ import { quoteDialog } from "@/content/design-e";
  * Car insurance, the usual pick, opens first with the rego finder. "Other insurance"
  * lists the other products. `children` is the trigger button.
  */
-export function QuoteDialog({ children }: { children: React.ReactNode }) {
+export function QuoteDialog({
+  children,
+  open,
+  onOpenChange,
+  initialRego,
+}: {
+  children?: React.ReactNode;
+  /** Controlled use, such as the red card opening it with a rego already searched. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  initialRego?: string;
+}) {
   return (
-    <Dialog.Root>
-      <Dialog.Trigger asChild>{children}</Dialog.Trigger>
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      {children && <Dialog.Trigger asChild>{children}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-sm" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
@@ -38,7 +50,8 @@ export function QuoteDialog({ children }: { children: React.ReactNode }) {
             </Tabs.List>
 
             <Tabs.Content value="car" className="pt-6 outline-none">
-              <RegoFinder />
+              {/* Keyed on the rego, so a new search from the red card starts fresh. */}
+              <RegoFinder key={initialRego} initialRego={initialRego} />
             </Tabs.Content>
 
             <Tabs.Content value="other" className="pt-6 outline-none">
@@ -89,5 +102,23 @@ export function QuoteDialogButton({
         {quoteDialog.buttonLabel}
       </Button>
     </QuoteDialog>
+  );
+}
+
+/**
+ * The red card's rego finder. A search opens the quote modal with that rego already
+ * looked up, so the result and next steps appear there rather than in the card.
+ */
+export function HeroRegoFinder() {
+  const [handedRego, setHandedRego] = useState<string | null>(null);
+  return (
+    <>
+      <RegoFinder tone="onRed" onFind={setHandedRego} />
+      <QuoteDialog
+        open={handedRego !== null}
+        onOpenChange={(open) => !open && setHandedRego(null)}
+        initialRego={handedRego ?? undefined}
+      />
+    </>
   );
 }

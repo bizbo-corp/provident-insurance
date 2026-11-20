@@ -51,7 +51,7 @@ export function ClaimDialog({
       ) : trigger === "outline" ? (
         // Design F's pinned mobile action.
         <Dialog.Trigger asChild>
-          <Button variant="outline" size="small" className={className}>
+          <Button variant="outline" className={className}>
             {claimInfo.buttonLabel}
           </Button>
         </Dialog.Trigger>

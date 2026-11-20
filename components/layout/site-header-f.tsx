@@ -13,6 +13,9 @@ import { cn } from "@/lib/utils";
 
 type MenuItem = { label: string; description: string; href: string };
 
+/** Header buttons share one size: the design system's pill, with a 1px edge on both so they match exactly. */
+const HEADER_BUTTON = "px-6 py-2 text-base md:px-6 md:py-2.5";
+
 /** A top-level item with a panel of links, each with a one-line description. Opens on hover or keyboard focus. */
 function Dropdown({ label, items }: { label: string; items: MenuItem[] }) {
   return (
@@ -155,8 +158,8 @@ export function SiteHeaderF() {
           </ul>
 
           <div className="ml-auto flex items-center gap-2 xl:ml-6">
-            <ClaimDialog trigger="outline" className="hidden px-6 py-2 sm:inline-block" />
-            <QuoteDialogButton className="hidden px-6 py-2 sm:inline-block" />
+            <ClaimDialog trigger="outline" className={cn("hidden sm:inline-block", HEADER_BUTTON)} />
+            <QuoteDialogButton className={cn("hidden border border-transparent sm:inline-block", HEADER_BUTTON)} />
             <button
               type="button"
               aria-label="Open menu"

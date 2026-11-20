@@ -7,8 +7,7 @@ import { Hero } from "@/components/sections/hero";
 import { IconCardGrid } from "@/components/sections/icon-card-grid";
 import { PromoBanner } from "@/components/sections/promo-banner";
 import { TwoColumnBlock } from "@/components/sections/two-column-block";
-import { QuoteDialogButton } from "@/components/sections/quote-dialog";
-import { RegoFinder } from "@/components/sections/rego-finder";
+import { HeroRegoFinder, QuoteDialogButton } from "@/components/sections/quote-dialog";
 import type { DesignProps } from "@/components/designs/types";
 import { designCHeroCta } from "@/content/design-c";
 import { carHeroCopy } from "@/content/design-e";
@@ -33,7 +32,7 @@ export function CarDesignE({ reviews }: DesignProps) {
         reviews={reviews}
         rating={googleRating}
         reviewCard="fade"
-        cta={<RegoFinder tone="onRed" />}
+        cta={<HeroRegoFinder />}
         reviewsQuoteAction={<QuoteDialogButton className="w-full text-center" />}
         panelPosition="stack"
       />
