@@ -180,15 +180,15 @@ export function RegoFinder({
                   "relative h-16 min-w-0 rounded-[7px]",
                   // Focused: a thin, faint white halo set 6px out, clear of the 4px shadow, so it just says "type here".
                   blackPlate
-                    ? // H: the focus ring is the plate's own grey, so it reads as part of the plate.
-                      "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-dark-grey"
+                    ? // H: a white focus ring, matching every other focus ring in H.
+                      "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-white"
                     : "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
                   flatPlate
                     ? // Design G: a flat plate, white on the red with no border or shadow.
                       blackPlate
                       ? // Design H: a dark plate in the logo grey (dark-grey, #4A4B4C), with a barely-there top-to-bottom
-                        // gradient (the bottom is 6% darker) and one soft shadow underneath. No bevel.
-                        "bg-[linear-gradient(to_bottom,var(--color-dark-grey),color-mix(in_srgb,var(--color-dark-grey)_94%,black))] shadow-[0_2px_6px_rgb(0_0_0/0.18)]"
+                        // gradient (the bottom is 6% darker) and the same soft shadow (shadow-md) as the button and review cards.
+                        "bg-[linear-gradient(to_bottom,var(--color-dark-grey),color-mix(in_srgb,var(--color-dark-grey)_94%,black))] shadow-md"
                       : "bg-white"
                     : "border-[3px] border-black/30 bg-white bg-clip-padding",
                 )}

@@ -144,3 +144,13 @@ html:has([data-surface="review"]) body {
 
 
 
+
+/*
+ * Design H: every focus ring is a white outline, offset from the element. A faint
+ * dark halo just outside the white keeps it visible on light backgrounds too.
+ */
+html[data-design="h"] :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px rgb(0 0 0 / 0.18);
+}

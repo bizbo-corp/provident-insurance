@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
   ALL_FEATURES,
   serialiseVariant,
@@ -46,6 +46,11 @@ export function VariantProvider({
     (enabled: FeatureId[]) => setVariant({ design: state.design, enabled }),
     [setVariant, state.design],
   );
+
+  // Lets global CSS follow the design, such as design H's white focus rings.
+  useEffect(() => {
+    document.documentElement.dataset.design = state.design ?? "";
+  }, [state.design]);
 
   const value = useMemo(
     () => ({ ...state, setVariant, setEnabled }),

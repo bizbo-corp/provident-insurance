@@ -14,6 +14,7 @@ import {
   Stars,
 } from "@/components/sections/google-reviews";
 import { Button } from "@/components/ui/button";
+import { useDesign } from "@/components/variants/variant-provider";
 import { reviewsDialog } from "@/content/design-d";
 import { QUOTE_HREF } from "@/content/site";
 import type { GoogleRating, GoogleReview } from "@/content/types";
@@ -34,6 +35,7 @@ export function HeroReviewsPanel({
   /** Replaces the "Get a quote" link, such as design E's quote modal. */
   quoteAction?: React.ReactNode;
 }) {
+  const greyCard = useDesign() === "h";
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
   const [open, setOpen] = useState(false);
@@ -67,7 +69,11 @@ export function HeroReviewsPanel({
             <Dialog.Trigger asChild>
               <button
                 type="button"
-                className="block w-full rounded-card bg-black/55 px-4 py-4 text-left text-white shadow-md backdrop-blur-md hover:bg-black/65 hover:opacity-100 lg:px-8"
+                className={cn(
+                  "block w-full rounded-card px-4 py-4 text-left text-white shadow-md backdrop-blur-md hover:opacity-100 lg:px-8",
+                  // H: the same logo grey as the rego plate, so the dark elements match.
+                  greyCard ? "bg-dark-grey/90 hover:bg-dark-grey" : "bg-black/55 hover:bg-black/65",
+                )}
               >
                 {/* Every quote sits in the same grid cell, so the card keeps the height of the longest. */}
                 <span className="grid" aria-live="off">
