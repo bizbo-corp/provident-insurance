@@ -14,7 +14,7 @@
   --font-sans: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
   /* Design E rego plate: a system font, so nothing extra to download. */
-  --font-plate: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-rego: Arial, "Helvetica Neue", Helvetica, sans-serif;
 
   /* Marketing site palette */
   --color-primary-dark: #bb000e;

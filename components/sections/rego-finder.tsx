@@ -156,7 +156,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                     setFound(false);
                     setHint(false);
                   }}
-                  className="size-full bg-transparent px-8 text-center font-plate text-[2rem] font-bold tracking-[0.08em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/25"
+                  className="size-full bg-transparent px-8 text-center font-rego text-[2rem] font-bold tracking-[0.08em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/25"
                 />
               </div>
               <Button
