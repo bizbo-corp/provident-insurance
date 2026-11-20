@@ -179,33 +179,30 @@ export function RegoFinder({
                 className={cn(
                   "relative h-16 min-w-0 rounded-[7px]",
                   // Focused: a thin, faint white halo set 6px out, clear of the 4px shadow, so it just says "type here".
-                  "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
+                  blackPlate
+                    ? // H: the focus ring is the plate's own black, so it reads as part of the plate.
+                      "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-black/90"
+                    : "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
                   flatPlate
                     ? // Design G: a flat plate, white on the red with no border or shadow.
                       blackPlate
-                      ? // Design H: a black NZ plate, 95% black over the red so a trace of the brand shows through.
-                        "bg-black/95"
+                      ? // Design H: a black NZ plate with a soft, slightly neumorphic finish: a faint top-to-bottom sheen,
+                        // a 1px light edge top-left and a dark edge bottom-right (pressed metal), and a soft drop below.
+                        "bg-[linear-gradient(to_bottom,rgb(38_38_39/0.95),rgb(8_8_8/0.95))] shadow-[inset_1px_1px_0_rgb(255_255_255/0.12),inset_-1px_-1px_0_rgb(0_0_0/0.7),0_3px_8px_rgb(0_0_0/0.28)]"
                       : "bg-white"
                     : "border-[3px] border-black/30 bg-white bg-clip-padding",
                 )}
               >
-                {/*
-                  Design H: a pressed-plate rim, flat. A 2px line in the logo's grey (dark-grey, #4A4B4C) set 4px in from
-                  the edge, like the raised border on a real NZ plate.
-                */}
-                {blackPlate && (
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-[4px] rounded-[4px] border-2 border-dark-grey" />
-                )}
                 {(blackPlate
-                  ? ["top-[12px] left-[12px]", "top-[12px] right-[12px]", "bottom-[12px] left-[12px]", "right-[12px] bottom-[12px]"]
+                  ? ["top-[9px] left-[10px]", "top-[9px] right-[10px]", "bottom-[9px] left-[10px]", "right-[10px] bottom-[9px]"]
                   : flatPlate
                   ? ["top-[8px] left-[8px]", "top-[8px] right-[8px]", "bottom-[8px] left-[8px]", "right-[8px] bottom-[8px]"]
                   : ["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"]
                 ).map((spot) => (
                   <span key={spot} aria-hidden="true" className={cn(
                       "absolute size-[6px] rounded-full",
-                      // H: subtle screw caps in the logo grey, just lifted off the black.
-                      blackPlate ? "bg-dark-grey" : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
+                      // H: subtle screw caps in the logo grey, with a hint of a domed highlight.
+                      blackPlate ? "bg-dark-grey shadow-[inset_0_1px_0_rgb(255_255_255/0.15)]" : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
                       spot,
                     )} />
                 ))}
