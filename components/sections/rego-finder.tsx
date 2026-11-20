@@ -140,9 +140,14 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
               the strongest thing on the page.
             */}
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-              <div className="relative h-16 rounded-lg border border-black/35 bg-white sm:w-[15rem] sm:shrink-0">
-                {["top-2 left-2.5", "top-2 right-2.5", "bottom-2 left-2.5", "right-2.5 bottom-2"].map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-2 rounded-full bg-dark-grey/30 shadow-inner", spot)} />
+              {/*
+                The edge is 2px of 30% black over the red (bg-clip-padding keeps the white out from under it),
+                so it reads as a darker red. Screw holes sit on the centres of the 14px corner radius:
+                14px radius - 2px border - 4px dot radius = 8px in from the inner edge.
+              */}
+              <div className="relative h-16 rounded-[14px] border-2 border-black/30 bg-white bg-clip-padding sm:w-[266px] sm:shrink-0">
+                {["top-[8px] left-[8px]", "top-[8px] right-[8px]", "bottom-[8px] left-[8px]", "right-[8px] bottom-[8px]"].map((spot) => (
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[8px] rounded-full bg-dark-grey/30", spot)} />
                 ))}
                 <input
                   id={`rego-${tone}`}
@@ -156,7 +161,7 @@ export function RegoFinder({ tone = "light", className }: { tone?: "light" | "on
                     setFound(false);
                     setHint(false);
                   }}
-                  className="size-full bg-transparent px-8 text-center font-rego text-[2rem] font-bold tracking-[0.08em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/25"
+                  className="size-full bg-transparent px-[24px] text-center font-rego text-[42px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/25"
                 />
               </div>
               <Button
