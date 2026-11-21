@@ -8,8 +8,16 @@ import { NavLink } from "@/components/layout/nav-link";
 import { useHideOnScrollDown, usePublishHeight } from "@/components/layout/header-hooks";
 import { ClaimDialog } from "@/components/sections/claim-dialog";
 import { QuoteDialog, QuoteDialogButton } from "@/components/sections/quote-dialog";
-import { navH } from "@/content/design-h";
+import { Button } from "@/components/ui/button";
+import { useDesign } from "@/components/variants/variant-provider";
+import { navH, quoteDialog } from "@/content/design-h";
+import { QUOTE_HREF } from "@/content/site";
 import { cn } from "@/lib/utils";
+
+/** After opens the quote modal from Get a quote. Navigation shows the new header on its own, so it goes straight to the quote form. */
+function useQuoteModal() {
+  return useDesign() === "h";
+}
 
 type MenuItem = { label: string; description: string; href: string; external?: boolean };
 
@@ -84,6 +92,7 @@ function ClaimsMenu({ className }: { className?: string }) {
 
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { utility } = navH;
+  const quoteModal = useQuoteModal();
   const section = (title: string, items: MenuItem[]) => (
     <div className="border-t border-lighter-grey py-4">
       <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{title}</p>
@@ -114,18 +123,25 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           <X className="size-6" aria-hidden="true" />
         </button>
       </div>
-      {/* Car insurance is a section, with Get a quote nested as a quiet menu item (it opens the quote modal
-        // and closes the menu) above the link to the car insurance page. */}
+      {/* Car insurance is a section, with Get a quote nested as a quiet menu item (it opens the quote modal in
+          After, or goes to the quote form in Navigation, and closes the menu) above the link to the car insurance page. */}
         <div className="mt-4 border-t border-lighter-grey py-4">
           <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.car.label}</p>
           <ul className="mt-2 -mx-4">
             <li onClickCapture={onClose}>
-              <QuoteDialog>
-                <button type="button" className="block w-full rounded-xl px-4 py-2 text-left hover:bg-light-grey">
+              {quoteModal ? (
+                <QuoteDialog>
+                  <button type="button" className="block w-full rounded-xl px-4 py-2 text-left hover:bg-light-grey">
+                    <span className="block font-bold">{navH.mobileQuote.label}</span>
+                    <span className="block text-sm text-dark-grey/80">{navH.mobileQuote.description}</span>
+                  </button>
+                </QuoteDialog>
+              ) : (
+                <Link href={QUOTE_HREF} className="block rounded-xl px-4 py-2 no-underline hover:bg-light-grey">
                   <span className="block font-bold">{navH.mobileQuote.label}</span>
                   <span className="block text-sm text-dark-grey/80">{navH.mobileQuote.description}</span>
-                </button>
-              </QuoteDialog>
+                </Link>
+              )}
             </li>
             <li>
               <a href={navH.car.href} className="block rounded-xl px-4 py-2 no-underline hover:bg-light-grey" onClick={onClose}>
@@ -175,6 +191,7 @@ export function SiteHeaderH() {
   const ref = usePublishHeight<HTMLDivElement>();
   const [menuOpen, setMenuOpen] = useState(false);
   const { utility } = navH;
+  const quoteModal = useQuoteModal();
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -220,7 +237,13 @@ export function SiteHeaderH() {
 
           <div className="ml-auto flex items-center gap-2 xl:ml-6">
             <ClaimsMenu className="hidden sm:block" />
-            <QuoteDialogButton className={cn("hidden border border-transparent sm:inline-block", HEADER_BUTTON)} />
+            {quoteModal ? (
+              <QuoteDialogButton className={cn("hidden border border-transparent sm:inline-block", HEADER_BUTTON)} />
+            ) : (
+              <Button asChild variant="primary" size="wide" className={cn("hidden border border-transparent sm:inline-block", HEADER_BUTTON)}>
+                <Link href={QUOTE_HREF}>{quoteDialog.buttonLabel}</Link>
+              </Button>
+            )}
             <button
               type="button"
               aria-label="Open menu"

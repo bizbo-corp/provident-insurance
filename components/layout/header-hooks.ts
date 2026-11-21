@@ -41,9 +41,9 @@ export function usePublishHeight<T extends HTMLElement>() {
 }
 
 
-/** True when design H's navigation and footer should show: H, on a page that has it. */
+/** True when the new navigation and footer should show: Navigation or After, on a page that has them. */
 export function useNavH() {
   const pathname = usePathname();
   const design = useDesign();
-  return design === "h" && designsForPath(pathname).some((item) => item.id === design);
+  return (design === "nav" || design === "h") && designsForPath(pathname).some((item) => item.id === design);
 }

@@ -2,12 +2,13 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
-  ALL_FEATURES,
+  DEFAULT_VARIANT,
   serialiseVariant,
   VARIANT_COOKIE,
   type DesignId,
   type DesignPage,
   type FeatureId,
+  type TestimonialOptions,
   type VariantState,
 } from "@/lib/variants";
 
@@ -18,8 +19,7 @@ type VariantContextValue = VariantState & {
 };
 
 const VariantContext = createContext<VariantContextValue>({
-  design: null,
-  enabled: ALL_FEATURES,
+  ...DEFAULT_VARIANT,
   setVariant: () => {},
   setEnabled: () => {},
 });
@@ -43,8 +43,8 @@ export function VariantProvider({
   }, []);
 
   const setEnabled = useCallback(
-    (enabled: FeatureId[]) => setVariant({ design: state.design, enabled }),
-    [setVariant, state.design],
+    (enabled: FeatureId[]) => setVariant({ ...state, enabled }),
+    [setVariant, state],
   );
 
   // Lets global CSS follow the design, such as design H's white focus rings.
@@ -68,9 +68,14 @@ export function useFeature(id: FeatureId) {
   return useContext(VariantContext).enabled.includes(id);
 }
 
-/** The named design that's switched on, or null for plain before/after. */
+/** The named version that's switched on, or null for Before or a hand-picked mix. */
 export function useDesign() {
   return useContext(VariantContext).design;
+}
+
+/** The Testimonials version's hero card options. */
+export function useTestimonialOptions(): TestimonialOptions {
+  return useContext(VariantContext).testimonials;
 }
 
 /** Renders `children` only in the after state, or `before` otherwise. */

@@ -1,15 +1,13 @@
+import { TestimonialsHero } from "@/components/designs/testimonials-hero";
+import type { DesignProps } from "@/components/designs/types";
 import { ClosedPlans } from "@/components/sections/closed-plans";
 import { CoverComparison } from "@/components/sections/cover-comparison";
 import { FaqSection } from "@/components/sections/faq-section";
 import { GoogleReviews } from "@/components/sections/google-reviews";
 import { HelpStrip } from "@/components/sections/help-strip";
-import { Hero } from "@/components/sections/hero";
 import { IconCardGrid } from "@/components/sections/icon-card-grid";
 import { PromoBanner, PromoStrip } from "@/components/sections/promo-banner";
 import { TwoColumnBlock } from "@/components/sections/two-column-block";
-import { ClaimDialog } from "@/components/sections/claim-dialog";
-import type { DesignProps } from "@/components/designs/types";
-import { designCHeroCta } from "@/content/design-c";
 import {
   carHero,
   closedPlans,
@@ -22,19 +20,12 @@ import { carInsuranceFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
 import { carPromo, promoStrip, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
-/** Design D. As C, but fading customer quotes sit on a dark card over the rating, and either card opens a reviews modal. */
-export function CarDesignD({ reviews }: DesignProps) {
+/** Testimonials. The live page with the new reviews: the hero card (options on the switch) and the Google reviews section. */
+export function CarTestimonials({ reviews }: DesignProps) {
   return (
     <>
       <PromoStrip {...promoStrip} />
-      <Hero
-        hero={{ ...carHero, ctaLabel: designCHeroCta }}
-        reviews={reviews}
-        rating={googleRating}
-        reviewCard="fade"
-        panelPosition="skyline"
-        secondaryAction={<ClaimDialog />}
-      />
+      <TestimonialsHero hero={carHero} reviews={reviews} rating={googleRating} />
       <PromoBanner promo={carPromo} />
       <IconCardGrid title={coverLevelsIntro.title} intro={coverLevelsIntro.body} cards={coverLevels} />
       <CoverComparison />

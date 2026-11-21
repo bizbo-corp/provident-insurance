@@ -27,24 +27,23 @@ Live is two products with separate themes, so tokens are kept apart.
 
 ## Before and after
 
-"Before" is the live baseline. It must stay identical to the live site. With no choice saved, the site defaults to "After", so the newest version shows first. Never edit baseline markup or copy to make room for a change.
+"Before" is the live baseline. It must stay identical to the live site. With no choice saved, the site shows "After", the full solution, so the newest version shows first. Never edit baseline markup or copy to make room for a change.
 
-- Each change has an id in `lib/variants.ts`. Read it with `useFeature(id)` or wrap markup in `<Feature id="...">`.
-- The floating toggle switches between Before, After, or any mix via Pick.
-- Share a state with `?v=before`, `?v=after`, or a list such as `?v=social-proof,benefits-table`. The choice is kept in a cookie.
+The floating switch reads **Before · Testimonials · Navigation · After · Pick**. Testimonials and Navigation only show on the home and car insurance pages; elsewhere it's Before, After and Pick.
+
+- **Testimonials** is the live page plus the new reviews: the hero review card and the Google reviews section. When it's on, the switch shows two options for the hero card. Size: Large sits right under the red panel, Small is pinned to the foot of the hero. Quote box: On adds customer quotes (scrolling in the large card, fading on a grey box over the small one), Off shows the Google rating only.
+- **Navigation** is the live page plus the new header, footer and mobile menu. Get a quote goes straight to the quote form here; the quote modal belongs to After.
+- **After** is everything together: the quote modal and rego finder, the new navigation, the claims menu, the reviews, the dark plate, and every change under Pick. Its id is `h`.
+- **Pick** switches individual changes (mostly in the quote form) on and off. Read them with `useFeature(id)` or wrap markup in `<Feature id="...">`.
+
+How it fits together:
+
+- Versions are listed in `DESIGNS` in `lib/variants.ts`, with the pages that have their own layout for each. `featuresFor()` says which Pick changes each one switches on.
+- Each page's layouts live in `components/designs/<page>/`: `base.tsx` (Before), `testimonials.tsx` and `h.tsx` (After). Navigation uses `base.tsx`; `SiteHeader` and `SiteFooter` swap in `SiteHeaderH` and `SiteFooterH`. After's copy lives in `content/design-h.ts`.
+- Share a state with `?v=before`, `?v=nav`, `?v=h`, `?v=testimonials.large.quotes` (or `.small`, `.rating`), or a list such as `?v=social-proof,benefits-table`. The choice is kept in a cookie. Older links still work: `?v=after` and `?v=e` to `g` open After, `?v=c` and `?v=d` open Testimonials small, without and with the quote box.
+- Never edit `base.tsx` to suit a version. If a version needs a shared section to look different, give that section a prop.
 - When a change is approved, it becomes baseline only once it's on the live site. Remove its switch at that point.
 - Tokens listed under "after only" in `globals.css` must not appear in baseline markup.
-
-### Named designs (C and on)
-
-The home page and car insurance page can also show whole alternative designs, picked from the same floating switch (Before, After, C, D, H, Pick). C adds the claim modal and a rating-only hero card. D builds on C with fading quotes on a dark card and a reviews modal. H builds on D: "Get a quote" opens a quote modal with the rego finder and other insurance, the car page has the rego finder (a dark number plate) in the red panel and keeps only the Google rating under it, and `SiteHeader` and `SiteFooter` swap in `SiteHeaderH` and `SiteFooterH`. H's copy lives in `content/design-h.ts`. The extra buttons only appear on pages that have that design. (E, F and G were earlier steps towards H and have been removed.)
-
-- Designs are listed in `DESIGNS` in `lib/variants.ts`, with the pages each one covers.
-- Each page's designs live in `components/designs/<page>/`. `base.tsx` is before and after, `c.tsx` is design C. The page file only fetches data and picks one with `<PageDesigns>`.
-- A named design runs with every feature on, so shared sections such as the hero show their "after" state.
-- Share a design with `?v=c`.
-- To add design D: add `{ id: "d", label: "D", pages: ["home", "car"] }` to `DESIGNS`, copy `c.tsx` to `d.tsx` in each page folder, rename the component, and add `d: <HomeDesignD reviews={reviews} />` to that page's `designs` map.
-- Never edit `base.tsx` to suit a named design. If a design needs a shared section to look different, give that section a prop.
 
 ## Tokens
 

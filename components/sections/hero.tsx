@@ -31,10 +31,11 @@ export function Hero({
   reviews?: GoogleReview[];
   rating?: GoogleRating;
   /**
-   * What the "after" card under the hero shows: scrolling reviews with the rating,
-   * the rating alone, or (design D) fading quotes on a dark card over the rating.
+   * What the "after" card shows. Under the red panel: scrolling reviews with the rating
+   * ("carousel") or the rating alone ("panelRating"). Pinned to the foot of the hero:
+   * the rating alone ("rating") or fading quotes on a dark card over it ("fade").
    */
-  reviewCard?: "carousel" | "rating" | "fade";
+  reviewCard?: "carousel" | "panelRating" | "rating" | "fade";
   /** A second button beside the CTA, such as design C's "Make a claim". */
   secondaryAction?: React.ReactNode;
   /**
@@ -54,6 +55,7 @@ export function Hero({
 }) {
   const socialProof = useFeature("social-proof");
   const stack = panelPosition === "stack";
+  const underPanel = reviewCard === "carousel" || reviewCard === "panelRating";
   return (
     <div className={cn("relative", stack && "lg:flex lg:min-h-[calc(100svh-var(--nav-height,97px))] lg:flex-col lg:justify-between")}>
       <Image
@@ -78,7 +80,7 @@ export function Hero({
         style={panelPosition === "skyline" ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%`, "--hero-skyline-gap": `${SKYLINE_GAP}%` } as React.CSSProperties) : undefined}
       >
         <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0", stack && "lg:py-6")}>
-          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 [--focus-ring:white] lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0", stack && "lg:max-w-[38rem] lg:p-10")}>
+          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 [--focus-ring:white] lg:max-w-xl", socialProof && underPanel && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0", stack && "lg:max-w-[38rem] lg:p-10")}>
             {hero.eyebrow ? (
               <>
                 <h1 className="mb-2 text-sm font-bold tracking-widest text-white/85 uppercase">{hero.eyebrow}</h1>
@@ -102,10 +104,15 @@ export function Hero({
               <HeroReviewCard reviews={reviews} rating={rating} />
             </Feature>
           )}
+          {reviewCard === "panelRating" && (
+            <Feature id="social-proof">
+              <HeroRatingCard rating={rating} />
+            </Feature>
+          )}
         </div>
       </div>
       {/* The review cards are pinned to the foot of the image on desktop, and follow the panel on phones. The full-width strip lets clicks through to the panel; only the cards catch them. */}
-      {reviewCard !== "carousel" && (
+      {!underPanel && (
         <Feature id="social-proof">
           <div
             className={cn(
