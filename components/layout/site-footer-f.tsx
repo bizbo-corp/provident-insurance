@@ -33,7 +33,7 @@ function Column({ title, links }: { title: string; links: NavLinkData[] }) {
  */
 export function SiteFooterF() {
   return (
-    <footer data-site-footer className="bg-dark-grey px-8 py-12 text-sm text-white">
+    <footer data-site-footer className="bg-dark-grey px-8 py-12 text-sm text-white [--focus-ring:white]">
       <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-6">
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <Link href="/">

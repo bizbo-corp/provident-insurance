@@ -146,11 +146,17 @@ html:has([data-surface="review"]) body {
 
 
 /*
- * Design H: every focus ring is a white outline, offset from the element. A faint
- * dark halo just outside the white keeps it visible on light backgrounds too.
+ * Design H: one focus ring everywhere, a single 2px line offset 3px from the
+ * element. Its colour follows the surface: the logo grey on light areas, white
+ * on dark or red ones (those set --focus-ring: white). Either way it keeps at
+ * least 3:1 contrast with what's next to it (WCAG 2.4.7 and 2.4.13), without a
+ * second stroke. Plate inputs show the ring on the plate itself, not the field.
  */
+html { --focus-ring: var(--color-dark-grey); }
 html[data-design="h"] :focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
-  box-shadow: 0 0 0 7px rgb(0 0 0 / 0.18);
+}
+html[data-design="h"] [data-plate-input]:focus-visible {
+  outline: none;
 }

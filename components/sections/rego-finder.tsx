@@ -199,8 +199,8 @@ export function RegoFinder({
                   "@container relative h-16 min-w-0 rounded-[7px]",
                   // Focused: a thin, faint white halo set 6px out, clear of the 4px shadow, so it just says "type here".
                   blackPlate
-                    ? // H: a white focus ring, matching every other focus ring in H.
-                      "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-white"
+                    ? // H: the plate carries the focus ring (the shared --focus-ring colour, white on the red card).
+                      "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-(--focus-ring)"
                     : "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
                   flatPlate
                     ? // Design G: a flat plate, white on the red with no border or shadow.
@@ -228,6 +228,7 @@ export function RegoFinder({
                 <input
                   ref={plateRef}
                   id={`rego-${tone}`}
+                  data-plate-input
                   value={rego}
                   maxLength={7}
                   autoComplete="off"
@@ -275,7 +276,14 @@ export function RegoFinder({
             </label>
             {/* Same build as the red card: a plate with screw holes beside a pill button, split 50/50. */}
             <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              <div className={cn("@container relative h-16 min-w-0 rounded-[7px]", blackPlate ? DARK_PLATE : "border-2 border-dark-grey/30 bg-white")}>
+              <div
+                className={cn(
+                  "@container relative h-16 min-w-0 rounded-[7px]",
+                  blackPlate
+                    ? cn(DARK_PLATE, "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-(--focus-ring)")
+                    : "border-2 border-dark-grey/30 bg-white",
+                )}
+              >
                 {["top-[6px] left-[6px]", "top-[6px] right-[6px]", "bottom-[6px] left-[6px]", "right-[6px] bottom-[6px]"].map((spot) => (
                   <span
                     key={spot}
@@ -285,6 +293,7 @@ export function RegoFinder({
                 ))}
                 <input
                   id={`rego-${tone}`}
+                  data-plate-input
                   value={rego}
                   maxLength={7}
                   autoComplete="off"

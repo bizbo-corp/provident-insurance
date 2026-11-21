@@ -75,7 +75,7 @@ export function Hero({
         style={panelPosition === "skyline" ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%`, "--hero-skyline-gap": `${SKYLINE_GAP}%` } as React.CSSProperties) : undefined}
       >
         <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0", stack && "lg:py-6")}>
-          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0", stack && "lg:max-w-[38rem] lg:p-10")}>
+          <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 [--focus-ring:white] lg:max-w-xl", socialProof && reviewCard === "carousel" && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0", stack && "lg:max-w-[38rem] lg:p-10")}>
             {hero.eyebrow ? (
               <>
                 <h1 className="mb-2 text-sm font-bold tracking-widest text-white/85 uppercase">{hero.eyebrow}</h1>

@@ -55,7 +55,7 @@ export function HeroReviewsPanel({
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <div
-        className="mx-4 my-4 space-y-2 lg:mx-0 lg:my-0 lg:w-[384px]"
+        className="mx-4 my-4 space-y-2 lg:mx-0 lg:my-0 lg:w-[384px] lg:[--focus-ring:white]"
         onPointerEnter={() => setPaused(true)}
         onPointerLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
