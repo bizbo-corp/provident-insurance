@@ -24,6 +24,7 @@ export function QuoteDialog({
   onOpenChange?: (open: boolean) => void;
   initialRego?: string;
 }) {
+  const [carFound, setCarFound] = useState(true);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       {children && <Dialog.Trigger asChild>{children}</Dialog.Trigger>}
@@ -33,10 +34,12 @@ export function QuoteDialog({
           {initialRego ? (
             // From the car page with a rego already found: no tabs, just confirm the car and carry on.
             <>
-              <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{quoteDialog.confirmTitle}</Dialog.Title>
+              <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">
+                {carFound ? quoteDialog.confirmTitle : quoteDialog.title}
+              </Dialog.Title>
               <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>
               <div className="mt-5">
-                <RegoFinder key={initialRego} initialRego={initialRego} />
+                <RegoFinder key={initialRego} initialRego={initialRego} onFoundChange={setCarFound} />
               </div>
             </>
           ) : (

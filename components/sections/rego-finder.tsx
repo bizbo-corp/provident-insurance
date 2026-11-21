@@ -25,6 +25,7 @@ export function RegoFinder({
   className,
   initialRego = "",
   onFind,
+  onFoundChange,
 }: {
   tone?: "light" | "onRed";
   className?: string;
@@ -32,13 +33,13 @@ export function RegoFinder({
   initialRego?: string;
   /** When set, a valid search calls this instead of showing the result here (the red card hands off to the modal). */
   onFind?: (rego: string) => void;
+  /** Lets the modal match its title to the stage: "Is this your car?" once one is found. */
+  onFoundChange?: (found: boolean) => void;
 }) {
   const router = useRouter();
   const [rego, setRego] = useState(initialRego);
   const [found, setFound] = useState(REGO_PATTERN.test(initialRego));
-  // Arriving from the car page with a rego already found: show a confirmation (plate and car) and hide the
-  // search form until they choose "Search again".
-  const [confirming, setConfirming] = useState(REGO_PATTERN.test(initialRego));
+  useEffect(() => onFoundChange?.(found), [found, onFoundChange]);
   // The red card's button shows a brief "searching" state before the modal opens.
   const [searching, setSearching] = useState(false);
   const [manual, setManual] = useState(false);
@@ -260,7 +261,7 @@ export function RegoFinder({
               </Button>
             </div>
           </>
-        ) : confirming ? null : (
+        ) : found ? null : (
           <>
             <label htmlFor={`rego-${tone}`} className="block font-bold text-dark-grey">
               {regoFinder.label}
@@ -286,10 +287,9 @@ export function RegoFinder({
                   className="size-full bg-transparent px-[20px] text-center font-rego text-[34px] font-bold tracking-[0.06em] text-dark-grey uppercase outline-none placeholder:text-dark-grey/40"
                 />
               </div>
-              {/* Once a car is found, Search steps back to the outlined secondary style, so "Confirm and proceed" leads. */}
               <Button
                 type="submit"
-                variant={found ? "outline" : "primary"}
+                variant="primary"
                 className="inline-flex h-16 min-w-0 items-center justify-center gap-2 px-4 text-lg font-bold whitespace-nowrap md:px-4"
               >
                 {regoFinder.findLabel}
@@ -302,51 +302,48 @@ export function RegoFinder({
 
       <div aria-live="polite">
         {hint && <p className={cn("mt-2 text-sm font-bold", text)}>{regoFinder.hintLabel}</p>}
-        {found && (
-          <div className={cn("rounded-card bg-light-grey p-4 text-dark-grey", confirming ? "p-5" : "mt-4")}>
-            {confirming && (
-              // The rego they entered, shown as a plate, so they can check it at a glance.
-              <div className="relative mb-4 flex h-14 w-[13rem] items-center justify-center rounded-[7px] border-2 border-dark-grey/30 bg-white">
-                {["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"].map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-[5px] rounded-full bg-dark-grey/70", spot)} />
-                ))}
-                <span className="font-rego text-[30px] font-bold tracking-[0.06em] text-dark-grey">{rego}</span>
-              </div>
-            )}
-            <p className="text-lg leading-tight font-bold">{regoFinder.sampleVehicle.title}</p>
-            <p className="mt-1 text-sm text-dark-grey/70">{regoFinder.sampleVehicle.detail}</p>
-          </div>
-        )}
       </div>
 
       {found ? (
-        <>
-          <p className={cn("mt-3 text-sm", onRed ? "text-white" : "text-dark-grey")}>
-            <span className="font-bold">{regoFinder.notYoursTitle}</span>{" "}
-            <button
-              type="button"
-              className="underline underline-offset-4"
-              onClick={() => {
-                setFound(false);
-                setConfirming(false);
-              }}
-            >
-              {regoFinder.searchAgainLabel}
-            </button>{" "}
-            or{" "}
-            <button type="button" className="underline underline-offset-4" onClick={switchToManual}>
-              {regoFinder.manualLabel}
-            </button>
-          </p>
+        /*
+         * One confirmation group (common region): their rego as a plate beside the car it matched, with the
+         * "not your car?" escape hatches inside the same card, so everything about this car sits together.
+         * The single primary action follows on its own, full width, bold, with an arrow like Get my quote.
+         */
+        <div aria-live="polite">
+          <div className="rounded-card bg-light-grey p-5 text-dark-grey">
+            <div className="flex items-center gap-4">
+              <div className="relative flex h-14 w-[9.5rem] shrink-0 items-center justify-center rounded-[7px] border-2 border-dark-grey/30 bg-white">
+                {["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"].map((spot) => (
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[5px] rounded-full bg-dark-grey/70", spot)} />
+                ))}
+                <span className="font-rego text-[26px] font-bold tracking-[0.06em] text-dark-grey">{rego}</span>
+              </div>
+              <div className="min-w-0">
+                <p className="text-lg leading-tight font-bold">{regoFinder.sampleVehicle.title}</p>
+                <p className="mt-1 text-sm leading-snug text-dark-grey/70">{regoFinder.sampleVehicle.detail}</p>
+              </div>
+            </div>
+            <p className="mt-4 border-t border-lighter-grey pt-4 text-sm">
+              <span className="font-bold">{regoFinder.notYoursTitle}</span>{" "}
+              <button type="button" className="underline underline-offset-4" onClick={() => setFound(false)}>
+                {regoFinder.searchAgainLabel}
+              </button>{" "}
+              or{" "}
+              <button type="button" className="underline underline-offset-4" onClick={switchToManual}>
+                {regoFinder.manualLabel}
+              </button>
+            </p>
+          </div>
           <Button
             variant={onRed ? "white" : "primary"}
-            size="wide"
-            className="mt-4 w-full text-center"
+            className="mt-6 inline-flex h-16 w-full items-center justify-center gap-2 text-lg font-bold"
             onClick={() => toQuote({ rego })}
           >
             {regoFinder.nextLabel}
+            <ArrowRight className="size-5" aria-hidden="true" />
           </Button>
-        </>
+        </div>
       ) : (
         <p className={cn("text-sm", onRed ? "mt-4 text-white" : "mt-3 text-dark-grey")}>
           {onRed && <span className="font-bold">{regoFinder.timeNote} </span>}
