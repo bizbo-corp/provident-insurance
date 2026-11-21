@@ -70,8 +70,32 @@ export const navH = {
     items: [
       { label: "FAQs", description: "Quick answers about cover, excess and claims.", href: "/products/car-insurance#faqs" },
       { label: "Contact us", description: `Call ${PHONE} or send us a message.`, href: siteHref("/help-and-support/contact") },
-      { label: "About us", description: "100% NZ owned.", href: siteHref("/about/our-company") },
+      { label: "Extra support", description: "If you need things done differently, or a little more help.", href: siteHref("/help-and-support/vulnerable-customer-support") },
       { label: "Complaints", description: "How to raise a concern with us.", href: siteHref("/help-and-support/complaints") },
+    ],
+  },
+  /** Every About page from the live menu except Training & Support (dealer training, now under For dealers), in two groups. */
+  about: {
+    label: "About",
+    groups: [
+      {
+        title: "Who we are",
+        items: [
+          { label: "Why choose us", description: "What makes Provident different.", href: siteHref("/about/why-us") },
+          { label: "Our company", description: "100% NZ owned.", href: siteHref("/about/our-company") },
+          { label: "Meet our team", description: "The people behind Provident.", href: siteHref("/about/meet-our-team") },
+          { label: "ESG mission", description: "Our environmental, social and governance commitments.", href: siteHref("/about/esg-mission") },
+        ],
+      },
+      {
+        title: "Our standards",
+        items: [
+          { label: "Financial strength", description: "Our independent financial strength rating.", href: siteHref("/about/our-rating") },
+          { label: "Fair Conduct Programme", description: "How we make sure customers are treated fairly.", href: siteHref("/about/fair-conduct-programme") },
+          { label: "Professional memberships", description: "The industry bodies we belong to.", href: siteHref("/about/professional-memberships") },
+          { label: "Privacy statement", description: "How we collect, use and protect your information.", href: siteHref("/privacy-statement") },
+        ],
+      },
     ],
   },
   dealers: {
@@ -93,6 +117,7 @@ export const navH = {
         description: "Cover the gap between a write-off payout and what your customer still owes.",
         href: siteHref("/products/guaranteed-asset-protection-gapcover"),
       },
+      { label: "Training & Support", description: "Training and support for your team.", href: siteHref("/about/training-and-support") },
     ],
   },
   /** Design H, phone menu: the Car insurance section. */

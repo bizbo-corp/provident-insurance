@@ -24,8 +24,23 @@ type MenuItem = { label: string; description: string; href: string; external?: b
 /** Header buttons share one size: the design system's pill, with a 1px edge on both so they match exactly. */
 const HEADER_BUTTON = "px-6 py-2 text-base whitespace-nowrap md:px-6 md:py-2.5 xl:px-5 2xl:px-6";
 
-/** A top-level item with a panel of links, each with a one-line description. Opens on hover or keyboard focus. */
-function Dropdown({ label, items }: { label: string; items: MenuItem[] }) {
+/**
+ * A top-level item with a panel of links, each with a one-line description. Opens on hover or keyboard focus.
+ * With `groups`, the panel is wider, with a titled column per group, and lines up with the trigger's right edge.
+ */
+function Dropdown({ label, items = [], groups }: { label: string; items?: MenuItem[]; groups?: { title: string; items: MenuItem[] }[] }) {
+  const link = (item: MenuItem) => (
+    <li key={item.label}>
+      <a
+        href={item.href}
+        {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100"
+      >
+        <span className="block font-bold text-primary-dark">{item.label}</span>
+        <span className="mt-0.5 block text-sm text-dark-grey">{item.description}</span>
+      </a>
+    </li>
+  );
   return (
     <li className="group relative">
       <button type="button" aria-haspopup="true" className="inline-flex items-center gap-1 py-2">
@@ -34,21 +49,24 @@ function Dropdown({ label, items }: { label: string; items: MenuItem[] }) {
       </button>
       {/* pt-3 bridges the gap so the panel stays open as the pointer moves down to it. */}
       {/* Left-aligned to its trigger: -ml-7 cancels the panel and item padding (12px + 16px) so the item text lines up with the label. */}
-      <div className="invisible absolute top-full left-0 z-30 -ml-7 w-[22rem] pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-        <ul className="rounded-card bg-white p-3 whitespace-normal shadow-lg">
-          {items.map((item) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100"
-              >
-                <span className="block font-bold text-primary-dark">{item.label}</span>
-                <span className="mt-0.5 block text-sm text-dark-grey">{item.description}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+      <div
+        className={cn(
+          "invisible absolute top-full z-30 pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100",
+          groups ? "right-0 -mr-7 w-[38rem]" : "left-0 -ml-7 w-[22rem]",
+        )}
+      >
+        {groups ? (
+          <div className="grid grid-cols-2 gap-2 rounded-card bg-white p-3 whitespace-normal shadow-lg">
+            {groups.map((group) => (
+              <div key={group.title}>
+                <p className="px-4 pt-2 text-xs font-bold tracking-widest text-dark-grey/60 uppercase">{group.title}</p>
+                <ul>{group.items.map(link)}</ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <ul className="rounded-card bg-white p-3 whitespace-normal shadow-lg">{items.map(link)}</ul>
+        )}
       </div>
     </li>
   );
@@ -167,6 +185,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           </ul>
         </div>
       {section(navH.help.label, navH.help.items)}
+      {section(navH.about.label, navH.about.groups.flatMap((group) => group.items))}
       {section(navH.dealers.label, navH.dealers.items)}
       <div className="space-y-2 border-t border-lighter-grey py-4 text-sm">
         <a href={utility.phoneHref} className="flex items-center gap-2 font-bold no-underline">
@@ -223,8 +242,9 @@ export function SiteHeaderH() {
               <NavLink link={navH.car} className="py-2 no-underline hover:underline" />
             </li>
             {/* Other cover goes (its products sit under For dealers and in the footer), Claims is the Claims button on
-                the right, and Help sits last, next to the phone number. */}
+                the right. About holds the company and trust pages; Help sits last, next to the phone number. */}
             <Dropdown label={navH.dealers.label} items={navH.dealers.items} />
+            <Dropdown label={navH.about.label} groups={navH.about.groups} />
             <Dropdown label={navH.help.label} items={navH.help.items} />
             {/* The phone number joins the bar on wide screens; below that it's in the menu. No icon, and regular
                 weight: Ubuntu only ships regular and bold here, so a true semibold isn't available. */}
