@@ -67,8 +67,13 @@ function PlateDots() {
 export default function QuoteCarPage() {
   const router = useRouter();
   const hierarchy = useFeature("button-hierarchy");
-  // Design E shows one way of finding the car at a time (rego, or year and make), with a link between them.
-  const oneWay = useDesign() === "e";
+  const design = useDesign();
+  // Design E (and F to H, built on it) shows one way of finding the car at a time, with a link between them.
+  const oneWay = design === "e" || design === "f" || design === "g" || design === "h";
+  // Design H: a car confirmed in the quote modal arrives settled, so its question collapses to a summary.
+  const summariseHandedCar = design === "h";
+  const [handedOver, setHandedOver] = useState(false);
+  const [editingCar, setEditingCar] = useState(false);
 
   const [rego, setRego] = useState("");
   const [vehicle, setVehicle] = useState<typeof SAMPLE_VEHICLE | null>(null);
@@ -94,7 +99,9 @@ export default function QuoteCarPage() {
     if (REGO_PATTERN.test(handed)) {
       setRego(handed);
       setVehicle(SAMPLE_VEHICLE);
+      setHandedOver(true);
     } else if (params.get("year") && params.get("make")) {
+      setHandedOver(true);
       // Or the car's details, when the rego wasn't known.
       setManual(true);
       setYear(params.get("year") ?? "");
@@ -119,7 +126,10 @@ export default function QuoteCarPage() {
     parking !== null,
   ];
 
-  useReportAnswers("car", answers.filter(Boolean).length);
+  const carCollapsed = summariseHandedCar && handedOver && carKnown && !editingCar;
+  // In H the car was found and confirmed before the form, so that step counts too and the bar starts further on.
+  const headStart = summariseHandedCar && handedOver && carKnown ? 1 : 0;
+  useReportAnswers("car", Math.min(answers.length, answers.filter(Boolean).length + headStart));
   // One question at a time: everything up to and including the first unanswered.
   const firstUnanswered = answers.indexOf(false);
   const allDone = firstUnanswered === -1;
@@ -141,6 +151,28 @@ export default function QuoteCarPage() {
         Let&rsquo;s get you a car insurance quote
       </h2>
 
+      {carCollapsed ? (
+        // H: the car from the quote modal, as a one-line summary with Change, so the next question sits higher.
+        <Question done title="Your car" isLast={isLast(0)}>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-light-grey px-4 py-3">
+            {vehicle && rego && (
+              <span className="rounded-[5px] border border-black/20 bg-white px-2 py-0.5 font-rego text-lg font-bold tracking-[0.06em]">
+                {rego}
+              </span>
+            )}
+            <span className="font-bold">
+              {vehicle ? `${vehicle.year} ${vehicle.model.split(" ")[0]}` : [year, make, model].filter(Boolean).join(" ")}
+            </span>
+            <button
+              type="button"
+              className="ml-auto text-quote-muted underline underline-offset-4"
+              onClick={() => setEditingCar(true)}
+            >
+              Change
+            </button>
+          </div>
+        </Question>
+      ) : (
       <Question
         done={answers[0]}
         title={oneWay && manual ? "Enter your car's details" : "Enter your car registration number"}
@@ -257,6 +289,7 @@ export default function QuoteCarPage() {
           </>
         )}
       </Question>
+      )}
 
       {isVisible(1) && (
         <Question done={answers[1]} title="How will you use this car?" isLast={isLast(1)}>
