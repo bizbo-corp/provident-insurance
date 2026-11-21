@@ -17,6 +17,8 @@ const REGO_PATTERN = /^[A-Z0-9]{1,7}$/;
 const DARK_PLATE =
   "bg-[linear-gradient(to_bottom,var(--color-dark-grey),color-mix(in_srgb,var(--color-dark-grey)_94%,black))] shadow-md";
 const DARK_PLATE_TEXT = "text-white/90 caret-white placeholder:text-white/35";
+/** Screw caps on the dark plate: a little darker than the plate so they read, the same on every plate. */
+const DARK_SCREW = "bg-black/45";
 const PLATE_TEXT = "font-rego font-bold tracking-[0.06em] text-[calc((100cqw-40px)/5.1)]";
 const FIELD =
   "h-12 w-full rounded-lg border-2 border-dark-grey/40 bg-white px-3 text-dark-grey outline-none placeholder:text-dark-grey/30 focus:border-dark-grey";
@@ -221,7 +223,7 @@ export function RegoFinder({
                   <span key={spot} aria-hidden="true" className={cn(
                       "absolute size-[6px] rounded-full",
                       // H: subtle screw caps, a touch darker than the plate.
-                      blackPlate ? "bg-black/25" : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
+                      blackPlate ? DARK_SCREW : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
                       spot,
                     )} />
                 ))}
@@ -288,7 +290,7 @@ export function RegoFinder({
                   <span
                     key={spot}
                     aria-hidden="true"
-                    className={cn("absolute size-[6px] rounded-full", blackPlate ? "bg-black/25" : rego ? "bg-dark-grey/80" : "bg-dark-grey/40", spot)}
+                    className={cn("absolute size-[6px] rounded-full", blackPlate ? DARK_SCREW : rego ? "bg-dark-grey/80" : "bg-dark-grey/40", spot)}
                   />
                 ))}
                 <input
@@ -344,9 +346,18 @@ export function RegoFinder({
                 )}
               >
                 {["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"].map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-[5px] rounded-full", blackPlate ? "bg-black/25" : "bg-dark-grey/70", spot)} />
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", blackPlate ? DARK_SCREW : "bg-dark-grey/70", spot)} />
                 ))}
-                <span className={cn("px-[20px]", PLATE_TEXT, blackPlate ? "text-white/90" : "text-dark-grey")}>{rego}</span>
+                {/*
+                  The confirmed rego is a fixed value, so its size follows its own length: shorter regos get bigger
+                  letters, up to the plate's height (34px), while 7 characters still fit between the screw holes.
+                */}
+                <span
+                  className={cn("px-[20px] font-rego font-bold tracking-[0.06em]", blackPlate ? "text-white/90" : "text-dark-grey")}
+                  style={{ fontSize: `min(34px, calc((100cqw - 40px) / ${(Math.max(rego.length, 4) * 0.69).toFixed(2)}))` }}
+                >
+                  {rego}
+                </span>
               </div>
               <div className="min-w-0">
                 <p className="text-lg leading-tight font-bold">{regoFinder.sampleVehicle.title}</p>
