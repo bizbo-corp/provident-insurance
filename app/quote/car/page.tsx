@@ -51,7 +51,7 @@ const SAMPLE_VEHICLE = {
   model: "Highlander GSU55R GXL Wagon 7st 5dr Spts Auto 8sp 4x4 3.5i",
 };
 
-const REGO_PATTERN = /^[A-Z0-9]{1,6}$/;
+const REGO_PATTERN = /^[A-Z0-9]{1,7}$/;
 
 function PlateDots() {
   return (
