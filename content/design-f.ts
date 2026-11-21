@@ -58,6 +58,9 @@ export const navF = {
       },
     ],
   },
+  /** Design H, phone menu: the Car insurance section. */
+  mobileQuote: { label: "Get a quote", description: "Start with your rego. Takes around 2 minutes." },
+  mobileCarPage: { label: "About our car insurance", description: "Cover levels, benefits and FAQs." },
   /** Design H: the Claims button's menu. */
   claimsMenu: {
     label: "Claims",
