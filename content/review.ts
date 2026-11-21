@@ -313,6 +313,7 @@ export const extraInitiatives: Initiative[] = [
     short: "06",
     scores: { impact: 4.4, effort: 3.5 },
     title: "Rego finder launch",
+    wireframe: { src: "/review/wireframe-rego-finder.webp", alt: "Wireframe: the red panel with a dark number plate field beside a white Get my quote button, and a pop-up confirming the car with one red button" },
     problem:
       "Today the car insurance page offers a 'Get a car insurance quote' button, and the quote itself only starts on the next page. People are asked to commit before they've done anything useful.",
     solution: "Start the quote on the page: type the rego into a number plate, confirm the car, and go.",
@@ -367,6 +368,7 @@ export const extraInitiatives: Initiative[] = [
     short: "07",
     scores: { impact: 3.8, effort: 3.0 },
     title: "Navigation refinement",
+    wireframe: { src: "/review/wireframe-navigation.webp", alt: "Wireframe: a header with Car insurance, For dealers, Help and the phone number, a Claims button and a red Get a quote button, a Help menu open, and a footer with grouped links" },
     problem:
       "The live navigation is organised around Provident's business (Products, Partners, Dealer login) rather than what a driver has come to do. Car insurance sits inside Products, and there's no way to start a quote from the header.",
     solution: "Lead with what direct customers come for, and group the rest by task so it's quick to find.",
@@ -406,6 +408,7 @@ export const extraInitiatives: Initiative[] = [
     short: "08",
     scores: { impact: 3.4, effort: 2.0 },
     title: "Claims modal",
+    wireframe: { src: "/review/wireframe-claims-modal.webp", alt: "Wireframe: the Claims button in the header opens a pop-up with Lodge online, Windscreen or glass and a phone link, then a short checklist of what to have ready" },
     problem:
       "To claim today, people open the Claims page, which covers every type of cover on one long page. The online form and the windscreen steps sit well down it, and what to have ready isn't listed in one place.",
     solution: "Open a short claims pop-up from the header, on any page, that goes straight to the right self-service route.",

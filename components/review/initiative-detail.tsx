@@ -50,10 +50,10 @@ export function InitiativeDetail({ initiative }: { initiative: Initiative }) {
             <LightboxImage
               src={initiative.wireframe.src}
               alt={initiative.wireframe.alt}
-              caption="Wireframe from the proposal"
+              caption={initiative.extra ? "Wireframe" : "Wireframe from the proposal"}
               thumbClassName="max-h-[30rem] object-contain object-top"
             />
-            <figcaption className="bz-muted mt-2 text-xs">Wireframe from the proposal</figcaption>
+            <figcaption className="bz-muted mt-2 text-xs">{initiative.extra ? "Wireframe" : "Wireframe from the proposal"}</figcaption>
           </figure>
         )}
       </header>
