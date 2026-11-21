@@ -38,7 +38,7 @@ export function HeroReviewsPanel({
   reviews: GoogleReview[];
   rating: GoogleRating;
   variant?: "quotes" | "rating";
-  /** Replaces the "Get a quote" link, such as design E's quote modal. */
+  /** Replaces the "Get a quote" link, such as design H's quote modal. */
   quoteAction?: React.ReactNode;
 }) {
   const greyCard = useDesign() === "h";

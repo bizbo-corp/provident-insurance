@@ -24,44 +24,20 @@ export function ClaimDialog({
   trigger = "ghost",
   className,
 }: {
-  trigger?: "ghost" | "pill" | "text" | "outline" | "menuItem";
+  trigger?: "ghost" | "menuItem";
   className?: string;
 }) {
   const [step, setStep] = useState<Step>("choose");
 
   return (
     <Dialog.Root onOpenChange={(open) => !open && setStep("choose")}>
-      {trigger === "pill" ? (
-        // Design E's car page: set apart at the foot of the panel, under a hairline, so the rego finder stays the main action.
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-white/30 pt-6">
-          <span className="text-sm text-white">{claimInfo.pillPrompt}</span>
-          <Dialog.Trigger asChild>
-            <Button variant="ghostWhite" size="small" className="px-5">
-              {claimInfo.buttonLabel}
-            </Button>
-          </Dialog.Trigger>
-        </div>
-      ) : trigger === "menuItem" ? (
+      {trigger === "menuItem" ? (
         // Design H: the first item in the header's Claims menu.
         <Dialog.Trigger asChild>
           <button type="button" className={cn("block w-full rounded-xl px-4 py-3 text-left hover:bg-light-grey", className)}>
             <span className="block font-bold text-primary-dark in-data-[menu=mobile]:text-dark-grey">{claimInfo.buttonLabel}</span>
             <span className="mt-0.5 block text-sm text-dark-grey">{claimInfo.menuDescription}</span>
           </button>
-        </Dialog.Trigger>
-      ) : trigger === "text" ? (
-        // Design F's utility strip.
-        <Dialog.Trigger asChild>
-          <button type="button" className={cn("hover:underline", className)}>
-            {claimInfo.buttonLabel}
-          </button>
-        </Dialog.Trigger>
-      ) : trigger === "outline" ? (
-        // Design F's pinned mobile action.
-        <Dialog.Trigger asChild>
-          <Button variant="outline" className={className}>
-            {claimInfo.buttonLabel}
-          </Button>
         </Dialog.Trigger>
       ) : (
         <Dialog.Trigger asChild>

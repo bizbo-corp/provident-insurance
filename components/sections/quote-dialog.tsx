@@ -5,10 +5,10 @@ import { useState } from "react";
 import { Dialog, Tabs } from "radix-ui";
 import { RegoFinder } from "@/components/sections/rego-finder";
 import { Button } from "@/components/ui/button";
-import { quoteDialog } from "@/content/design-e";
+import { quoteDialog } from "@/content/design-h";
 
 /**
- * Design E: "Get a quote" opens this instead of going straight to the quote form.
+ * Design H: "Get a quote" opens this instead of going straight to the quote form.
  * Car insurance, the usual pick, opens first with the rego finder. "Other insurance"
  * lists the other products. `children` is the trigger button.
  */

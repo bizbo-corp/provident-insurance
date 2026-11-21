@@ -10,7 +10,7 @@ import { TwoColumnBlock } from "@/components/sections/two-column-block";
 import { HeroRegoFinder, QuoteDialogButton } from "@/components/sections/quote-dialog";
 import type { DesignProps } from "@/components/designs/types";
 import { designCHeroCta } from "@/content/design-c";
-import { carHeroCopy } from "@/content/design-e";
+import { carHeroCopy } from "@/content/design-h";
 import {
   carHero,
   closedPlans,
@@ -23,11 +23,8 @@ import { carInsuranceFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
 import { carPromo, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
-/** Design E. As D, but "Get a quote" opens a quote modal with the rego finder and other insurance. The red panel holds the rego finder itself. */
-export function CarDesignE({
-  reviews,
-  reviewsVariant,
-}: DesignProps & { reviewsVariant?: "quotes" | "rating" }) {
+/** Design H. As D, but "Get a quote" opens a quote modal with the rego finder and other insurance. The red panel holds the rego finder itself, and the new navigation and footer replace the live ones. */
+export function CarDesignH({ reviews }: DesignProps) {
   return (
     <>
       <Hero
@@ -37,7 +34,8 @@ export function CarDesignE({
         reviewCard="fade"
         cta={<HeroRegoFinder />}
         reviewsQuoteAction={<QuoteDialogButton className="w-full text-center" />}
-        reviewsVariant={reviewsVariant}
+        // The car page is busy, so the hero keeps the Google rating as its trust signal and drops the quotes.
+        reviewsVariant="rating"
         panelPosition="stack"
       />
       <PromoBanner promo={carPromo} />

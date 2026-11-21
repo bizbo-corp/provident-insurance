@@ -42,10 +42,10 @@ export function Hero({
    * panel's bottom edge SKYLINE_GAP above the image's skyline (`hero.skyline`, a percentage from
    * the top), so it reads above centre on every width. "stack" puts the panel at the top
    * and the review cards at the foot, and lets the hero grow taller when the panel needs
-   * room (design E's rego finder), so the two never overlap. Phones stack as usual.
+   * room (design H's rego finder), so the two never overlap. Phones stack as usual.
    */
   panelPosition?: "centre" | "skyline" | "stack";
-  /** Replaces the default quote button, such as design E's quote modal or rego finder. */
+  /** Replaces the default quote button, such as design H's quote modal or rego finder. */
   cta?: React.ReactNode;
   /** Replaces the "Get a quote" link in design D's reviews modal. */
   reviewsQuoteAction?: React.ReactNode;

@@ -4,10 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CircleMinus, CirclePlus, X } from "lucide-react";
-import { useDesignOnPage, useHideOnScrollDown, useNavF, usePublishHeight } from "@/components/layout/header-hooks";
-import { ClaimDialog } from "@/components/sections/claim-dialog";
+import { useHideOnScrollDown, useNavH, usePublishHeight } from "@/components/layout/header-hooks";
 import { NavLink } from "@/components/layout/nav-link";
-import { SiteHeaderF } from "@/components/layout/site-header-f";
+import { SiteHeaderH } from "@/components/layout/site-header-h";
 import { Button } from "@/components/ui/button";
 import { DEALER_LOGIN_URL, mainNav } from "@/content/site";
 import type { NavItem } from "@/content/types";
@@ -63,7 +62,6 @@ function MobileItem({ item }: { item: NavItem }) {
 }
 
 function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const claimInMenu = useDesignOnPage("e");
   return (
     <>
       <div
@@ -87,11 +85,6 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
           {mainNav.map((item) => (
             <MobileItem key={item.label} item={item} />
           ))}
-          {claimInMenu && (
-            <li className="mb-2">
-              <ClaimDialog trigger="ghost" />
-            </li>
-          )}
           <li>
             <Button asChild variant="outline" className="mt-4 border-white text-base text-white">
               <a href={DEALER_LOGIN_URL} target="_blank">Dealer login</a>
@@ -111,12 +104,11 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 export function SiteHeader() {
-  // Design F swaps in its own navigation, only on the pages that have design F.
-  return useNavF() ? <SiteHeaderF /> : <LiveHeader />;
+  // Design H swaps in its own navigation, only on the pages that have design H.
+  return useNavH() ? <SiteHeaderH /> : <LiveHeader />;
 }
 
 function LiveHeader() {
-  const claimInHeader = useDesignOnPage("e");
   const visible = useHideOnScrollDown();
   const [menuOpen, setMenuOpen] = useState(false);
   const ref = usePublishHeight<HTMLElement>();
@@ -164,8 +156,6 @@ function LiveHeader() {
           </button>
         </div>
         <div className="ml-8 hidden flex-none gap-3 md:flex xl:ml-12">
-          {/* Design E: "Make a claim" moves out of the red card into the header, as a secondary action. */}
-          {claimInHeader && <ClaimDialog trigger="outline" className="px-4 py-2 text-base md:px-8 md:py-3" />}
           <Button asChild variant="outline">
             <a href={DEALER_LOGIN_URL} target="_blank">Dealer login</a>
           </Button>

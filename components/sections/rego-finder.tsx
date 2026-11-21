@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
-import { useDesign } from "@/components/variants/variant-provider";
-import { regoFinder } from "@/content/design-e";
+import { regoFinder } from "@/content/design-h";
 import { QUOTE_HREF } from "@/content/site";
 import { BODY_TYPES, VEHICLE_MAKES, VEHICLE_MODELS } from "@/content/vehicles";
 import { cn } from "@/lib/utils";
@@ -24,7 +23,7 @@ const FIELD =
   "h-12 w-full rounded-lg border-2 border-dark-grey/40 bg-white px-3 text-dark-grey outline-none placeholder:text-dark-grey/30 focus:border-dark-grey";
 
 /**
- * Design E: the quote form's first question, brought forward. Finding a car shows
+ * Design H: the quote form's first question, brought forward. Finding a car shows
  * what was found, and Next carries the rego into the quote form. `tone` suits
  * either a white modal or the red hero panel.
  */
@@ -53,11 +52,6 @@ export function RegoFinder({
   const [manual, setManual] = useState(false);
   const [car, setCar] = useState({ year: "", make: "", model: "", body: "" });
   const onRed = tone === "onRed";
-  // Design G tries a flat, borderless plate; everything else is shared with E and F.
-  const design = useDesign();
-  const blackPlate = design === "h";
-  // G and H both use the flat plate shape; H makes it a black NZ plate so the white button stands out.
-  const flatPlate = design === "g" || blackPlate;
   const plateRef = useRef<HTMLInputElement>(null);
 
   // Desktop only: put the cursor in the plate on load so people can just start typing. Skipped on touch
@@ -186,46 +180,24 @@ export function RegoFinder({
               {regoFinder.onRedHeading}
             </label>
             {/*
-              A real plate (white, screw holes, a faint see-through edge against the red) and the design
-              system's white pill button, split 50/50 so the rego reads as the real first step. White on red makes "Get my quote"
-              the strongest thing on the page.
+              A dark plate (logo grey, screw caps) beside the design system's white pill button, split 50/50 so the
+              rego reads as the real first step. The white button on red makes "Get my quote" the strongest thing on the page.
             */}
             <div className="mt-3 grid gap-4 sm:grid-cols-2 sm:gap-6">
-              {/*
-                The edge is 3px of 30% black over the red (bg-clip-padding keeps the white out from under it),
-                so it reads as a darker red. Screw holes sit on each corner's diagonal, 11px in from the outer edge on both axes, like a real
-                plate. (Dead on the 7px radius centre would jam them into the corner.) F: 11 - 3 border - 3 = 5px; G: 8px.
-              */}
+              {/* Screw holes sit on each corner's diagonal, like a real plate. */}
               <div
                 className={cn(
                   "@container relative h-16 min-w-0 rounded-[7px]",
-                  // Focused: a thin, faint white halo set 6px out, clear of the 4px shadow, so it just says "type here".
-                  blackPlate
-                    ? // H: the plate carries the focus ring (the shared --focus-ring colour, white on the red card).
-                      "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-(--focus-ring)"
-                    : "focus-within:outline-2 focus-within:outline-offset-[6px] focus-within:outline-white/50",
-                  flatPlate
-                    ? // Design G: a flat plate, white on the red with no border or shadow.
-                      blackPlate
-                      ? // Design H: a dark plate in the logo grey (dark-grey, #4A4B4C), with a barely-there top-to-bottom
-                        // gradient (the bottom is 6% darker) and the same soft shadow (shadow-md) as the button and review cards.
-                        DARK_PLATE
-                      : "bg-white"
-                    : "border-[3px] border-black/30 bg-white bg-clip-padding",
+                  // The plate carries the focus ring (the shared --focus-ring colour, white on the red card).
+                  "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-(--focus-ring)",
+                  // A dark plate in the logo grey (dark-grey, #4A4B4C), with a barely-there top-to-bottom gradient
+                  // (the bottom is 6% darker) and the same soft shadow (shadow-md) as the button and review cards.
+                  DARK_PLATE,
                 )}
               >
-                {(blackPlate
-                  ? ["top-[9px] left-[10px]", "top-[9px] right-[10px]", "bottom-[9px] left-[10px]", "right-[10px] bottom-[9px]"]
-                  : flatPlate
-                  ? ["top-[8px] left-[8px]", "top-[8px] right-[8px]", "bottom-[8px] left-[8px]", "right-[8px] bottom-[8px]"]
-                  : ["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"]
-                ).map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn(
-                      "absolute size-[6px] rounded-full",
-                      // H: subtle screw caps, a touch darker than the plate.
-                      blackPlate ? DARK_SCREW : flatPlate && !rego ? "bg-dark-grey/40" : "bg-dark-grey/80",
-                      spot,
-                    )} />
+                {["top-[9px] left-[10px]", "top-[9px] right-[10px]", "bottom-[9px] left-[10px]", "right-[10px] bottom-[9px]"].map((spot) => (
+                  // Subtle screw caps, a touch darker than the plate.
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", DARK_SCREW, spot)} />
                 ))}
                 <input
                   ref={plateRef}
@@ -244,10 +216,8 @@ export function RegoFinder({
                   className={cn(
                     "size-full bg-transparent px-[20px] text-center uppercase outline-none motion-safe:animate-[reveal-in_900ms_ease-out_250ms_both]",
                     PLATE_TEXT,
-                    blackPlate
-                      ? // H: near-white lettering on the grey plate; the placeholder is a soft white that sits back.
-                        DARK_PLATE_TEXT
-                      : "text-dark-grey placeholder:text-dark-grey/40",
+                    // Near-white lettering on the grey plate; the placeholder is a soft white that sits back.
+                    DARK_PLATE_TEXT,
                   )}
                 />
               </div>
@@ -281,16 +251,15 @@ export function RegoFinder({
               <div
                 className={cn(
                   "@container relative h-16 min-w-0 rounded-[7px]",
-                  blackPlate
-                    ? cn(DARK_PLATE, "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-(--focus-ring)")
-                    : "border-2 border-dark-grey/30 bg-white",
+                  DARK_PLATE,
+                  "focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-(--focus-ring)",
                 )}
               >
                 {["top-[6px] left-[6px]", "top-[6px] right-[6px]", "bottom-[6px] left-[6px]", "right-[6px] bottom-[6px]"].map((spot) => (
                   <span
                     key={spot}
                     aria-hidden="true"
-                    className={cn("absolute size-[6px] rounded-full", blackPlate ? DARK_SCREW : rego ? "bg-dark-grey/80" : "bg-dark-grey/40", spot)}
+                    className={cn("absolute size-[6px] rounded-full", DARK_SCREW, spot)}
                   />
                 ))}
                 <input
@@ -309,7 +278,7 @@ export function RegoFinder({
                   className={cn(
                     "size-full bg-transparent px-[20px] text-center uppercase outline-none",
                     PLATE_TEXT,
-                    blackPlate ? DARK_PLATE_TEXT : "text-dark-grey placeholder:text-dark-grey/40",
+                    DARK_PLATE_TEXT,
                   )}
                 />
               </div>
@@ -342,18 +311,18 @@ export function RegoFinder({
               <div
                 className={cn(
                   "@container relative flex h-14 w-[11rem] shrink-0 items-center justify-center rounded-[7px]",
-                  blackPlate ? DARK_PLATE : "border-2 border-dark-grey/30 bg-white",
+                  DARK_PLATE,
                 )}
               >
                 {["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"].map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", blackPlate ? DARK_SCREW : "bg-dark-grey/70", spot)} />
+                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", DARK_SCREW, spot)} />
                 ))}
                 {/*
                   The confirmed rego is a fixed value, so its size follows its own length: shorter regos get bigger
                   letters, up to the plate's height (34px), while 7 characters still fit between the screw holes.
                 */}
                 <span
-                  className={cn("px-[20px] font-rego font-bold tracking-[0.06em]", blackPlate ? "text-white/90" : "text-dark-grey")}
+                  className="px-[20px] font-rego font-bold tracking-[0.06em] text-white/90"
                   style={{ fontSize: `min(34px, calc((100cqw - 40px) / ${(Math.max(rego.length, 4) * 0.69).toFixed(2)}))` }}
                 >
                   {rego}

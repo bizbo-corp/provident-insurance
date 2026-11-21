@@ -32,12 +32,7 @@ export type DesignPage = keyof typeof DESIGN_PAGES;
 export const DESIGNS = [
   { id: "c", label: "C", pages: ["home", "car"] },
   { id: "d", label: "D", pages: ["home", "car"] },
-  { id: "e", label: "E", pages: ["home", "car"] },
-  // F is E's pages with a new header, so it picks up every change made to E.
-  { id: "f", label: "F", pages: ["home", "car"] },
-  // G is F with a flat number plate: plain white, no border or shadow.
-  { id: "g", label: "G", pages: ["home", "car"] },
-  // H is G with a black NZ number plate, so the white "Get my quote" stands out more.
+  // H: the quote modal and rego finder, new navigation and footer, and a dark number plate.
   { id: "h", label: "H", pages: ["home", "car"] },
 ] as const satisfies readonly { id: string; label: string; pages: readonly DesignPage[] }[];
 
@@ -76,7 +71,9 @@ function parseFeatures(value: string): FeatureId[] {
  */
 export function parseVariant(value?: string | null): VariantState {
   if (!value) return { design: null, enabled: ALL_FEATURES };
-  const [head, rest] = value.split(":");
+  const [given, rest] = value.split(":");
+  // E, F and G were steps towards H and are gone; old links and saved choices land on H.
+  const head = given === "e" || given === "f" || given === "g" ? "h" : given;
   if (isDesign(head)) {
     return { design: head, enabled: rest === undefined ? ALL_FEATURES : parseFeatures(rest) };
   }

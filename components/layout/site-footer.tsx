@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useNavF } from "@/components/layout/header-hooks";
+import { useNavH } from "@/components/layout/header-hooks";
 import { NavLink } from "@/components/layout/nav-link";
-import { SiteFooterF } from "@/components/layout/site-footer-f";
+import { SiteFooterH } from "@/components/layout/site-footer-h";
 import { footerNav, legalLinks, productLinks } from "@/content/site";
 import type { NavLink as NavLinkData } from "@/content/types";
 
@@ -23,8 +23,8 @@ function FooterMenu({ links }: { links: NavLinkData[] }) {
 }
 
 export function SiteFooter() {
-  // Design F has a fuller footer, so nothing its slimmer navigation dropped goes missing.
-  return useNavF() ? <SiteFooterF /> : <LiveFooter />;
+  // Design H has a fuller footer, so nothing its slimmer navigation dropped goes missing.
+  return useNavH() ? <SiteFooterH /> : <LiveFooter />;
 }
 
 function LiveFooter() {

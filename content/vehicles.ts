@@ -1,5 +1,5 @@
 /**
- * Sample vehicle list for design E's make and model lookup. The live quote app
+ * Sample vehicle list for design H's make and model lookup. The live quote app
  * loads these from its vehicle database; this local copy only needs enough to
  * show the autocomplete working. Model names follow the live app's format.
  */

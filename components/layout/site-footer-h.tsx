@@ -2,7 +2,7 @@ import { Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { NavLink } from "@/components/layout/nav-link";
-import { footerF } from "@/content/design-f";
+import { footerH } from "@/content/design-h";
 import { legalLinks } from "@/content/site";
 import type { NavLink as NavLinkData } from "@/content/types";
 
@@ -28,10 +28,10 @@ function Column({ title, links }: { title: string; links: NavLinkData[] }) {
 }
 
 /**
- * Design F: every link from the live navigation lives here, grouped the way
- * F's header groups them, so nothing is lost when the header slims down.
+ * Design H: every link from the live navigation lives here, grouped the way
+ * its header groups them, so nothing is lost when the header slims down.
  */
-export function SiteFooterF() {
+export function SiteFooterH() {
   return (
     <footer data-site-footer className="bg-dark-grey px-8 py-12 text-sm text-white [--focus-ring:white]">
       <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-6">
@@ -45,12 +45,12 @@ export function SiteFooterF() {
               className="h-[96px] w-auto"
             />
           </Link>
-          <a href={footerF.phoneHref} className="mt-4 inline-flex items-center gap-2 text-base font-bold no-underline hover:underline">
+          <a href={footerH.phoneHref} className="mt-4 inline-flex items-center gap-2 text-base font-bold no-underline hover:underline">
             <Phone className="size-4" aria-hidden="true" />
-            {footerF.phone}
+            {footerH.phone}
           </a>
         </div>
-        {footerF.columns.map((column) => (
+        {footerH.columns.map((column) => (
           <Column key={column.title} title={column.title} links={column.links} />
         ))}
       </div>

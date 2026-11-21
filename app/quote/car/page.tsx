@@ -68,10 +68,11 @@ export default function QuoteCarPage() {
   const router = useRouter();
   const hierarchy = useFeature("button-hierarchy");
   const design = useDesign();
-  // Design E (and F to H, built on it) shows one way of finding the car at a time, with a link between them.
-  const oneWay = design === "e" || design === "f" || design === "g" || design === "h";
-  // Design H: a car confirmed in the quote modal arrives settled, so its question collapses to a summary.
-  const summariseHandedCar = design === "h";
+  // Design H shows one way of finding the car at a time, with a link between them, and a car confirmed in
+  // the quote modal arrives settled, so its question collapses to a summary.
+  const designH = design === "h";
+  const oneWay = designH;
+  const summariseHandedCar = designH;
   const [handedOver, setHandedOver] = useState(false);
   const [editingCar, setEditingCar] = useState(false);
 
@@ -91,7 +92,7 @@ export default function QuoteCarPage() {
   const [address, setAddress] = useState(EMPTY_ADDRESS);
   const [parking, setParking] = useState<(typeof PARKING)[number]["value"] | null>(null);
 
-  // Design E's rego finder hands over ?rego= (or ?year=&make=), so the car is already known on arrival.
+  // Design H's rego finder hands over ?rego= (or ?year=&make=), so the car is already known on arrival.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const handed = params.get("rego")?.toUpperCase() ?? "";

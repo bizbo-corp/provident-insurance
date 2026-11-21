@@ -13,8 +13,8 @@ import { googleRating } from "@/content/google-reviews";
 import { homeHero, homeProducts } from "@/content/home";
 import { homePromo, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
-/** Design E. As D, but "Get a quote" opens a quote modal with the rego finder and other insurance. */
-export function HomeDesignE({ reviews }: DesignProps) {
+/** Design H. As D, but "Get a quote" opens a quote modal with the rego finder and other insurance, with the new navigation and footer. */
+export function HomeDesignH({ reviews }: DesignProps) {
   return (
     <>
       <Hero
