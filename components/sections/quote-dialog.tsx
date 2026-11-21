@@ -30,7 +30,15 @@ export function QuoteDialog({
       {children && <Dialog.Trigger asChild>{children}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-sm" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
+        <Dialog.Content
+          // Arriving with a car already found: put focus on "Confirm and proceed", the one thing to do next.
+          onOpenAutoFocus={(event) => {
+            const confirm = (event.currentTarget as HTMLElement | null)?.querySelector<HTMLElement>("[data-confirm-car]");
+            if (!initialRego || !confirm) return;
+            event.preventDefault();
+            confirm.focus();
+          }}
+          className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
           {initialRego ? (
             // From the car page with a rego already found: no tabs, just confirm the car and carry on.
             <>

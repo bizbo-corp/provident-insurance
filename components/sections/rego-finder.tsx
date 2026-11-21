@@ -378,6 +378,7 @@ export function RegoFinder({
           <Button
             variant={onRed ? "white" : "primary"}
             className="mt-6 inline-flex h-16 w-full items-center justify-center gap-2 text-lg font-bold"
+            data-confirm-car
             onClick={() => toQuote({ rego })}
           >
             {regoFinder.nextLabel}
