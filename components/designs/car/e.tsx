@@ -24,7 +24,10 @@ import { googleRating } from "@/content/google-reviews";
 import { carPromo, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
 /** Design E. As D, but "Get a quote" opens a quote modal with the rego finder and other insurance. The red panel holds the rego finder itself. */
-export function CarDesignE({ reviews }: DesignProps) {
+export function CarDesignE({
+  reviews,
+  reviewsVariant,
+}: DesignProps & { reviewsVariant?: "quotes" | "rating" }) {
   return (
     <>
       <Hero
@@ -34,6 +37,7 @@ export function CarDesignE({ reviews }: DesignProps) {
         reviewCard="fade"
         cta={<HeroRegoFinder />}
         reviewsQuoteAction={<QuoteDialogButton className="w-full text-center" />}
+        reviewsVariant={reviewsVariant}
         panelPosition="stack"
       />
       <PromoBanner promo={carPromo} />

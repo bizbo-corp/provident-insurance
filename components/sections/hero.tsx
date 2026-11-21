@@ -24,6 +24,7 @@ export function Hero({
   panelPosition = "centre",
   cta,
   reviewsQuoteAction,
+  reviewsVariant,
 }: {
   hero: HeroData;
   /** The page's Google reviews for the "after" review card under the hero. */
@@ -48,6 +49,8 @@ export function Hero({
   cta?: React.ReactNode;
   /** Replaces the "Get a quote" link in design D's reviews modal. */
   reviewsQuoteAction?: React.ReactNode;
+  /** With reviewCard "fade": "rating" drops the dark quotes card and keeps the white rating. */
+  reviewsVariant?: "quotes" | "rating";
 }) {
   const socialProof = useFeature("social-proof");
   const stack = panelPosition === "stack";
@@ -112,7 +115,7 @@ export function Hero({
           >
             <div className={cn("lg:container lg:mx-auto lg:px-8 lg:*:pointer-events-auto", stack ? "lg:pb-8" : "lg:pb-12")}>
               {reviewCard === "fade" ? (
-                <HeroReviewsPanel reviews={reviews ?? []} rating={rating ?? googleRating} quoteAction={reviewsQuoteAction} />
+                <HeroReviewsPanel reviews={reviews ?? []} rating={rating ?? googleRating} quoteAction={reviewsQuoteAction} variant={reviewsVariant} />
               ) : (
                 <HeroRatingCard rating={rating} />
               )}

@@ -24,14 +24,20 @@ import { cn } from "@/lib/utils";
  * Design D: a dark, blurred card that fades between short customer quotes,
  * over the white Google rating. Either card opens a modal with more reviews
  * and a link to the full list on Google.
+ *
+ * Two variants: "quotes" (the default) shows both cards. "rating" shows the
+ * white rating card alone, for busy pages that still need the trust signal;
+ * it opens the same modal.
  */
 export function HeroReviewsPanel({
   reviews,
   rating,
   quoteAction,
+  variant = "quotes",
 }: {
   reviews: GoogleReview[];
   rating: GoogleRating;
+  variant?: "quotes" | "rating";
   /** Replaces the "Get a quote" link, such as design E's quote modal. */
   quoteAction?: React.ReactNode;
 }) {
@@ -44,13 +50,13 @@ export function HeroReviewsPanel({
 
   // Fade to the next quote once the one on show has had time to be read.
   useEffect(() => {
-    if (paused || open || reviews.length < 2) return;
+    if (variant === "rating" || paused || open || reviews.length < 2) return;
     const timer = setTimeout(
       () => setSelected((index) => (index + 1) % reviews.length),
       readingTime(reviews[selected].quote),
     );
     return () => clearTimeout(timer);
-  }, [open, paused, reviews, selected]);
+  }, [open, paused, reviews, selected, variant]);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -64,7 +70,7 @@ export function HeroReviewsPanel({
             setPaused(false);
         }}
       >
-        {reviews.length > 0 && (
+        {variant === "quotes" && reviews.length > 0 && (
           <div className="group relative">
             <Dialog.Trigger asChild>
               <button
