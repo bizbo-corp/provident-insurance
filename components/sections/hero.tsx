@@ -31,11 +31,12 @@ export function Hero({
   reviews?: GoogleReview[];
   rating?: GoogleRating;
   /**
-   * What the "after" card shows. Under the red panel: scrolling reviews with the rating
-   * ("carousel") or the rating alone ("panelRating"). Pinned to the foot of the hero:
-   * the rating alone ("rating") or fading quotes on a dark card over it ("fade").
+   * What the "after" card shows. "carousel": scrolling reviews with the rating, under the red
+   * panel. Pinned to the foot of the hero: the same carousel ("carouselFoot"), the rating alone
+   * ("rating"), or fading quotes on a dark card over a rating that opens a reviews modal ("fade",
+   * or just that rating with `reviewsVariant="rating"`).
    */
-  reviewCard?: "carousel" | "panelRating" | "rating" | "fade";
+  reviewCard?: "carousel" | "carouselFoot" | "rating" | "fade";
   /** A second button beside the CTA, such as design C's "Make a claim". */
   secondaryAction?: React.ReactNode;
   /**
@@ -55,7 +56,7 @@ export function Hero({
 }) {
   const socialProof = useFeature("social-proof");
   const stack = panelPosition === "stack";
-  const underPanel = reviewCard === "carousel" || reviewCard === "panelRating";
+  const underPanel = reviewCard === "carousel";
   return (
     <div className={cn("relative", stack && "lg:flex lg:min-h-[calc(100svh-var(--nav-height,97px))] lg:flex-col lg:justify-between")}>
       <Image
@@ -104,11 +105,6 @@ export function Hero({
               <HeroReviewCard reviews={reviews} rating={rating} />
             </Feature>
           )}
-          {reviewCard === "panelRating" && (
-            <Feature id="social-proof">
-              <HeroRatingCard rating={rating} />
-            </Feature>
-          )}
         </div>
       </div>
       {/* The review cards are pinned to the foot of the image on desktop, and follow the panel on phones. The full-width strip lets clicks through to the panel; only the cards catch them. */}
@@ -121,7 +117,9 @@ export function Hero({
             )}
           >
             <div className={cn("lg:container lg:mx-auto lg:px-8 lg:*:pointer-events-auto", stack ? "lg:pb-8" : "lg:pb-12")}>
-              {reviewCard === "fade" ? (
+              {reviewCard === "carouselFoot" ? (
+                reviews?.length !== 0 && <HeroReviewCard reviews={reviews} rating={rating} />
+              ) : reviewCard === "fade" ? (
                 <HeroReviewsPanel reviews={reviews ?? []} rating={rating ?? googleRating} quoteAction={reviewsQuoteAction} variant={reviewsVariant} />
               ) : (
                 <HeroRatingCard rating={rating} />

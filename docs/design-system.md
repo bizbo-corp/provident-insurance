@@ -31,7 +31,7 @@ Live is two products with separate themes, so tokens are kept apart.
 
 The floating switch reads **Before · Testimonials · Navigation · After · Pick**. Testimonials and Navigation only show on the home and car insurance pages; elsewhere it's Before, After and Pick.
 
-- **Testimonials** is the live page plus the new reviews: the hero review card and the Google reviews section. When it's on, the switch shows two options for the hero card. Size: Large sits right under the red panel, Small is pinned to the foot of the hero. Quote box: On adds customer quotes (scrolling in the large card, fading on a grey box over the small one), Off shows the Google rating only.
+- **Testimonials** is the live page plus the new reviews: the hero review card and the Google reviews section. When it's on, the switch shows two options for the hero card, which is pinned to the foot of the hero image. Size: Large is the scrolling white review card, Small the compact dark quote box. Quote box: On shows customer quotes, Off shows the Google rating only, which opens the reviews modal.
 - **Navigation** is the live page plus the new header, footer and mobile menu. Get a quote goes straight to the quote form here; the quote modal belongs to After.
 - **After** is everything together: the quote modal and rego finder, the new navigation, the claims menu, the reviews, the dark plate, and every change under Pick. Its id is `h`.
 - **Pick** switches individual changes (mostly in the quote form) on and off. Read them with `useFeature(id)` or wrap markup in `<Feature id="...">`.

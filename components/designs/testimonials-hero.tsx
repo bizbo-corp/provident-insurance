@@ -5,9 +5,10 @@ import { useTestimonialOptions } from "@/components/variants/variant-provider";
 import type { GoogleRating, GoogleReview, Hero as HeroData } from "@/content/types";
 
 /**
- * The Testimonials version's hero: the live hero with the review card set by the switch's
- * Size and Quote box options. Large sits under the red panel; small is pinned to the foot
- * of the hero, so the panel floats above the skyline to leave it room.
+ * The Testimonials version's hero: the live hero with the review card set by the switch, pinned to
+ * the foot of the hero image, so the panel floats above the skyline to leave it room.
+ * Size Large is the scrolling review card; Small is the compact dark quote box over the rating.
+ * With the quote box off, both show the Google rating alone, which opens the reviews modal.
  */
 export function TestimonialsHero({
   hero,
@@ -19,14 +20,14 @@ export function TestimonialsHero({
   rating: GoogleRating;
 }) {
   const { size, quotes } = useTestimonialOptions();
-  const large = size === "large";
   return (
     <Hero
       hero={hero}
       reviews={reviews}
       rating={rating}
-      reviewCard={large ? (quotes ? "carousel" : "panelRating") : quotes ? "fade" : "rating"}
-      panelPosition={large ? "centre" : "skyline"}
+      reviewCard={quotes && size === "large" ? "carouselFoot" : "fade"}
+      reviewsVariant={quotes ? "quotes" : "rating"}
+      panelPosition="skyline"
     />
   );
 }
