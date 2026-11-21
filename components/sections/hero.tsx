@@ -5,7 +5,8 @@ import Link from "next/link";
 import { HeroRatingCard, HeroReviewCard } from "@/components/sections/hero-review-card";
 import { HeroReviewsPanel } from "@/components/sections/hero-reviews-panel";
 import { Button } from "@/components/ui/button";
-import { Feature, useFeature } from "@/components/variants/variant-provider";
+import { Feature, useFeature, useTestimonialOptions } from "@/components/variants/variant-provider";
+import type { DesignPage } from "@/lib/variants";
 import { googleRating } from "@/content/google-reviews";
 import type { GoogleRating, GoogleReview, Hero as HeroData } from "@/content/types";
 import { cn } from "@/lib/utils";
@@ -25,6 +26,7 @@ export function Hero({
   cta,
   reviewsQuoteAction,
   reviewsVariant,
+  reviewsFrom,
 }: {
   hero: HeroData;
   /** The page's Google reviews for the "after" review card under the hero. */
@@ -53,8 +55,15 @@ export function Hero({
   reviewsQuoteAction?: React.ReactNode;
   /** With reviewCard "fade": "rating" drops the dark quotes card and keeps the white rating. */
   reviewsVariant?: "quotes" | "rating";
+  /** Lets the switch's review card control (Size, Quote box) set the card, pinned to the foot of the hero. */
+  reviewsFrom?: DesignPage;
 }) {
   const socialProof = useFeature("social-proof");
+  const options = useTestimonialOptions(reviewsFrom ?? null);
+  if (reviewsFrom) {
+    reviewCard = options.quotes && options.size === "large" ? "carouselFoot" : "fade";
+    reviewsVariant = options.quotes ? "quotes" : "rating";
+  }
   const stack = panelPosition === "stack";
   const underPanel = reviewCard === "carousel";
   return (

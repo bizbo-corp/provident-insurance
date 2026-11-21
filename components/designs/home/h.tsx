@@ -21,7 +21,7 @@ export function HomeDesignH({ reviews }: DesignProps) {
         hero={{ ...homeHero, ctaLabel: designCHeroCta }}
         reviews={reviews}
         rating={googleRating}
-        reviewCard="fade"
+        reviewsFrom="home"
         cta={<QuoteDialogButton variant="white" className="sm:mr-2" />}
         reviewsQuoteAction={<QuoteDialogButton className="w-full text-center" />}
         panelPosition="skyline"

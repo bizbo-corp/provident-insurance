@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CarBase } from "@/components/designs/car/base";
+import { CarNavigation } from "@/components/designs/car/navigation";
 import { CarTestimonials } from "@/components/designs/car/testimonials";
 import { CarDesignH } from "@/components/designs/car/h";
 import { PageDesigns } from "@/components/variants/variant-provider";
@@ -15,7 +16,7 @@ export default async function CarInsurancePage() {
   // Testimonials unticked on /review/testimonials are left out straight away.
   const reviews = await visibleTestimonials("car");
   return (
-    <PageDesigns page="car" designs={{ testimonials: <CarTestimonials reviews={reviews} />, h: <CarDesignH reviews={reviews} /> }}>
+    <PageDesigns page="car" designs={{ testimonials: <CarTestimonials reviews={reviews} />, nav: <CarNavigation reviews={reviews} />, h: <CarDesignH reviews={reviews} /> }}>
       <CarBase reviews={reviews} />
     </PageDesigns>
   );

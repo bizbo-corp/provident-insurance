@@ -31,11 +31,9 @@ export function CarDesignH({ reviews }: DesignProps) {
         hero={{ ...carHero, ...carHeroCopy, ctaLabel: designCHeroCta }}
         reviews={reviews}
         rating={googleRating}
-        reviewCard="fade"
+        reviewsFrom="car"
         cta={<HeroRegoFinder />}
         reviewsQuoteAction={<QuoteDialogButton className="w-full text-center" />}
-        // The car page is busy, so the hero keeps the Google rating as its trust signal and drops the quotes.
-        reviewsVariant="rating"
         panelPosition="stack"
       />
       <PromoBanner promo={carPromo} />

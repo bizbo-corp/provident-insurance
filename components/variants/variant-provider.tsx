@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
   DEFAULT_VARIANT,
+  defaultTestimonials,
   serialiseVariant,
   VARIANT_COOKIE,
   type DesignId,
@@ -73,9 +74,9 @@ export function useDesign() {
   return useContext(VariantContext).design;
 }
 
-/** The Testimonials version's hero card options. */
-export function useTestimonialOptions(): TestimonialOptions {
-  return useContext(VariantContext).testimonials;
+/** The hero review card's options on this page: the switch's choice, or the page's default. */
+export function useTestimonialOptions(page: DesignPage | null): TestimonialOptions {
+  return useContext(VariantContext).testimonials ?? defaultTestimonials(page);
 }
 
 /** Renders `children` only in the after state, or `before` otherwise. */

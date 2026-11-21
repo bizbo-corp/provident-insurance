@@ -5,11 +5,13 @@ import { useState } from "react";
 import { useVariants } from "@/components/variants/variant-provider";
 import {
   DESIGNS,
+  defaultTestimonials,
   designsForPath,
   FEATURES,
   featuresFor,
   type DesignId,
   type FeatureId,
+  pageForPath,
   type TestimonialOptions,
 } from "@/lib/variants";
 import { cn } from "@/lib/utils";
@@ -46,36 +48,29 @@ export function VariantToggle() {
   const isBefore = !design && enabled.length === 0;
   const activeVersion = design && versions.some((item) => item.id === design) && standard(design) ? design : null;
   const picked = !isBefore && !activeVersion;
-  const showOptions = design === "testimonials" && onPage.some((page) => page.id === "testimonials");
+  // The review card control sits apart from the versions and works with any of them but Before,
+  // on the pages whose hero has the card.
+  const page = pageForPath(pathname);
+  const showOptions = page !== null && design !== null;
+  const options = testimonials ?? defaultTestimonials(page);
 
   const toggle = (id: FeatureId) =>
     setEnabled(enabled.includes(id) ? enabled.filter((item) => item !== id) : [...enabled, id]);
   const setTestimonials = (next: Partial<TestimonialOptions>) =>
-    setVariant({ design, enabled, testimonials: { ...testimonials, ...next } });
+    setVariant({ design, enabled, testimonials: { ...options, ...next } });
 
   return (
-    <div className="fixed right-4 bottom-[88px] z-70 w-max rounded-2xl bg-[#1d1d1f] p-1.5 text-[13px] leading-[18px] text-white shadow-lg">
-      {open && (
-        <ul className="mb-1.5 space-y-1 p-2">
-          {FEATURES.map((feature) => (
-            <li key={feature.id}>
-              <label className="flex cursor-pointer items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={enabled.includes(feature.id)}
-                  onChange={() => toggle(feature.id)}
-                />
-                {feature.label}
-              </label>
-            </li>
-          ))}
-        </ul>
-      )}
+    <div className="fixed right-4 bottom-[88px] z-70 flex w-max flex-col items-end gap-2 text-[13px] leading-[18px] text-white">
       {showOptions && (
-        <div className="mb-1.5 flex items-center gap-3 rounded-xl bg-white/10 px-2.5 py-1.5">
+        <div
+          role="group"
+          aria-label="Hero review card"
+          className="flex items-center gap-3 rounded-2xl bg-[#1d1d1f] py-1.5 pr-1.5 pl-3 shadow-lg"
+        >
+          <span className="font-semibold">Reviews</span>
           <OptionGroup
             label="Size"
-            value={testimonials.size}
+            value={options.size}
             options={[
               { value: "large", label: "Large" },
               { value: "small", label: "Small" },
@@ -84,7 +79,7 @@ export function VariantToggle() {
           />
           <OptionGroup
             label="Quote box"
-            value={testimonials.quotes ? "on" : "off"}
+            value={options.quotes ? "on" : "off"}
             options={[
               { value: "on", label: "On" },
               { value: "off", label: "Off" },
@@ -93,38 +88,52 @@ export function VariantToggle() {
           />
         </div>
       )}
-      <div className="flex items-center gap-1">
-        <button
-          type="button"
-          aria-pressed={isBefore}
-          className={cn(SEGMENT, isBefore && cn("font-semibold", ACTIVE.before))}
-          onClick={() => setVariant({ design: null, enabled: [], testimonials })}
-        >
-          Before
-        </button>
-        {versions.map((item) => {
-          const active = activeVersion === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={active}
-              className={cn(SEGMENT, active && cn("font-semibold", ACTIVE[item.id]))}
-              onClick={() => setVariant({ design: item.id, enabled: featuresFor(item.id), testimonials })}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-label="Choose individual changes"
-          className={cn(SEGMENT, picked && "bg-white text-black")}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "Close" : "Pick"}
-        </button>
+      <div className="rounded-2xl bg-[#1d1d1f] p-1.5 shadow-lg">
+        {open && (
+          <ul className="mb-1.5 space-y-1 p-2">
+            {FEATURES.map((feature) => (
+              <li key={feature.id}>
+                <label className="flex cursor-pointer items-center gap-2">
+                  <input type="checkbox" checked={enabled.includes(feature.id)} onChange={() => toggle(feature.id)} />
+                  {feature.label}
+                </label>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-pressed={isBefore}
+            className={cn(SEGMENT, isBefore && cn("font-semibold", ACTIVE.before))}
+            onClick={() => setVariant({ design: null, enabled: [], testimonials })}
+          >
+            Before
+          </button>
+          {versions.map((item) => {
+            const active = activeVersion === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={active}
+                className={cn(SEGMENT, active && cn("font-semibold", ACTIVE[item.id]))}
+                onClick={() => setVariant({ design: item.id, enabled: featuresFor(item.id), testimonials })}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label="Choose individual changes"
+            className={cn(SEGMENT, picked && "bg-white text-black")}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "Close" : "Pick"}
+          </button>
+        </div>
       </div>
     </div>
   );

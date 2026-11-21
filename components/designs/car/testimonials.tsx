@@ -1,5 +1,5 @@
-import { TestimonialsHero } from "@/components/designs/testimonials-hero";
 import type { DesignProps } from "@/components/designs/types";
+import { Hero } from "@/components/sections/hero";
 import { ClosedPlans } from "@/components/sections/closed-plans";
 import { CoverComparison } from "@/components/sections/cover-comparison";
 import { FaqSection } from "@/components/sections/faq-section";
@@ -20,12 +20,12 @@ import { carInsuranceFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
 import { carPromo, promoStrip, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
-/** Testimonials. The live page with the new reviews: the hero card (options on the switch) and the Google reviews section. */
+/** Testimonials. The live page with the new reviews: the hero card (set from the switch) and the Google reviews section. */
 export function CarTestimonials({ reviews }: DesignProps) {
   return (
     <>
       <PromoStrip {...promoStrip} />
-      <TestimonialsHero hero={carHero} reviews={reviews} rating={googleRating} />
+      <Hero hero={carHero} reviews={reviews} rating={googleRating} reviewsFrom="car" panelPosition="skyline" />
       <PromoBanner promo={carPromo} />
       <IconCardGrid title={coverLevelsIntro.title} intro={coverLevelsIntro.body} cards={coverLevels} />
       <CoverComparison />
