@@ -12,14 +12,14 @@ import { BODY_TYPES, VEHICLE_MAKES, VEHICLE_MODELS } from "@/content/vehicles";
 import { cn } from "@/lib/utils";
 
 const REGO_PATTERN = /^[A-Z0-9]{1,7}$/;
-/** Plate lettering scales with the plate (container query), so seven characters fill the width between the screw holes. 7 characters of Arial bold at 0.06em tracking measure about 5.1em. */
+/** Plate lettering scales with the plate (container query), so seven characters fill the width between the screw holes. 7 characters of Arial bold at 0.06em tracking measure about 5.1em. Capped at 44px so wide plates (full-width on phones) keep letters within the 64px plate height. */
 /** Design H's dark plate, shared by the red card and the quote modal. */
 const DARK_PLATE =
   "bg-[linear-gradient(to_bottom,var(--color-dark-grey),color-mix(in_srgb,var(--color-dark-grey)_94%,black))] shadow-md";
 const DARK_PLATE_TEXT = "text-white/90 caret-white placeholder:text-white/35";
 /** Screw caps on the dark plate: a little darker than the plate so they read, the same on every plate. */
 const DARK_SCREW = "bg-black/45";
-const PLATE_TEXT = "font-rego font-bold tracking-[0.06em] text-[calc((100cqw-40px)/5.1)]";
+const PLATE_TEXT = "font-rego font-bold tracking-[0.06em] text-[min(44px,calc((100cqw-40px)/5.1))]";
 const FIELD =
   "h-12 w-full rounded-lg border-2 border-dark-grey/40 bg-white px-3 text-dark-grey outline-none placeholder:text-dark-grey/30 focus:border-dark-grey";
 
