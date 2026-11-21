@@ -1,4 +1,4 @@
-import { DuotoneTick, OptionalBadge } from "@/components/review/badges";
+import { DuotoneTick, ExtraBadge, OptionalBadge } from "@/components/review/badges";
 import { LightboxImage } from "@/components/review/lightbox";
 import { FeedbackControl } from "@/components/review/feedback";
 import { ScoreMeter } from "@/components/review/score-meter";
@@ -36,7 +36,10 @@ export function InitiativeDetail({ initiative }: { initiative: Initiative }) {
       {/* Title, scores and the lead on the left; the proposal's wireframe on the right. */}
       <header className={cn("grid items-start gap-8", initiative.wireframe && "lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]")}>
         <div className="min-w-0">
-          <p className="bz-eyebrow">{initiative.ref}</p>
+          <p className="bz-eyebrow flex flex-wrap items-center gap-3">
+            {initiative.ref}
+            {initiative.extra && <ExtraBadge />}
+          </p>
           <h1 className="bz-h2 mt-3">{initiative.title}</h1>
           {/* One lead paragraph: what's wrong today, which also covers the proposal's aim. */}
           <p className="mt-4 max-w-2xl text-lg leading-relaxed">{initiative.problem}</p>
@@ -98,6 +101,20 @@ export function InitiativeDetail({ initiative }: { initiative: Initiative }) {
           )}
         </div>
       </div>
+
+      {initiative.benefits && (
+        <div className="bz-cell p-5 md:p-6">
+          <h2 className="bz-eyebrow">Why it helps</h2>
+          <ul className="mt-3 grid gap-3 leading-relaxed md:grid-cols-2">
+            {initiative.benefits.map((benefit) => (
+              <li key={benefit} className="flex gap-3">
+                <DuotoneTick className="mt-0.5 shrink-0" />
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <section className="bz-guides bz-panel bz-panel--raised p-5 md:p-6">
         <h2 className="bz-eyebrow mb-4">Where it changes</h2>

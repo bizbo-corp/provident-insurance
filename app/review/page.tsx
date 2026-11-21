@@ -2,7 +2,8 @@ import Link from "next/link";
 import { LINK } from "@/components/review/badges";
 import { ScoreMeter } from "@/components/review/score-meter";
 import { StepArt, type StepArtKind } from "@/components/review/step-art";
-import { FIGMA_SITE_URL, initiatives, PACKAGE_NAME } from "@/content/review";
+import { ExtraBadge } from "@/components/review/badges";
+import { extraInitiatives, FIGMA_SITE_URL, initiatives, PACKAGE_NAME, type Initiative } from "@/content/review";
 
 const NEXT_STEPS: { step: string; title: string; text: string; href: string; external?: boolean; art: StepArtKind }[] = [
   {
@@ -40,6 +41,22 @@ const score = (value?: number) =>
     </span>
   );
 
+function InitiativeRow({ initiative }: { initiative: Initiative }) {
+  return (
+    <tr className={initiative.extra ? "bz-row--extra" : undefined}>
+      <td className="bz-mono bz-muted px-4 py-4 align-top">{initiative.short}</td>
+      <td className="px-4 py-4">
+        <Link href={`/review/${initiative.id}`} className={LINK}>{initiative.title}</Link>
+        <span className="bz-muted mt-1 block text-xs">
+          {initiative.pages.map((page) => page.label).join(", ")}
+        </span>
+      </td>
+      <td className="bz-mono px-4 py-4 text-right align-top">{score(initiative.scores?.impact)}</td>
+      <td className="bz-mono px-4 py-4 text-right align-top">{score(initiative.scores?.effort)}</td>
+    </tr>
+  );
+}
+
 export default function ReviewOverviewPage() {
   return (
     <div className="space-y-10">
@@ -65,23 +82,20 @@ export default function ReviewOverviewPage() {
               </tr>
             </thead>
             <tbody>
-              {initiatives.map((initiative) => (
-                <tr key={initiative.id}>
-                  <td className="bz-mono bz-muted px-4 py-4 align-top">{initiative.short}</td>
-                  <td className="px-4 py-4">
-                    <Link href={`/review/${initiative.id}`} className={LINK}>{initiative.title}</Link>
-                    <span className="bz-muted mt-1 block text-xs">
-                      {initiative.pages.map((page) => page.label).join(", ")}
-                    </span>
-                  </td>
-                  <td className="bz-mono px-4 py-4 text-right align-top">{score(initiative.scores?.impact)}</td>
-                  <td className="bz-mono px-4 py-4 text-right align-top">{score(initiative.scores?.effort)}</td>
-                </tr>
-              ))}
+              {initiatives.map((initiative) => <InitiativeRow key={initiative.id} initiative={initiative} />)}
+              <tr className="bz-row--group">
+                <td colSpan={4} className="px-4 pt-5 pb-2">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <ExtraBadge />
+                    <span className="bz-muted text-xs">Beyond the proposal, built into version 2 so you can see them working.</span>
+                  </span>
+                </td>
+              </tr>
+              {extraInitiatives.map((initiative) => <InitiativeRow key={initiative.id} initiative={initiative} />)}
             </tbody>
           </table>
         </div>
-        <p className="bz-muted mt-3 text-sm">Impact and effort are the ratings from the proposal, out of 5. Higher impact is better; lower effort is easier. Sorted by impact, then effort.</p>
+        <p className="bz-muted mt-3 text-sm">Impact and effort are out of 5: the proposal&rsquo;s ratings, and Bizbo&rsquo;s estimates for the extras. Higher impact is better; lower effort is easier. Sorted by impact, then effort.</p>
       </div>
 
       <div>

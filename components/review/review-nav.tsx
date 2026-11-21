@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { initiatives } from "@/content/review";
+import { extraInitiatives, initiatives } from "@/content/review";
 
 /** Overview and one link per initiative (testimonials sit under Social proof), with feedback pinned at the foot. */
 export function ReviewNav() {
@@ -37,6 +37,22 @@ export function ReviewNav() {
                   </li>
                 </ul>
               )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="bz-eyebrow mt-5 mb-2 flex items-center gap-2 px-3">
+        <span className="bz-tag bz-tag--extra">Extra</span>
+      </p>
+      <ul className="space-y-0.5">
+        {extraInitiatives.map((initiative) => {
+          const href = `/review/${initiative.id}`;
+          return (
+            <li key={initiative.id}>
+              <Link href={href} aria-current={current(href)} className="bz-nav-item">
+                <span className="bz-nav-num">{initiative.short}</span>
+                <span className="min-w-0 leading-snug">{initiative.title}</span>
+              </Link>
             </li>
           );
         })}

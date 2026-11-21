@@ -354,6 +354,24 @@ body:has([data-brand="bizbo"]) {
   border-color: var(--line-strong);
   color: var(--root);
 }
+.bz-tag--extra {
+  border-color: var(--lichen);
+  background: var(--lichen);
+  color: var(--lichen-ink);
+}
+/* Extras beyond the proposal: a Lichen wash and edge, so they read as additions. */
+.bz-table tbody tr.bz-row--extra {
+  background: color-mix(in srgb, var(--lichen) 9%, transparent);
+}
+.bz-table tbody tr.bz-row--extra:hover {
+  background: color-mix(in srgb, var(--lichen) 15%, transparent);
+}
+.bz-table tbody tr.bz-row--extra td:first-child {
+  box-shadow: inset 2px 0 0 var(--lichen);
+}
+.bz-table tbody tr.bz-row--group td {
+  border-top: 1px solid var(--line-faint);
+}
 .bz-pip {
   display: inline-block;
   width: 7px;

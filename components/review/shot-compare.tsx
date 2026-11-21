@@ -41,6 +41,22 @@ function Shot({ id, device, state, tall }: { id: string; device: Device; state: 
   );
 }
 
+/** The before side of something new: what happens today, in words, as there's no screen to show. */
+function NothingBefore({ text }: { text: string }) {
+  return (
+    <figure className="min-w-0">
+      <figcaption className="mb-2">
+        <span className="bz-state bz-state--before">
+          Before<small>/ live site</small>
+        </span>
+      </figcaption>
+      <div className="bz-shot--before flex min-h-40 items-center rounded-[2px] p-6">
+        <p className="bz-muted text-sm leading-relaxed">{text}</p>
+      </div>
+    </figure>
+  );
+}
+
 const DEVICES: { id: Device; label: string }[] = [
   { id: "d", label: "Desktop" },
   { id: "m", label: "Mobile" },
@@ -76,10 +92,12 @@ export function ShotCompare({ shots, toolbar, spacious = false }: { shots: Revie
             </div>
           )}
           {shot.desktopOnly && device === "m" ? (
-            <p className="bz-muted text-sm">Desktop only. On phones the header scrolls away as it does now.</p>
+            <p className="bz-muted text-sm">{shot.onlyNote ?? "Desktop only. On phones the header scrolls away as it does now."}</p>
+          ) : shot.mobileOnly && device === "d" ? (
+            <p className="bz-muted text-sm">{shot.onlyNote ?? "Phones only. Switch to Mobile to compare."}</p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
-              <Shot id={shot.id} device={device} state="before" tall={shot.tall} />
+              {shot.afterOnly ? <NothingBefore text={shot.afterOnly} /> : <Shot id={shot.id} device={device} state="before" tall={shot.tall} />}
               <Shot id={shot.id} device={device} state="after" tall={shot.tall} />
             </div>
           )}

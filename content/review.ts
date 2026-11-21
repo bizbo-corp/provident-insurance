@@ -8,8 +8,19 @@ import type { FeatureId } from "@/lib/variants";
 
 /** `optional` marks a shot of an optional extra rather than the core change. */
 /** `note` explains what to look for in this pair. */
-/** `desktopOnly` marks a change phones don't get, so the mobile view says so instead of showing images. */
-export type ReviewShot = { id: string; caption: string; note?: string; tall?: boolean; optional?: boolean; desktopOnly?: boolean };
+/** `desktopOnly` marks a change phones don't get, so the mobile view says so instead of showing images. `mobileOnly` is the reverse. `onlyNote` replaces the default wording for either. */
+/** `afterOnly` marks something new with no equivalent screen today: the before side shows this text instead of an image. */
+export type ReviewShot = {
+  id: string;
+  caption: string;
+  note?: string;
+  tall?: boolean;
+  optional?: boolean;
+  desktopOnly?: boolean;
+  mobileOnly?: boolean;
+  onlyNote?: string;
+  afterOnly?: string;
+};
 
 /** One page (or quote step) where an initiative shows up. */
 export type InitiativePage = {
@@ -23,7 +34,10 @@ export type InitiativePage = {
 
 export type Initiative = {
   id: string;
-  feature: FeatureId;
+  /** The Pick switch it matches, where it has one. */
+  feature?: FeatureId;
+  /** Beyond the agreed proposal: shown highlighted, with an "Extra" tag. */
+  extra?: true;
   /** Its place in the review, ordered by impact (high first) then effort (low first), such as "Initiative 01". */
   ref: string;
   /** Short label for navigation: the number alone. */
@@ -43,6 +57,8 @@ export type Initiative = {
   change: (string | { text: string; optional?: true; sub?: string[] })[];
   /** A side note shown under "What changes", set apart from the list with an info mark. */
   changeNote?: string;
+  /** Why it should help, kept to what lifts conversion or eases use. */
+  benefits?: string[];
   /** Questions or approvals needed from Provident. */
   asks?: string[];
   pages: InitiativePage[];
@@ -285,6 +301,157 @@ export const initiatives: Initiative[] = [
   },
 ];
 
+/**
+ * Extras beyond the agreed proposal, built into version 2 so Provident can see them working.
+ * Impact and effort are Bizbo's own estimates, not the proposal's.
+ */
+export const extraInitiatives: Initiative[] = [
+  {
+    id: "rego-finder",
+    extra: true,
+    ref: "Extra 06",
+    short: "06",
+    scores: { impact: 4.4, effort: 3.5 },
+    title: "Rego finder launch",
+    problem:
+      "Today the car insurance page offers a 'Get a car insurance quote' button, and the quote itself only starts on the next page. People are asked to commit before they've done anything useful.",
+    solution: "Start the quote on the page: type the rego into a number plate, confirm the car, and go.",
+    change: [
+      "The red panel asks for the rego straight away, in a field styled as a dark New Zealand number plate.",
+      "On desktop the cursor is already in the plate, so people can just start typing.",
+      "Get my quote finds the car and shows it in a pop-up with one clear button, Confirm and proceed. Search again and enter details by hand sit beside the car if it's the wrong one.",
+      "No rego handy? Enter make and model sits right under the plate.",
+      "The quote form opens with the car already confirmed as a one-line summary, and the progress bar starts further on.",
+      "Get a quote everywhere else on the site opens the same pop-up.",
+    ],
+    benefits: [
+      "Typing a plate feels like a small step rather than a form, which lowers the barrier to starting a quote.",
+      "A familiar number plate shape makes the one action on the page obvious.",
+      "Arriving at the form with the car done and progress already made encourages people to carry on.",
+      "Expect more quote starts from the car insurance page. Measure quote starts and completions before and after launch.",
+    ],
+    pages: [
+      {
+        id: "car",
+        label: "Car insurance",
+        path: "/products/car-insurance",
+        summary: "The red panel, and the pop-up that confirms the car.",
+        shots: [
+          { id: "rego-hero", caption: "Hero, first screen" },
+          {
+            id: "rego-modal",
+            caption: "Confirming the car",
+            afterOnly: "Nothing equivalent today. The button goes straight to the quote form, where the rego is asked for.",
+          },
+        ],
+      },
+      {
+        id: "car-step",
+        label: "Your car step",
+        path: "/quote/car",
+        summary: "The quote form's first step, once the car is found.",
+        shots: [
+          {
+            id: "rego-quote",
+            caption: "The car step, with the car found",
+            note: "Currently, the rego is typed and looked up here, on the form. In version 2 the car arrives confirmed, as a summary with Change, so the next question is the first thing people see.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "navigation",
+    extra: true,
+    ref: "Extra 07",
+    short: "07",
+    scores: { impact: 3.8, effort: 3.0 },
+    title: "Navigation refinement",
+    problem:
+      "The live navigation is organised around Provident's business (Products, Partners, Dealer login) rather than what a driver has come to do. Car insurance sits inside Products, and there's no way to start a quote from the header.",
+    solution: "Lead with what direct customers come for, and group the rest by task so it's quick to find.",
+    change: [
+      "Car insurance is the first link, and a red Get a quote button is always in the header.",
+      "Claims is its own button with two choices: Make a claim, and How claims work.",
+      "Help gathers FAQs, Contact us, About us and Complaints, each with a one-line description.",
+      "For dealers holds Dealer login and the dealer products (Mechanical Breakdown, CreditCare and GAP), so dealer content no longer competes with car insurance.",
+      "The phone number sits in the header on wide screens.",
+      "On phones, the menu follows the same order: Car insurance with Get a quote first, then Claims, Help and For dealers.",
+      "A fuller footer lists every link from the old navigation, so nothing is lost.",
+    ],
+    benefits: [
+      "A quote is one click away from every page, always in the same place.",
+      "Grouping by task (buy, claim, get help) means fewer links to scan before finding the right one.",
+      "Dealers still find everything they use, without it crowding the direct customer journey.",
+    ],
+    asks: ["Are you happy for the dealer products to sit under For dealers rather than in the main menu?"],
+    pages: [
+      {
+        id: "home",
+        label: "Every page",
+        path: "/",
+        summary: "The header, the phone menu and the footer, shown on the home page.",
+        shots: [
+          { id: "nav-header", caption: "Header" },
+          { id: "nav-menu", caption: "Phone menu", mobileOnly: true, onlyNote: "On desktop the same groups open as menus from the header. Switch to Mobile to compare the phone menu." },
+          { id: "nav-footer", caption: "Footer", tall: true },
+        ],
+      },
+    ],
+  },
+  {
+    id: "claims-modal",
+    extra: true,
+    ref: "Extra 08",
+    short: "08",
+    scores: { impact: 3.4, effort: 2.0 },
+    title: "Claims modal",
+    problem:
+      "To claim today, people open the Claims page, which covers every type of cover on one long page. The online form and the windscreen steps sit well down it, and what to have ready isn't listed in one place.",
+    solution: "Open a short claims pop-up from the header, on any page, that goes straight to the right self-service route.",
+    change: [
+      "Claims in the header opens Make a claim from any page.",
+      "The first screen offers three routes, in order: lodge online, windscreen or glass only, or call.",
+      "Lodge online lists what to have ready, then continues to the claim form.",
+      "Windscreen or glass shows the three-step glass process, with no form to fill in.",
+      "The phone number is on every screen for anyone who'd rather talk.",
+    ],
+    benefits: [
+      "Fewer clicks and no scrolling to reach the claim form or the glass process.",
+      "Knowing what to have ready before starting means fewer abandoned forms and fewer follow-up calls.",
+      "Steering simple glass claims to self-service frees the phone line for people who need it.",
+    ],
+    asks: [
+      "The glass steps recommend the original dealer for cars under 3 years old, but the live Claims page says under 10 years. Which is right?",
+    ],
+    pages: [
+      {
+        id: "home",
+        label: "Every page",
+        path: "/",
+        summary: "The Claims button in the header, and the pop-up it opens.",
+        shots: [
+          { id: "claims-menu", caption: "Claims in the header", desktopOnly: true, onlyNote: "On phones, Make a claim and How claims work sit in the menu, under Claims." },
+          {
+            id: "claims-modal",
+            caption: "Make a claim",
+            tall: true,
+            note: "Currently, Claims opens a long page covering every type of cover. In version 2, Make a claim opens a pop-up with the three routes.",
+          },
+          {
+            id: "claims-ready",
+            caption: "Lodge online: what to have ready",
+            afterOnly: "Today the online form is linked from part way down the Claims page, with only the licence photos mentioned beforehand.",
+          },
+        ],
+      },
+    ],
+  },
+];
+
+/** The proposal's initiatives, then the extras, in review order. */
+export const allInitiatives: Initiative[] = [...initiatives, ...extraInitiatives];
+
 /* ------------------------------------------------------------------ */
 /* Testimonials                                                         */
 /* ------------------------------------------------------------------ */
@@ -431,7 +598,7 @@ export const reviewCarSharedNote =
  * straight after Social proof (they belong to it), then Provident feedback.
  */
 export const REVIEW_SEQUENCE: { href: string; label: string }[] = [
-  ...initiatives.flatMap((initiative) => {
+  ...allInitiatives.flatMap((initiative) => {
     const step = { href: `/review/${initiative.id}`, label: `${initiative.short} ${initiative.title}` };
     return initiative.id === "social-proof" ? [step, { href: "/review/testimonials", label: "Testimonial review" }] : [step];
   }),

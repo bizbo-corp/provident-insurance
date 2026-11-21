@@ -13,6 +13,15 @@ export function OptionalBadge({ className, compact }: { className?: string; comp
   );
 }
 
+/** Marks an initiative beyond the agreed proposal. */
+export function ExtraBadge({ className }: { className?: string }) {
+  return (
+    <span title="Beyond the agreed proposal. Built into version 2 so you can see it working." className={cn("bz-tag bz-tag--extra shrink-0", className)}>
+      Extra
+    </span>
+  );
+}
+
 export function InPackageBadge() {
   return <span className="bz-tag">In package</span>;
 }

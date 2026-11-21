@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StepNav } from "@/components/review/step-nav";
 import { InitiativeDetail } from "@/components/review/initiative-detail";
-import { initiatives } from "@/content/review";
+import { allInitiatives as initiatives } from "@/content/review";
 
 type Props = { params: Promise<{ id: string }> };
 
