@@ -44,8 +44,8 @@ export function ClaimDialog({
       ) : trigger === "menuItem" ? (
         // Design H: the first item in the header's Claims menu.
         <Dialog.Trigger asChild>
-          <button type="button" className="block w-full rounded-xl px-4 py-3 text-left hover:bg-light-grey">
-            <span className="block font-bold text-primary-dark">{claimInfo.buttonLabel}</span>
+          <button type="button" className={cn("block w-full rounded-xl px-4 py-3 text-left hover:bg-light-grey", className)}>
+            <span className="block font-bold text-primary-dark in-data-[menu=mobile]:text-dark-grey">{claimInfo.buttonLabel}</span>
             <span className="mt-0.5 block text-sm text-dark-grey">{claimInfo.menuDescription}</span>
           </button>
         </Dialog.Trigger>

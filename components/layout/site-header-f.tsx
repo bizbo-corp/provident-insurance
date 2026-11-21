@@ -116,14 +116,40 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           <X className="size-6" aria-hidden="true" />
         </button>
       </div>
+      {isH && (
+        // H: the header's two actions live at the top of the menu on phones. Opening either closes the menu,
+        // and the modal keeps going on its own.
+        <div className="mt-4" onClickCapture={onClose}>
+          <QuoteDialogButton className="inline-flex h-14 w-full items-center justify-center text-lg font-bold" />
+        </div>
+      )}
       <ul className="mt-4 border-t border-lighter-grey py-2 text-lg font-bold">
         <li>
           <NavLink link={navF.car} className="block py-2 no-underline" onClick={onClose} />
         </li>
-        <li>
-          <NavLink link={navF.claims} className="block py-2 no-underline" onClick={onClose} />
-        </li>
+        {!isH && (
+          <li>
+            <NavLink link={navF.claims} className="block py-2 no-underline" onClick={onClose} />
+          </li>
+        )}
       </ul>
+      {isH && (
+        // H: the same two choices as the header's Claims button.
+        <div className="border-t border-lighter-grey py-4">
+          <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navF.claimsMenu.label}</p>
+          <ul className="mt-2 -mx-4">
+            <li onClickCapture={onClose} data-menu="mobile">
+              <ClaimDialog trigger="menuItem" className="py-2" />
+            </li>
+            <li>
+              <a href={navF.claimsMenu.info.href} className="block rounded-xl px-4 py-2 no-underline" onClick={onClose}>
+                <span className="block font-bold">{navF.claimsMenu.info.label}</span>
+                <span className="block text-sm text-dark-grey/80">{navF.claimsMenu.info.description}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
       {!isH && section(navF.otherCover.label, navF.otherCover.items)}
       {section(navF.help.label, navF.help.items)}
       {section(navF.dealers.label, navF.dealers.items)}
@@ -233,8 +259,8 @@ export function SiteHeaderF() {
             </button>
           </div>
         </nav>
-        {/* Phones: the two main actions stay pinned under the logo bar. */}
-        <div className="grid grid-cols-2 gap-2 bg-light-grey px-4 pb-3 sm:hidden">
+        {/* Phones: the two main actions stay pinned under the logo bar (F and G). H moves them into the menu. */}
+        <div className={cn("grid grid-cols-2 gap-2 bg-light-grey px-4 pb-3 sm:hidden", isH && "hidden")}>
           <QuoteDialogButton className="w-full px-4 py-2 text-center" />
           <ClaimDialog trigger="outline" className="w-full text-center" />
         </div>
