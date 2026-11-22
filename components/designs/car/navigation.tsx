@@ -27,7 +27,7 @@ export function CarNavigation({ reviews }: DesignProps) {
   return (
     <>
       <PromoStrip {...promoStrip} />
-      <Hero hero={carHero} reviews={reviews} rating={googleRating} reviewsFrom="car" panelPosition="skyline" />
+      <Hero hero={carHero} reviews={reviews} rating={googleRating} reviewsFrom="car" panelPosition="stack" belowPromoStrip />
       <PromoBanner promo={carPromo} />
       <IconCardGrid title={coverLevelsIntro.title} intro={coverLevelsIntro.body} cards={coverLevels} />
       <CoverComparison />
