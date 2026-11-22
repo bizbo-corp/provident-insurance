@@ -86,6 +86,8 @@ export function Hero({
         className={cn(
           "w-full",
           socialProof && "object-cover lg:min-h-[760px]",
+          // With the card pinned to its foot, the image ends at the fold, so the card always sits the same distance above it.
+          socialProof && !underPanel && !stack && "lg:h-[calc(100svh-var(--nav-height,97px))] lg:min-h-[560px]",
           stack && "lg:absolute lg:inset-0 lg:size-full lg:min-h-0",
         )}
       />
@@ -133,7 +135,7 @@ export function Hero({
               stack ? "relative" : "lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0",
             )}
           >
-            <div className={cn("lg:container lg:mx-auto lg:px-8 lg:*:pointer-events-auto", stack ? "lg:pb-8" : "lg:pb-12")}>
+            <div className="lg:container lg:mx-auto lg:px-8 lg:pb-16 lg:*:pointer-events-auto">
               {reviewCard === "carouselFoot" ? (
                 reviews?.length !== 0 && <HeroReviewCard reviews={reviews} rating={rating} />
               ) : reviewCard === "fade" ? (
