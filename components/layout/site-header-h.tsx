@@ -28,7 +28,18 @@ const HEADER_BUTTON = "px-6 py-2 text-base whitespace-nowrap md:px-6 md:py-2.5 x
  * A top-level item with a panel of links, each with a one-line description. Opens on hover or keyboard focus.
  * With `groups`, the panel is wider, with a titled column per group, and lines up with the trigger's right edge.
  */
-function Dropdown({ label, items = [], groups }: { label: string; items?: MenuItem[]; groups?: { title: string; items: MenuItem[] }[] }) {
+function Dropdown({
+  label,
+  items = [],
+  groups,
+  more,
+}: {
+  label: string;
+  items?: MenuItem[];
+  groups?: { title: string; items: MenuItem[] }[];
+  /** A second, titled group under `items`, set apart by a hairline. */
+  more?: { title: string; items: MenuItem[] };
+}) {
   const link = (item: MenuItem) => (
     <li key={item.label}>
       <a
@@ -65,7 +76,15 @@ function Dropdown({ label, items = [], groups }: { label: string; items?: MenuIt
             ))}
           </div>
         ) : (
-          <ul className="rounded-card bg-white p-3 whitespace-normal shadow-lg">{items.map(link)}</ul>
+          <div className="rounded-card bg-white p-3 whitespace-normal shadow-lg">
+            <ul>{items.map(link)}</ul>
+            {more && (
+              <div className="mt-2 border-t border-lighter-grey pt-2">
+                <p className="px-4 pt-2 text-xs font-bold tracking-widest text-dark-grey/60 uppercase">{more.title}</p>
+                <ul>{more.items.map(link)}</ul>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </li>
@@ -111,19 +130,28 @@ function ClaimsMenu({ className }: { className?: string }) {
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { utility } = navH;
   const quoteModal = useQuoteModal();
-  const section = (title: string, items: MenuItem[]) => (
+  const list = (items: MenuItem[]) => (
+    <ul className="mt-2">
+      {items.map((item) => (
+        <li key={item.label}>
+          <a href={item.href} className="block py-2 no-underline" onClick={onClose}>
+            <span className="block font-bold">{item.label}</span>
+            <span className="block text-sm text-dark-grey/80">{item.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+  const section = (title: string, items: MenuItem[], more?: { title: string; items: MenuItem[] }) => (
     <div className="border-t border-lighter-grey py-4">
       <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{title}</p>
-      <ul className="mt-2">
-        {items.map((item) => (
-          <li key={item.label}>
-            <a href={item.href} className="block py-2 no-underline" onClick={onClose}>
-              <span className="block font-bold">{item.label}</span>
-              <span className="block text-sm text-dark-grey/80">{item.description}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {list(items)}
+      {more && (
+        <div className="mt-2 border-t border-lighter-grey pt-4">
+          <p className="text-xs font-bold tracking-widest text-dark-grey/60 uppercase">{more.title}</p>
+          {list(more.items)}
+        </div>
+      )}
     </div>
   );
   return (
@@ -186,7 +214,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         </div>
       {section(navH.help.label, navH.help.items)}
       {section(navH.about.label, navH.about.groups.flatMap((group) => group.items))}
-      {section(navH.dealers.label, navH.dealers.items)}
+      {section(navH.dealers.label, navH.dealers.items, { title: navH.dealers.productsTitle, items: navH.dealers.products })}
       <div className="space-y-2 border-t border-lighter-grey py-4 text-sm">
         <a href={utility.phoneHref} className="flex items-center gap-2 font-bold no-underline">
           <Phone className="size-4" aria-hidden="true" /> {utility.phone}
@@ -243,7 +271,11 @@ export function SiteHeaderH() {
             </li>
             {/* Other cover goes (its products sit under For dealers and in the footer), Claims is the Claims button on
                 the right. About holds the company and trust pages; Help sits last, next to the phone number. */}
-            <Dropdown label={navH.dealers.label} items={navH.dealers.items} />
+            <Dropdown
+              label={navH.dealers.label}
+              items={navH.dealers.items}
+              more={{ title: navH.dealers.productsTitle, items: navH.dealers.products }}
+            />
             <Dropdown label={navH.about.label} groups={navH.about.groups} />
             <Dropdown label={navH.help.label} items={navH.help.items} />
             {/* The phone number joins the bar on wide screens; below that it's in the menu. No icon, and regular

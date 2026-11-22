@@ -98,10 +98,15 @@ export const navH = {
       },
     ],
   },
+  /** Dealer tools first, then a separate group for the cover dealers sell. */
   dealers: {
     label: "For dealers",
     items: [
       { label: "Dealer login", description: "Sign in to the Provident dealer portal.", href: DEALER_LOGIN_URL, external: true },
+      { label: "Training & Support", description: "Training and support for your team.", href: siteHref("/about/training-and-support") },
+    ],
+    productsTitle: "Cover for your customers",
+    products: [
       {
         label: "Mechanical Breakdown Insurance",
         description: "Protect your customers against sudden mechanical or electrical failure.",
@@ -117,7 +122,6 @@ export const navH = {
         description: "Cover the gap between a write-off payout and what your customer still owes.",
         href: siteHref("/products/guaranteed-asset-protection-gapcover"),
       },
-      { label: "Training & Support", description: "Training and support for your team.", href: siteHref("/about/training-and-support") },
     ],
   },
   /** Design H, phone menu: the Car insurance section. */
