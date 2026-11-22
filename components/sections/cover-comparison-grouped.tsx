@@ -28,8 +28,12 @@ const findRow = (label: string) => {
 const ROW_GRID =
   "grid grid-cols-[minmax(0,1fr)_5.75rem_3.75rem_3.75rem] sm:grid-cols-[minmax(0,1fr)_repeat(3,6.5rem)] md:grid-cols-[minmax(0,1fr)_repeat(3,7.5rem)] lg:grid-cols-[minmax(0,1fr)_repeat(3,10rem)] xl:grid-cols-[minmax(0,1fr)_repeat(3,12rem)]";
 
-/** Ticked cells share a faint brand pink. Headings stay neutral. */
-const HIGHLIGHT = "bg-[#fdf1f0]";
+/**
+ * Ticked cells share Provident's light grey, a neutral fill, so "covered" reads at a glance.
+ * Red and its pale tint are kept for picking a cover (the Comprehensive cap here, the selected
+ * column in the quote), so being covered and being selected never look alike.
+ */
+const HIGHLIGHT = "bg-light-grey";
 /** A thin rule between the three cover columns, so each reads as its own column. */
 const COLUMN_RULE = "border-l border-lighter-grey/60";
 
@@ -58,7 +62,7 @@ export function CoverComparisonGrouped() {
           >
             <div className="text-[11px] leading-tight font-bold [overflow-wrap:anywhere] sm:text-xs md:text-sm lg:text-base">{column.name}</div>
             {column.badge && (
-              <div className="mt-1 block text-[11px] leading-tight text-dark-grey/70 md:text-xs">{column.badge}</div>
+              <div className="mt-1 block text-[11px] leading-tight font-bold text-primary md:text-xs">{column.badge}</div>
             )}
           </div>
         ))}
@@ -89,7 +93,7 @@ export function CoverComparisonGrouped() {
                       className={cn(
                         "flex flex-col items-center justify-center gap-1 px-1 py-2 text-center",
                         index > 0 && COLUMN_RULE,
-                        // Every ticked cell shares the pink, so what each cover includes reads at a glance.
+                        // Every ticked cell shares the neutral fill, so what each cover includes reads at a glance.
                         cell.included && HIGHLIGHT
                       )}
                     >
