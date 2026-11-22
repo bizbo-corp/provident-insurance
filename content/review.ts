@@ -370,8 +370,8 @@ export const extraInitiatives: Initiative[] = [
     title: "Navigation refinement",
     wireframe: { src: "/review/wireframe-navigation.webp", alt: "Wireframe: a header with Car insurance, For dealers, About, Help and the phone number, a Claims button and a red Get a quote button, a Help menu open, and a footer with grouped links" },
     problem:
-      "The live navigation is organised around Provident's business (Products, Partners, Dealer login) rather than what a driver has come to do. Car insurance sits inside Products, and there's no way to start a quote from the header.",
-    solution: "Lead with what direct customers come for, and group the rest by task so it's quick to find.",
+      "Provident is shifting to selling direct to drivers, but the live navigation is still set up for the dealer business it grew from. It leads with Products, Partners and Dealer login, car insurance sits inside Products, and there's no way to start a quote from the header.",
+    solution: "Put the direct customer first: car insurance and a quote up front, claims and help one click away, and everything else grouped so it's quick to find.",
     change: [
       "Car insurance is the first link, and a red Get a quote button is always in the header.",
       "Claims is its own button with two choices: Make a claim, and How claims work.",
