@@ -110,7 +110,7 @@ Quote: `QuoteShell`, `Question`, `HelpLink`, `QuoteNotice`, `ChoiceGroup`, `Quot
 - Google Tag Manager is left out, and pages are set to `noindex`.
 - The broken blank images on the live "closed plans" cards are left out.
 - Quote steps were matched to screenshots from the live journey, so spacing there is close rather than measured.
-- The rego lookup uses a sample car, address search doesn't look anything up, and Help and More details links do nothing.
+- The rego lookup uses sample answers picked by the plate's first letter: D gives two matches to choose from, N gives no match, anything else an exact match (`lookupRego` in `rego-finder.tsx`). The quote form's own lookup always finds the sample car. The address search doesn't look anything up, and Help and More details links do nothing.
 - The Quote step uses sample prices, and they don't change with your selections.
 - The Company path, the youngest driver age range, and add-ons for lower cover levels are assumptions.
 - Contact details, driver history and checkout are not rebuilt.

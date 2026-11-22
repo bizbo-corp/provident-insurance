@@ -99,7 +99,10 @@ export default function QuoteCarPage() {
     /* eslint-disable react-hooks/set-state-in-effect -- reads the address once, after hydration */
     if (REGO_PATTERN.test(handed)) {
       setRego(handed);
-      setVehicle(SAMPLE_VEHICLE);
+      // With two matching records, the modal hands over the one they chose.
+      const found = params.get("found");
+      const chosen = params.get("model");
+      setVehicle(found && chosen ? { year: found, model: chosen } : SAMPLE_VEHICLE);
       setHandedOver(true);
     } else if (params.get("year") && params.get("make")) {
       setHandedOver(true);

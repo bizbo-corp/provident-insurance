@@ -11,6 +11,20 @@ import { BODY_TYPES, VEHICLE_MAKES, VEHICLE_MODELS } from "@/content/vehicles";
 import { cn } from "@/lib/utils";
 
 const REGO_PATTERN = /^[A-Z0-9]{1,7}$/;
+
+/** Where finding the car has got to, so the pop-up can title each stage. */
+export type RegoStage = "search" | "exact" | "duplicate" | "none" | "manual";
+type LookupResult = "exact" | "duplicate" | "none";
+
+/**
+ * Stands in for the live registration lookup. For demos, the plate's first letter picks the answer:
+ * D gives two matching records to choose from, N gives no match, anything else an exact match.
+ */
+export function lookupRego(rego: string): LookupResult {
+  if (rego.startsWith("D")) return "duplicate";
+  if (rego.startsWith("N")) return "none";
+  return "exact";
+}
 /** Plate lettering scales with the plate (container query), so seven characters fill the width between the screw holes. 7 characters of Arial bold at 0.06em tracking measure about 5.1em. Capped at 44px so wide plates (full-width on phones) keep letters within the 64px plate height. */
 /** Design H's dark plate, shared by the red card and the quote modal. */
 const DARK_PLATE =
@@ -32,7 +46,10 @@ export function RegoFinder({
   className,
   initialRego = "",
   onFind,
-  onFoundChange,
+  onStageChange,
+  initialManual = false,
+  onManual,
+  titled = false,
 }: {
   tone?: "light" | "onRed";
   className?: string;
@@ -40,16 +57,27 @@ export function RegoFinder({
   initialRego?: string;
   /** When set, a valid search calls this instead of showing the result here (the red card hands off to the modal). */
   onFind?: (rego: string) => void;
-  /** Lets the modal match its title to the stage: "Is this your car?" once one is found. */
-  onFoundChange?: (found: boolean) => void;
+  /** Lets the modal match its title to the stage, such as "Is this your car?" once one is found. */
+  onStageChange?: (stage: RegoStage) => void;
+  /** Opens straight on the car's details, such as from the red card's "Enter make and model". */
+  initialManual?: boolean;
+  /** When set, "Enter make and model" calls this instead of showing the form here (the red card opens the modal). */
+  onManual?: () => void;
+  /** The modal titles each stage itself, so the form leaves out its own heading. */
+  titled?: boolean;
 }) {
   const router = useRouter();
   const [rego, setRego] = useState(initialRego);
-  const [found, setFound] = useState(REGO_PATTERN.test(initialRego));
-  useEffect(() => onFoundChange?.(found), [found, onFoundChange]);
+  const [result, setResult] = useState<LookupResult | null>(
+    REGO_PATTERN.test(initialRego) ? lookupRego(initialRego) : null,
+  );
+  // With two matching records, which one is theirs.
+  const [choice, setChoice] = useState<number | null>(null);
   // The red card's button shows a brief "searching" state before the modal opens.
   const [searching, setSearching] = useState(false);
-  const [manual, setManual] = useState(false);
+  const [manual, setManual] = useState(initialManual);
+  const stage: RegoStage = manual ? "manual" : (result ?? "search");
+  useEffect(() => onStageChange?.(stage), [stage, onStageChange]);
   const [car, setCar] = useState({ year: "", make: "", model: "", body: "" });
   const onRed = tone === "onRed";
   const plateRef = useRef<HTMLInputElement>(null);
@@ -80,14 +108,22 @@ export function RegoFinder({
         onFind(rego);
       }, 700);
     }
-    else if (valid) setFound(true);
+    else if (valid) {
+      setChoice(null);
+      setResult(lookupRego(rego));
+    }
     else document.getElementById(`rego-${tone}`)?.focus();
   };
   const toQuote = (params: Record<string, string>) =>
     router.push(`${QUOTE_HREF}?${new URLSearchParams(params)}`);
   const switchToManual = () => {
+    if (onManual) return onManual();
     setManual(true);
-    setFound(false);
+    setResult(null);
+  };
+  const searchAgain = () => {
+    setResult(null);
+    window.setTimeout(() => document.getElementById(`rego-${tone}`)?.focus());
   };
 
   if (manual) {
@@ -100,7 +136,9 @@ export function RegoFinder({
             toQuote({ year: car.year, make: car.make.trim(), model: car.model.trim(), body: car.body.trim() });
         }}
       >
-        <p className={cn("font-bold", onRed ? "text-sm text-white" : "text-dark-grey")}>{regoFinder.manualTitle}</p>
+        {!titled && (
+          <p className={cn("font-bold", onRed ? "text-sm text-white" : "text-dark-grey")}>{regoFinder.manualTitle}</p>
+        )}
         <div className="mt-2 grid grid-cols-[6rem_1fr] gap-2">
           <label className="block">
             <span className={cn("block text-xs", text)}>{regoFinder.yearLabel}</span>
@@ -210,7 +248,7 @@ export function RegoFinder({
                   placeholder={regoFinder.placeholder}
                   onChange={(event) => {
                     setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
-                    setFound(false);
+                    setResult(null);
                     setHint(false);
                   }}
                   className={cn(
@@ -241,7 +279,7 @@ export function RegoFinder({
               </Button>
             </div>
           </>
-        ) : found ? null : (
+        ) : result ? null : (
           <>
             <label htmlFor={`rego-${tone}`} className="block font-bold text-dark-grey">
               {regoFinder.label}
@@ -272,7 +310,7 @@ export function RegoFinder({
                   placeholder={regoFinder.placeholder}
                   onChange={(event) => {
                     setRego(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
-                    setFound(false);
+                    setResult(null);
                     setHint(false);
                   }}
                   className={cn(
@@ -299,7 +337,7 @@ export function RegoFinder({
         {hint && <p className={cn("mt-2 text-sm font-bold", text)}>{regoFinder.hintLabel}</p>}
       </div>
 
-      {found ? (
+      {result === "exact" ? (
         /*
          * One confirmation group (common region): their rego as a plate beside the car it matched, with the
          * "not your car?" escape hatches inside the same card, so everything about this car sits together.
@@ -308,51 +346,82 @@ export function RegoFinder({
         <div aria-live="polite">
           <div className="rounded-card bg-light-grey p-5 text-dark-grey">
             <div className="flex items-center gap-4">
-              <div
-                className={cn(
-                  "@container relative flex h-14 w-[11rem] shrink-0 items-center justify-center rounded-[7px]",
-                  DARK_PLATE,
-                )}
-              >
-                {["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"].map((spot) => (
-                  <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", DARK_SCREW, spot)} />
-                ))}
-                {/*
-                  The confirmed rego is a fixed value, so its size follows its own length: shorter regos get bigger
-                  letters, up to the plate's height (34px), while 7 characters still fit between the screw holes.
-                */}
-                <span
-                  className="px-[20px] font-rego font-bold tracking-[0.06em] text-white/90"
-                  style={{ fontSize: `min(34px, calc((100cqw - 40px) / ${(Math.max(rego.length, 4) * 0.69).toFixed(2)}))` }}
-                >
-                  {rego}
-                </span>
-              </div>
+              <SmallPlate rego={rego} />
               <div className="min-w-0">
                 <p className="text-lg leading-tight font-bold">{regoFinder.sampleVehicle.title}</p>
                 <p className="mt-1 text-sm leading-snug text-dark-grey/70">{regoFinder.sampleVehicle.detail}</p>
               </div>
             </div>
-            <p className="mt-4 border-t border-lighter-grey pt-4 text-sm">
-              <span className="font-bold">{regoFinder.notYoursTitle}</span>{" "}
-              <button type="button" className="underline underline-offset-4" onClick={() => setFound(false)}>
-                {regoFinder.searchAgainLabel}
-              </button>{" "}
-              or{" "}
-              <button type="button" className="underline underline-offset-4" onClick={switchToManual}>
-                {regoFinder.manualLabel}
-              </button>
-            </p>
+            <NotYours onSearchAgain={searchAgain} onManual={switchToManual} />
+          </div>
+          <ConfirmButton onRed={onRed} confirm onClick={() => toQuote({ rego })} />
+        </div>
+      ) : result === "duplicate" ? (
+        // Two records match this plate, as the live quote app shows them: pick the right model, then carry on.
+        <div aria-live="polite">
+          <div className="rounded-card bg-light-grey p-5 text-dark-grey">
+            <div className="flex items-center gap-4">
+              <SmallPlate rego={rego} />
+              <p className="text-lg leading-tight font-bold">
+                <span className="font-normal">{regoFinder.duplicate.foundLabel}</span> {regoFinder.duplicate.found}
+              </p>
+            </div>
+            <fieldset className="mt-4">
+              <legend className="text-sm">{regoFinder.duplicate.prompt}</legend>
+              <div className="mt-3 space-y-2">
+                {regoFinder.duplicate.options.map((option, index) => (
+                  <label
+                    key={option}
+                    className={cn(
+                      "flex cursor-pointer items-start gap-3 rounded-lg border-2 bg-white p-3 text-sm leading-snug",
+                      choice === index ? "border-dark-grey" : "border-transparent hover:border-dark-grey/30",
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name={`rego-match-${tone}`}
+                      checked={choice === index}
+                      onChange={() => setChoice(index)}
+                      className="mt-0.5 size-4 shrink-0 accent-dark-grey"
+                    />
+                    {option}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <NotYours onSearchAgain={searchAgain} onManual={switchToManual} />
+          </div>
+          <ConfirmButton
+            onRed={onRed}
+            disabled={choice === null}
+            onClick={() =>
+              choice !== null &&
+              toQuote({ rego, found: regoFinder.duplicate.found, model: regoFinder.duplicate.options[choice] })
+            }
+          />
+        </div>
+      ) : result === "none" ? (
+        // No record for this plate: say so plainly and offer the two ways on.
+        <div aria-live="polite">
+          <div className="rounded-card bg-light-grey p-5 text-dark-grey">
+            <div className="flex items-center gap-4">
+              <SmallPlate rego={rego} />
+              <p className="text-sm leading-snug">{regoFinder.noResult.body}</p>
+            </div>
           </div>
           <Button
             variant={onRed ? "white" : "primary"}
             className="mt-6 inline-flex h-16 w-full items-center justify-center gap-2 text-lg font-bold"
-            data-confirm-car
-            onClick={() => toQuote({ rego })}
+            onClick={switchToManual}
           >
-            {regoFinder.nextLabel}
+            {regoFinder.noRegoLink}
             <ArrowRight className="size-5" aria-hidden="true" />
           </Button>
+          <p className="mt-4 text-center text-sm">
+            <button type="button" className="underline underline-offset-4" onClick={searchAgain}>
+              {regoFinder.searchAgainLabel}
+            </button>
+          </p>
         </div>
       ) : (
         <p className={cn("text-sm", onRed ? "mt-4 text-white" : "mt-3 text-dark-grey")}>
@@ -364,5 +433,74 @@ export function RegoFinder({
         </p>
       )}
     </div>
+  );
+}
+
+/** The rego as a small dark plate, its letters sized to their own length. */
+function SmallPlate({ rego }: { rego: string }) {
+  return (
+    <div
+      className={cn(
+        "@container relative flex h-14 w-[11rem] shrink-0 items-center justify-center rounded-[7px]",
+        DARK_PLATE,
+      )}
+    >
+      {["top-[5px] left-[5px]", "top-[5px] right-[5px]", "bottom-[5px] left-[5px]", "right-[5px] bottom-[5px]"].map((spot) => (
+        <span key={spot} aria-hidden="true" className={cn("absolute size-[6px] rounded-full", DARK_SCREW, spot)} />
+      ))}
+      {/*
+        The rego is a fixed value, so its size follows its own length: shorter regos get bigger
+        letters, up to the plate's height (34px), while 7 characters still fit between the screw holes.
+      */}
+      <span
+        className="px-[20px] font-rego font-bold tracking-[0.06em] text-white/90"
+        style={{ fontSize: `min(34px, calc((100cqw - 40px) / ${(Math.max(rego.length, 4) * 0.69).toFixed(2)}))` }}
+      >
+        {rego}
+      </span>
+    </div>
+  );
+}
+
+/** "Not your car? Search again or enter your car's details", inside the result card. */
+function NotYours({ onSearchAgain, onManual }: { onSearchAgain: () => void; onManual: () => void }) {
+  return (
+    <p className="mt-4 border-t border-lighter-grey pt-4 text-sm">
+      <span className="font-bold">{regoFinder.notYoursTitle}</span>{" "}
+      <button type="button" className="underline underline-offset-4" onClick={onSearchAgain}>
+        {regoFinder.searchAgainLabel}
+      </button>{" "}
+      or{" "}
+      <button type="button" className="underline underline-offset-4" onClick={onManual}>
+        {regoFinder.manualLabel}
+      </button>
+    </p>
+  );
+}
+
+/** The one main action once the car is known: full width, bold, with an arrow like Get my quote. */
+function ConfirmButton({
+  onRed,
+  onClick,
+  disabled = false,
+  confirm = false,
+}: {
+  onRed: boolean;
+  onClick: () => void;
+  disabled?: boolean;
+  /** Marks the button the modal focuses on opening. */
+  confirm?: boolean;
+}) {
+  return (
+    <Button
+      variant={onRed ? "white" : "primary"}
+      disabled={disabled}
+      className="mt-6 inline-flex h-16 w-full items-center justify-center gap-2 text-lg font-bold disabled:cursor-not-allowed disabled:opacity-50"
+      {...(confirm ? { "data-confirm-car": true } : {})}
+      onClick={onClick}
+    >
+      {regoFinder.nextLabel}
+      <ArrowRight className="size-5" aria-hidden="true" />
+    </Button>
   );
 }

@@ -3,9 +3,9 @@
 import { ArrowRight, X } from "lucide-react";
 import { useState } from "react";
 import { Dialog, Tabs } from "radix-ui";
-import { RegoFinder } from "@/components/sections/rego-finder";
+import { RegoFinder, type RegoStage } from "@/components/sections/rego-finder";
 import { Button } from "@/components/ui/button";
-import { quoteDialog } from "@/content/design-h";
+import { quoteDialog, regoStageTitles } from "@/content/design-h";
 
 /**
  * Design H: "Get a quote" opens this instead of going straight to the quote form.
@@ -17,14 +17,18 @@ export function QuoteDialog({
   open,
   onOpenChange,
   initialRego,
+  initialManual = false,
 }: {
   children?: React.ReactNode;
   /** Controlled use, such as the red card opening it with a rego already searched. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   initialRego?: string;
+  /** Opens on the car's details, from the red card's "Enter make and model". */
+  initialManual?: boolean;
 }) {
-  const [carFound, setCarFound] = useState(true);
+  const [stage, setStage] = useState<RegoStage>("search");
+  const handedOver = Boolean(initialRego) || initialManual;
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       {children && <Dialog.Trigger asChild>{children}</Dialog.Trigger>}
@@ -39,15 +43,22 @@ export function QuoteDialog({
             confirm.focus();
           }}
           className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
-          {initialRego ? (
-            // From the car page with a rego already found: no tabs, just confirm the car and carry on.
+          {handedOver ? (
+            // From the car page's red card, with a rego searched or make and model chosen: no tabs, and a title
+            // for each stage, such as "Is this your car?" or "Which one is your car?".
             <>
               <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">
-                {carFound ? quoteDialog.confirmTitle : quoteDialog.title}
+                {stage === "search" ? quoteDialog.title : regoStageTitles[stage]}
               </Dialog.Title>
               <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>
               <div className="mt-5">
-                <RegoFinder key={initialRego} initialRego={initialRego} onFoundChange={setCarFound} />
+                <RegoFinder
+                  key={initialRego ?? "manual"}
+                  initialRego={initialRego}
+                  initialManual={initialManual}
+                  onStageChange={setStage}
+                  titled
+                />
               </div>
             </>
           ) : (
@@ -133,16 +144,19 @@ export function QuoteDialogButton({
 /**
  * The red card's rego finder. A search opens the quote modal with that rego already
  * looked up, so the result and next steps appear there rather than in the card.
+ * "Enter make and model" opens the modal on the car's details, rather than in the card.
  */
 export function HeroRegoFinder() {
-  const [handedRego, setHandedRego] = useState<string | null>(null);
+  // What the red card hands to the modal: a rego to look up, or "make and model" to fill in there.
+  const [handed, setHanded] = useState<{ rego?: string; manual?: boolean } | null>(null);
   return (
     <>
-      <RegoFinder tone="onRed" onFind={setHandedRego} />
+      <RegoFinder tone="onRed" onFind={(rego) => setHanded({ rego })} onManual={() => setHanded({ manual: true })} />
       <QuoteDialog
-        open={handedRego !== null}
-        onOpenChange={(open) => !open && setHandedRego(null)}
-        initialRego={handedRego ?? undefined}
+        open={handed !== null}
+        onOpenChange={(open) => !open && setHanded(null)}
+        initialRego={handed?.rego}
+        initialManual={handed?.manual}
       />
     </>
   );

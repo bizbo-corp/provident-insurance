@@ -322,6 +322,8 @@ export const extraInitiatives: Initiative[] = [
       "The red panel asks for the rego straight away, a quick first step any customer can complete.",
       "On desktop the cursor is already in the plate, so people can simply start typing.",
       "**Get my quote** finds the car and shows it in a pop-up with one clear button, **Confirm and proceed**.",
+      "If the plate matches more than one car, the pop-up lists them to pick from. If it matches none, it says so and offers **Enter make and model**.",
+      "**Enter make and model** under the plate opens the same pop-up on the car's details, keeping the red panel simple.",
       "The quote form opens with the car already confirmed, as a one-line summary.",
     ],
     benefits: [

@@ -31,6 +31,31 @@ export const regoFinder = {
   knowRegoLabel: "Know your rego?",
   knowRegoLink: "Search by rego",
   nextLabel: "Confirm and proceed",
+  /**
+   * Stand-ins for the live lookup's other answers, as on the live quote app. For demos, the first
+   * letter of the plate picks the answer: D gives two matches to choose from, N gives no match,
+   * anything else an exact match (see lookupRego).
+   */
+  duplicate: {
+    found: "2019 Ford",
+    prompt: "We've found more than one matching record. Please select the correct model:",
+    options: [
+      "Ranger XL Wellside Dbl Cab Ute 4dr Auto 6sp 4x4 2.2DT MY19",
+      "Ranger XL Wellside Dbl Cab Ute 4dr Auto 6sp 4x4 2.2DT MY19.75",
+    ],
+    foundLabel: "Found:",
+  },
+  noResult: {
+    body: "Check the plate and search again, or enter your car's details instead.",
+  },
+};
+
+/** The pop-up's title at each stage of finding the car. */
+export const regoStageTitles = {
+  exact: "Is this your car?",
+  duplicate: "Which one is your car?",
+  none: "We couldn't find that rego",
+  manual: "Enter your car's details",
 };
 
 /** The home page hero's button, in every version but Before (live says "Get a car insurance quote"). */
@@ -40,8 +65,6 @@ export const quoteDialog = {
   title: "Get a quote",
   buttonLabel: "Get a quote",
   carTab: "Car insurance",
-  /** Title when arriving from the car page with a rego already found. */
-  confirmTitle: "Is this your car?",
   otherTab: "Other insurance",
   otherIntro: "Looking to protect something else? Find out more about our other cover.",
   moreLabel: "Find out more",
