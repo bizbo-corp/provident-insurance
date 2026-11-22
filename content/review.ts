@@ -373,13 +373,12 @@ export const extraInitiatives: Initiative[] = [
       "Provident is shifting to selling direct to drivers, but the live navigation is still set up for the dealer business it grew from. It leads with Products, Partners and Dealer login, car insurance sits inside Products, and there's no way to start a quote from the header.",
     solution: "Put the direct customer first: car insurance and a quote up front, claims and help one click away, and everything else grouped so it's quick to find.",
     change: [
-      "Car insurance is the first link, and a red Get a quote button is always in the header.",
-      "Claims is its own button with two choices: Make a claim, and How claims work.",
-      "Help gathers FAQs, Contact us, Extra support and Complaints, each with a one-line description.",
-      "About brings back every company page from the live menu, in two groups: who we are, and our standards (financial strength, fair conduct, memberships and privacy).",
-      "For dealers holds Dealer login, the dealer products (Mechanical Breakdown, CreditCare and GAP) and Training & Support, so dealer content no longer competes with car insurance.",
+      "Car insurance becomes the first link.",
+      "A primary Get a quote button is always in the header.",
+      "Claims becomes its own button with two clear choices, Make a claim and How claims work. Today the Claims link opens one long page covering every type of cover, so the claim form and the glass steps take some finding. The new button simplifies wayfinding and steers people to self-service.",
+      "Help and About menus bring back every company page from the live menu, grouped so each is easy to find.",
+      "For dealers holds Dealer login and the dealer products. Dealer login moves down the hierarchy but stays easy to find, and dealer content no longer competes with car insurance.",
       "The phone number sits in the header on wide screens.",
-      "On phones, the menu follows the same order: Car insurance with Get a quote first, then Claims, Help and For dealers.",
       "A fuller footer lists every link from the old navigation, so nothing is lost.",
     ],
     benefits: [
