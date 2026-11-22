@@ -8,6 +8,7 @@ import { PromoBanner } from "@/components/sections/promo-banner";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Feature } from "@/components/variants/variant-provider";
 import type { DesignProps } from "@/components/designs/types";
+import { homeHeroCta } from "@/content/design-h";
 import { homeFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
 import { homeHero, homeProducts } from "@/content/home";
@@ -17,7 +18,7 @@ import { homePromo, testimonials, whyChooseUs, whyChooseUsIntro } from "@/conten
 export function HomeNavigation({ reviews }: DesignProps) {
   return (
     <>
-      <Hero hero={homeHero} reviews={reviews} rating={googleRating} reviewsFrom="home" panelPosition="skyline" />
+      <Hero hero={{ ...homeHero, ctaLabel: homeHeroCta }} reviews={reviews} rating={googleRating} reviewsFrom="home" panelPosition="skyline" />
       <PromoBanner promo={homePromo} />
       <ProductCards title="How we can help." products={homeProducts} />
       <IconCardGrid title="Why choose us" intro={whyChooseUsIntro} cards={whyChooseUs} />

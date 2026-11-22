@@ -115,14 +115,16 @@ export function QuoteDialog({
 export function QuoteDialogButton({
   variant = "primary",
   className,
+  label = quoteDialog.buttonLabel,
 }: {
   variant?: "primary" | "white";
   className?: string;
+  label?: string;
 }) {
   return (
     <QuoteDialog>
       <Button variant={variant} size="wide" className={className}>
-        {quoteDialog.buttonLabel}
+        {label}
       </Button>
     </QuoteDialog>
   );

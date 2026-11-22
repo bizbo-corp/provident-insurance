@@ -8,6 +8,7 @@ import { PromoBanner } from "@/components/sections/promo-banner";
 import { QuoteDialogButton } from "@/components/sections/quote-dialog";
 import type { DesignProps } from "@/components/designs/types";
 import { designCHeroCta } from "@/content/design-c";
+import { homeHeroCta } from "@/content/design-h";
 import { homeFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
 import { homeHero, homeProducts } from "@/content/home";
@@ -22,7 +23,7 @@ export function HomeDesignH({ reviews }: DesignProps) {
         reviews={reviews}
         rating={googleRating}
         reviewsFrom="home"
-        cta={<QuoteDialogButton variant="white" className="sm:mr-2" />}
+        cta={<QuoteDialogButton variant="white" className="sm:mr-2" label={homeHeroCta} />}
         reviewsQuoteAction={<QuoteDialogButton className="w-full text-center" />}
         panelPosition="skyline"
       />

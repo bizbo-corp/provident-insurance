@@ -33,6 +33,9 @@ export const regoFinder = {
   nextLabel: "Confirm and proceed",
 };
 
+/** The home page hero's button, in every version but Before (live says "Get a car insurance quote"). */
+export const homeHeroCta = "Get a Car Insurance quote";
+
 export const quoteDialog = {
   title: "Get a quote",
   buttonLabel: "Get a quote",
