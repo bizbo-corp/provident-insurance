@@ -144,6 +144,14 @@ export function parseVariant(value?: string | null): VariantState {
   return { design: null, enabled: parseFeatures(value), testimonials: {} };
 }
 
+/**
+ * What the cookie keeps: the version and its features, but not the Reviews choices, so a reload
+ * always brings each page's review card back to its default.
+ */
+export function cookieValue(value: string) {
+  return serialiseVariant({ ...parseVariant(value), testimonials: {} });
+}
+
 function serialiseFeatures(enabled: FeatureId[]) {
   if (enabled.length === 0) return "before";
   return enabled.join(",");

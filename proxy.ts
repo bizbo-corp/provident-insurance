@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ACCESS_COOKIE, accessToken } from "@/lib/site-access";
-import { VARIANT_COOKIE, VARIANT_HEADER } from "@/lib/variants";
+import { cookieValue, VARIANT_COOKIE, VARIANT_HEADER } from "@/lib/variants";
 
 /** True once the visitor has entered SITE_PASSWORD on /unlock (or when no password is set). */
 async function isAuthorised(request: NextRequest) {
@@ -29,7 +29,7 @@ export async function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.set(VARIANT_HEADER, value);
   const response = NextResponse.next({ request: { headers } });
-  response.cookies.set(VARIANT_COOKIE, value, { path: "/", sameSite: "lax" });
+  response.cookies.set(VARIANT_COOKIE, cookieValue(value), { path: "/", sameSite: "lax" });
   return response;
 }
 

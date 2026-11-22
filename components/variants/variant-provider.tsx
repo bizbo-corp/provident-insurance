@@ -36,7 +36,8 @@ export function VariantProvider({
 
   const setVariant = useCallback((next: VariantState) => {
     setState(next);
-    document.cookie = `${VARIANT_COOKIE}=${serialiseVariant(next)}; path=/; samesite=lax`;
+    // Reviews choices stay in this page view only, so a reload resets them to each page's default.
+    document.cookie = `${VARIANT_COOKIE}=${serialiseVariant({ ...next, testimonials: {} })}; path=/; samesite=lax`;
     // Drop any ?v= from the address bar so a refresh keeps this choice.
     const url = new URL(window.location.href);
     url.searchParams.delete("v");

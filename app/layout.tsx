@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { cookies, headers } from "next/headers";
 import { VariantProvider } from "@/components/variants/variant-provider";
 import { VariantToggle } from "@/components/variants/variant-toggle";
-import { parseVariant, VARIANT_COOKIE, VARIANT_HEADER } from "@/lib/variants";
+import { cookieValue, parseVariant, VARIANT_COOKIE, VARIANT_HEADER } from "@/lib/variants";
 import "./globals.css";
 
 const ubuntu = localFont({
@@ -25,8 +25,11 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const value =
-    (await headers()).get(VARIANT_HEADER) ?? (await cookies()).get(VARIANT_COOKIE)?.value;
+  // A ?v= link (passed on as a header) can set Reviews choices; a saved cookie never does, so a reload
+  // brings each page's review card back to its default, even from a cookie saved before this rule.
+  const fromLink = (await headers()).get(VARIANT_HEADER);
+  const saved = (await cookies()).get(VARIANT_COOKIE)?.value;
+  const value = fromLink ?? (saved ? cookieValue(saved) : undefined);
 
   return (
     <html lang="en" className={ubuntu.variable}>

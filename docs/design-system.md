@@ -33,7 +33,7 @@ The floating switch reads **Before · Testimonials · Navigation · After · Pic
 
 - **Testimonials** is the live page plus the new reviews: the hero review card and the Google reviews section.
 - **Navigation** is the live page plus the new header, footer and mobile menu, and the hero review card. Get a quote goes straight to the quote form here; the quote modal belongs to After.
-- **Reviews**, a separate control above the versions, sets the hero review card on the home and car pages in every version but Before. It's pinned to the foot of the hero image. Size: Large is the scrolling white review card, Small the compact dark quote box. Quote box: On shows customer quotes, Off shows the Google rating only, which opens the reviews modal. Each page keeps its own choice. Until someone picks, the home page shows Small with quotes and the car page the rating alone.
+- **Reviews**, a separate control above the versions, sets the hero review card on the home and car pages in every version but Before. It's pinned to the foot of the hero image. Size: Large is the scrolling white review card, Small the compact dark quote box. Quote box: On shows customer quotes, Off shows the Google rating only, which opens the reviews modal. Each page keeps its own choice while you browse, and a reload resets it. By default the home page shows Small with quotes and the car page the rating alone.
 - **After** is everything together: the quote modal and rego finder, the new navigation, the claims menu, the reviews, the dark plate, and every change under Pick. Its id is `h`.
 - **Pick** switches individual changes (mostly in the quote form) on and off. Read them with `useFeature(id)` or wrap markup in `<Feature id="...">`.
 
