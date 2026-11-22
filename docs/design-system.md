@@ -106,6 +106,7 @@ Quote: `QuoteShell`, `Question`, `HelpLink`, `QuoteNotice`, `ChoiceGroup`, `Quot
 ## Known differences from live
 
 - Quote CTAs stay in this rebuild rather than opening the live quote app in a new tab.
+- The Products label in the live header opens the local car insurance page rather than live's Products page. Its menu items are unchanged.
 - Google Tag Manager is left out, and pages are set to `noindex`.
 - The broken blank images on the live "closed plans" cards are left out.
 - Quote steps were matched to screenshots from the live journey, so spacing there is close rather than measured.

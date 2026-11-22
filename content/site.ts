@@ -47,7 +47,8 @@ export const helpLinks: NavLink[] = [
 export const NO_LANDING_PAGE = "#";
 
 export const mainNav: NavItem[] = [
-  { ...link("Products", "/products"), children: productLinks },
+  // Live's Products page isn't rebuilt here, so the Products label itself opens the local car insurance page.
+  { label: "Products", href: siteHref("/products/car-insurance"), children: productLinks },
   link("Claims", "/claims"),
   { label: "About", href: NO_LANDING_PAGE, children: aboutLinks },
   link("Partners", "/partners"),
