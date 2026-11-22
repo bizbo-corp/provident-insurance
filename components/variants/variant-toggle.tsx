@@ -69,12 +69,12 @@ export function VariantToggle() {
   // on the pages whose hero has the card.
   const page = pageForPath(pathname);
   const showOptions = page !== null && design !== null;
-  const options = testimonials ?? defaultTestimonials(page);
+  const options = (page && testimonials[page]) || defaultTestimonials(page);
 
   const toggle = (id: FeatureId) =>
     setEnabled(enabled.includes(id) ? enabled.filter((item) => item !== id) : [...enabled, id]);
   const setTestimonials = (next: Partial<TestimonialOptions>) =>
-    setVariant({ design, enabled, testimonials: { ...options, ...next } });
+    page && setVariant({ design, enabled, testimonials: { ...testimonials, [page]: { ...options, ...next } } });
 
   return (
     <div className="fixed right-4 bottom-[88px] z-70 flex w-max flex-col items-end gap-2 text-[13px] leading-[18px] text-white">

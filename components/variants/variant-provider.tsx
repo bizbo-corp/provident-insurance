@@ -76,7 +76,8 @@ export function useDesign() {
 
 /** The hero review card's options on this page: the switch's choice, or the page's default. */
 export function useTestimonialOptions(page: DesignPage | null): TestimonialOptions {
-  return useContext(VariantContext).testimonials ?? defaultTestimonials(page);
+  const chosen = useContext(VariantContext).testimonials;
+  return (page && chosen[page]) || defaultTestimonials(page);
 }
 
 /** Renders `children` only in the after state, or `before` otherwise. */

@@ -68,14 +68,15 @@ export type VariantState = {
   design: DesignId | null;
   enabled: FeatureId[];
   /** The hero review card's options, or null for each page's default. */
-  testimonials: TestimonialOptions | null;
+  /** The hero review card's options, chosen separately for each page; a page not listed uses its default. */
+  testimonials: Partial<Record<DesignPage, TestimonialOptions>>;
 };
 
 /** With nothing chosen, the site shows After, so the newest version is the default. */
 export const DEFAULT_VARIANT: VariantState = {
   design: "h",
   enabled: ALL_FEATURES,
-  testimonials: null,
+  testimonials: {},
 };
 
 export function designsForPath(pathname: string) {
@@ -100,27 +101,32 @@ function parseFeatures(value: string): FeatureId[] {
 }
 
 /** Older ids still found in shared links and saved choices, and where they land now. */
-const RETIRED: Record<string, { design: DesignId; testimonials?: TestimonialOptions }> = {
+const RETIRED: Record<string, { design: DesignId; testimonials?: VariantState["testimonials"] }> = {
   after: { design: "h" },
-  c: { design: "testimonials", testimonials: { size: "small", quotes: false } },
-  d: { design: "testimonials", testimonials: { size: "small", quotes: true } },
+  c: { design: "testimonials", testimonials: { home: { size: "small", quotes: false }, car: { size: "small", quotes: false } } },
+  d: { design: "testimonials", testimonials: { home: { size: "small", quotes: true }, car: { size: "small", quotes: true } } },
   e: { design: "h" },
   f: { design: "h" },
   g: { design: "h" },
 };
 
-/** "h.large.quotes", "nav.small.rating" and so on; null when no options are given. */
-function parseTestimonials(parts: string[]): TestimonialOptions | null {
-  const size = parts.includes("large") ? "large" : parts.includes("small") ? "small" : null;
-  const quotes = parts.includes("rating") ? false : parts.includes("quotes") ? true : null;
-  if (size === null || quotes === null) return null;
-  return { size, quotes };
+/**
+ * Each page's options as "<page>-<size>-<quotes|rating>", such as "h.home-large-quotes.car-small-rating".
+ * The older page-less form, "h.large.quotes", is ignored, so each page falls back to its default.
+ */
+function parseTestimonials(parts: string[]): VariantState["testimonials"] {
+  const result: VariantState["testimonials"] = {};
+  for (const part of parts) {
+    const match = /^(home|car)-(large|small)-(quotes|rating)$/.exec(part);
+    if (match) result[match[1] as DesignPage] = { size: match[2] as "large" | "small", quotes: match[3] === "quotes" };
+  }
+  return result;
 }
 
 /**
  * Accepts "before", a version id such as "nav", a version with features such as
  * "h:social-proof,benefits-table", a version with hero card options such as
- * "testimonials.large.rating", or a comma-separated list of feature ids.
+ * "testimonials.car-large-rating", or a comma-separated list of feature ids.
  */
 export function parseVariant(value?: string | null): VariantState {
   if (!value) return DEFAULT_VARIANT;
@@ -135,7 +141,7 @@ export function parseVariant(value?: string | null): VariantState {
       testimonials: retired?.testimonials ?? parseTestimonials(options),
     };
   }
-  return { design: null, enabled: parseFeatures(value), testimonials: null };
+  return { design: null, enabled: parseFeatures(value), testimonials: {} };
 }
 
 function serialiseFeatures(enabled: FeatureId[]) {
@@ -145,7 +151,11 @@ function serialiseFeatures(enabled: FeatureId[]) {
 
 export function serialiseVariant({ design, enabled, testimonials }: VariantState) {
   if (!design) return serialiseFeatures(enabled);
-  const name = testimonials ? `${design}.${testimonials.size}.${testimonials.quotes ? "quotes" : "rating"}` : design;
+  const options = (Object.keys(DESIGN_PAGES) as DesignPage[]).flatMap((page) => {
+    const chosen = testimonials[page];
+    return chosen ? [`${page}-${chosen.size}-${chosen.quotes ? "quotes" : "rating"}`] : [];
+  });
+  const name = [design, ...options].join(".");
   const standard = featuresFor(design);
   const same = enabled.length === standard.length && standard.every((id) => enabled.includes(id));
   return same ? name : `${name}:${serialiseFeatures(enabled)}`;
