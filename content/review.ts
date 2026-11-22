@@ -313,7 +313,7 @@ export const extraInitiatives: Initiative[] = [
     short: "06",
     scores: { impact: 4.4, effort: 3.5 },
     title: "Rego finder launch",
-    wireframe: { src: "/review/wireframe-rego-finder.webp", alt: "Wireframe: the red panel with a dark number plate reading ABC123 beside a white Get my quote button, and a pop-up confirming the car with one red button" },
+    wireframe: { src: "/review/wireframe-rego-finder.webp", alt: "Wireframe: the red panel with a dark number plate reading ABC123 beside a white Get my quote button" },
     problem:
       "Today the car insurance page offers a 'Get a car insurance quote' button, and the quote itself only starts on the next page. People are asked to commit before they've done anything useful.",
     solution: "Start the quote on the page: type the rego into a number plate, confirm the car, and go.",
