@@ -29,17 +29,17 @@ Live is two products with separate themes, so tokens are kept apart.
 
 "Before" is the live baseline. It must stay identical to the live site. With no choice saved, the site shows "After", the full solution, so the newest version shows first. Never edit baseline markup or copy to make room for a change.
 
-The floating switch reads **Before · Testimonials · Navigation · After · Pick**. Testimonials and Navigation only show on the home and car insurance pages; elsewhere it's Before, After and Pick.
+The floating switch reads **Version: Before · Testimonials · Navigation · After**. Testimonials and Navigation only show on the home and car insurance pages; elsewhere it's Before and After. The Version bar and the Reviews control each fold away to their label, remembered on the device.
 
 - **Testimonials** is the live page plus the new reviews: the hero review card and the Google reviews section.
 - **Navigation** is the live page plus the new header, footer and mobile menu, and the hero review card. Get a quote goes straight to the quote form here; the quote modal belongs to After.
 - **Reviews**, a separate control above the versions, sets the hero review card on the home and car pages in every version but Before. It's pinned to the foot of the hero image. Size: Large is the scrolling white review card, Small the compact dark quote box. Quote box: On shows customer quotes, Off shows the Google rating only, which opens the reviews modal. Each page keeps its own choice while you browse, and a reload resets it. By default the home page shows Small with quotes and the car page the rating alone.
-- **After** is everything together: the quote modal and rego finder, the new navigation, the claims menu, the reviews, the dark plate, and every change under Pick. Its id is `h`.
-- **Pick** switches individual changes (mostly in the quote form) on and off. Read them with `useFeature(id)` or wrap markup in `<Feature id="...">`.
+- **After** is everything together: the quote modal and rego finder, the new navigation, the claims menu, the reviews, the dark plate, and every individual change. Its id is `h`.
+- **Individual changes** (mostly in the quote form) are listed in `FEATURES`. There's no switch for them any more, but a `?v=` list still mixes them. Read them with `useFeature(id)` or wrap markup in `<Feature id="...">`.
 
 How it fits together:
 
-- Versions are listed in `DESIGNS` in `lib/variants.ts`, with the pages that have their own layout for each. `featuresFor()` says which Pick changes each one switches on.
+- Versions are listed in `DESIGNS` in `lib/variants.ts`, with the pages that have their own layout for each. `featuresFor()` says which individual changes each one switches on.
 - Each page's layouts live in `components/designs/<page>/`: `base.tsx` (Before), `testimonials.tsx`, `navigation.tsx` and `h.tsx` (After). The hero follows the Reviews control through its `reviewsFrom` prop; `SiteHeader` and `SiteFooter` swap in `SiteHeaderH` and `SiteFooterH`. After's copy lives in `content/design-h.ts`.
 - Share a state with `?v=before`, `?v=nav`, `?v=h`, a version with Reviews options such as `?v=h.home-large-quotes` or `?v=nav.car-small-rating`, or a list such as `?v=social-proof,benefits-table`. The choice is kept in a cookie. Older links still work: `?v=after` and `?v=e` to `g` open After, `?v=c` and `?v=d` open Testimonials small, without and with the quote box.
 - Never edit `base.tsx` to suit a version. If a version needs a shared section to look different, give that section a prop.

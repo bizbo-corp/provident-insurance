@@ -1,5 +1,5 @@
 /**
- * Individual changes, picked one by one under "Pick". "Before" is the live
+ * Individual changes, which a ?v= list can mix. "Before" is the live
  * baseline with none of them; "After" (design H) has all of them plus the
  * page designs below. Each change has its own id, so it can be shown alone or with others.
  */
