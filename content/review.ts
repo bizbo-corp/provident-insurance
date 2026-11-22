@@ -407,7 +407,7 @@ export const extraInitiatives: Initiative[] = [
     short: "08",
     scores: { impact: 3.4, effort: 2.0 },
     title: "Claims modal",
-    wireframe: { src: "/review/wireframe-claims-modal.webp", alt: "Wireframe: the Claims button in the header opens a pop-up with Lodge online, Windscreen or glass and a phone link, then a short checklist of what to have ready" },
+    wireframe: { src: "/review/wireframe-claims-modal.webp", alt: "Wireframe: the Claims button in the header opens a pop-up with Lodge online, Windscreen or glass and a phone link" },
     problem:
       "To claim today, people open the Claims page, which covers every type of cover on one long page. The online form and the windscreen steps sit well down it, and what to have ready isn't listed in one place.",
     solution: "Open a short claims pop-up from the header, on any page, that goes straight to the right self-service route.",

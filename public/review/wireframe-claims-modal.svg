@@ -33,12 +33,6 @@
   <rect x="516" y="486" width="448" height="72" rx="36" fill="#f25a64"/><rect x="640" y="513" width="200" height="18" rx="7" fill="#fff"/>
   <rect x="516" y="578" width="448" height="72" rx="36" fill="#fff" stroke="#f25a64" stroke-width="3"/><rect x="660" y="605" width="160" height="18" rx="7" fill="#f25a64" opacity="0.7"/>
   <rect x="560" y="700" width="180" height="14" rx="6" fill="#d9d5ce"/><rect x="752" y="700" width="160" height="14" rx="6" fill="#f25a64" opacity="0.8"/>
-  <!-- what to have ready, one step on -->
-  <g filter="url(#shadow)"><rect x="1060" y="380" width="330" height="430" rx="22" fill="#fff"/></g>
-  <rect x="1092" y="414" width="190" height="24" rx="8" fill="#bb000e" opacity="0.85"/>
-  <circle cx="1100" cy="476" r="6" fill="#c9c5bd"/><rect x="1118" y="470" width="200" height="12" rx="6" fill="#d9d5ce"/><circle cx="1100" cy="520" r="6" fill="#c9c5bd"/><rect x="1118" y="514" width="170" height="12" rx="6" fill="#d9d5ce"/><circle cx="1100" cy="564" r="6" fill="#c9c5bd"/><rect x="1118" y="558" width="230" height="12" rx="6" fill="#d9d5ce"/><circle cx="1100" cy="608" r="6" fill="#c9c5bd"/><rect x="1118" y="602" width="150" height="12" rx="6" fill="#d9d5ce"/><circle cx="1100" cy="652" r="6" fill="#c9c5bd"/><rect x="1118" y="646" width="210" height="12" rx="6" fill="#d9d5ce"/>
-  <rect x="1092" y="712" width="266" height="60" rx="30" fill="#f25a64"/><rect x="1160" y="734" width="130" height="16" rx="7" fill="#fff"/>
-  <path d="M1012 520 C 1036 520, 1040 560, 1058 560" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/>
 
 </g>
 <rect x="12" y="12" width="1456" height="1176" rx="20" fill="none" stroke="#cfcac2" stroke-width="3" stroke-dasharray="6 7"/>
