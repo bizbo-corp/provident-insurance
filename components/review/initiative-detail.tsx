@@ -27,6 +27,17 @@ export function Scores({ scores, className }: { scores: NonNullable<Initiative["
   );
 }
 
+/** Review copy can mark UI labels with **double asterisks**, shown in bold so they're unambiguous. */
+function Marked({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/).map((part, index) =>
+        part.startsWith("**") && part.endsWith("**") ? <strong key={index}>{part.slice(2, -2)}</strong> : part,
+      )}
+    </>
+  );
+}
+
 export const hasOptionalParts = (initiative: Initiative) =>
   initiative.change.some((item) => typeof item !== "string" && item.optional);
 
@@ -62,7 +73,9 @@ export function InitiativeDetail({ initiative }: { initiative: Initiative }) {
       <div className="bz-cell grid md:grid-cols-[1fr_1.4fr]">
         <div className="p-5 md:p-6">
           <h2 className="bz-eyebrow">The solution</h2>
-          <p className="mt-3 text-lg leading-relaxed">{initiative.solution}</p>
+          <p className="mt-3 text-lg leading-relaxed">
+            <Marked text={initiative.solution} />
+          </p>
         </div>
         <div className="border-t border-[var(--hairline)] p-5 md:border-t-0 md:border-l md:p-6">
           <h2 className="bz-eyebrow">What changes</h2>
@@ -73,14 +86,14 @@ export function InitiativeDetail({ initiative }: { initiative: Initiative }) {
                 <li key={text} className="flex gap-3">
                   <DuotoneTick className="mt-0.5 shrink-0" />
                   <div>
-                    {text}
+                    <Marked text={text} />
                     {typeof item !== "string" && item.optional && <OptionalBadge className="ml-2 align-middle" />}
                     {typeof item !== "string" && item.sub && (
                       <ul className="mt-1.5 space-y-1">
                         {item.sub.map((point) => (
                           <li key={point} className="flex gap-2 pl-1">
                             <span className="bz-muted" aria-hidden="true">-</span>
-                            {point}
+                            <Marked text={point} />
                           </li>
                         ))}
                       </ul>
@@ -109,7 +122,9 @@ export function InitiativeDetail({ initiative }: { initiative: Initiative }) {
             {initiative.benefits.map((benefit) => (
               <li key={benefit} className="flex gap-3">
                 <DuotoneTick className="mt-0.5 shrink-0" />
-                {benefit}
+                <span>
+                  <Marked text={benefit} />
+                </span>
               </li>
             ))}
           </ul>
