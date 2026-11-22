@@ -367,12 +367,12 @@ export const extraInitiatives: Initiative[] = [
     short: "07",
     scores: { impact: 3.8, effort: 4.0 },
     title: "Navigation refinement",
-    wireframe: { src: "/review/wireframe-navigation.webp", alt: "Wireframe: a header with Car insurance, For dealers, About, Help and the phone number, a Claims button and a red Get a quote button, a Help menu open, and a footer with grouped links" },
+    wireframe: { src: "/review/wireframe-navigation.webp", alt: "Wireframe: a header with Our Insurance, For dealers, About, Help and the phone number, a Claims button and a red Get a quote button, a Help menu open, and a footer with grouped links" },
     problem:
       "Provident is shifting to selling direct to drivers, but the live navigation is still set up for the dealer business it grew from. It leads with Products, Partners and Dealer login, car insurance sits inside Products, and there's no way to start a quote from the header.",
     solution: "Put the direct customer first: car insurance and a quote up front, claims and help one click away, and everything else grouped so it's quick to find.",
     change: [
-      "**Car insurance** is the first link.",
+      "**Our Insurance** comes first, with **Car insurance** at the top and every other product below it.",
       "A primary **Get a quote** button is always in the header.",
       "**Claims** is its own button, with **Make a claim** and **How claims work**.",
       "The online claim form, today buried among the FAQs on the Claims page, opens straight from the header.",

@@ -32,13 +32,10 @@ function Dropdown({
   label,
   items = [],
   groups,
-  more,
 }: {
   label: string;
   items?: MenuItem[];
   groups?: { title: string; items: MenuItem[] }[];
-  /** A second, titled group under `items`, set apart by a hairline. */
-  more?: { title: string; items: MenuItem[] };
 }) {
   const link = (item: MenuItem) => (
     <li key={item.label}>
@@ -56,7 +53,10 @@ function Dropdown({
     <li className="group relative">
       <button type="button" aria-haspopup="true" className="inline-flex items-center gap-1 py-2">
         {label}
-        <ChevronDown className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" aria-hidden="true" />
+        <ChevronDown
+          className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180"
+          aria-hidden="true"
+        />
       </button>
       {/* pt-3 bridges the gap so the panel stays open as the pointer moves down to it. */}
       {/* Left-aligned to its trigger: -ml-7 cancels the panel and item padding (12px + 16px) so the item text lines up with the label. */}
@@ -78,12 +78,6 @@ function Dropdown({
         ) : (
           <div className="rounded-card bg-white p-3 whitespace-normal shadow-lg">
             <ul>{items.map(link)}</ul>
-            {more && (
-              <div className="mt-2 border-t border-lighter-grey pt-2">
-                <p className="px-4 pt-2 text-xs font-bold tracking-widest text-dark-grey/60 uppercase">{more.title}</p>
-                <ul>{more.items.map(link)}</ul>
-              </div>
-            )}
           </div>
         )}
       </div>
@@ -107,7 +101,10 @@ function ClaimsMenu({ className }: { className?: string }) {
         )}
       >
         {navH.claimsMenu.label}
-        <ChevronDown className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" aria-hidden="true" />
+        <ChevronDown
+          className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180"
+          aria-hidden="true"
+        />
       </button>
       {/* Right-aligned to the button, as it sits near the edge of the page. */}
       <div className="invisible absolute top-full right-0 z-30 w-[20rem] pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
@@ -116,7 +113,10 @@ function ClaimsMenu({ className }: { className?: string }) {
             <ClaimDialog trigger="menuItem" />
           </li>
           <li>
-            <a href={navH.claimsMenu.info.href} className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100">
+            <a
+              href={navH.claimsMenu.info.href}
+              className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100"
+            >
               <span className="block font-bold text-primary-dark">{navH.claimsMenu.info.label}</span>
               <span className="mt-0.5 block text-sm text-dark-grey">{navH.claimsMenu.info.description}</span>
             </a>
@@ -142,16 +142,10 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
       ))}
     </ul>
   );
-  const section = (title: string, items: MenuItem[], more?: { title: string; items: MenuItem[] }) => (
+  const section = (title: string, items: MenuItem[]) => (
     <div className="border-t border-lighter-grey py-4">
       <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{title}</p>
       {list(items)}
-      {more && (
-        <div className="mt-2 border-t border-lighter-grey pt-4">
-          <p className="text-xs font-bold tracking-widest text-dark-grey/60 uppercase">{more.title}</p>
-          {list(more.items)}
-        </div>
-      )}
     </div>
   );
   return (
@@ -165,56 +159,70 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     >
       <div className="flex items-center justify-between">
         <span className="text-lg font-bold">{navH.menuLabel}</span>
-        <button type="button" aria-label="Close menu" onClick={onClose} className="rounded-full p-2 hover:bg-light-grey">
+        <button
+          type="button"
+          aria-label="Close menu"
+          onClick={onClose}
+          className="rounded-full p-2 hover:bg-light-grey"
+        >
           <X className="size-6" aria-hidden="true" />
         </button>
       </div>
-      {/* Car insurance is a section, with Get a quote nested as a quiet menu item (it opens the quote modal in
-          After, or goes to the quote form in Navigation, and closes the menu) above the link to the car insurance page. */}
-        <div className="mt-4 border-t border-lighter-grey py-4">
-          <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.car.label}</p>
-          <ul className="mt-2 -mx-4">
-            <li onClickCapture={onClose}>
-              {quoteModal ? (
-                <QuoteDialog>
-                  <button type="button" className="block w-full rounded-xl px-4 py-2 text-left hover:bg-light-grey">
-                    <span className="block font-bold">{navH.mobileQuote.label}</span>
-                    <span className="block text-sm text-dark-grey/80">{navH.mobileQuote.description}</span>
-                  </button>
-                </QuoteDialog>
-              ) : (
-                <Link href={QUOTE_HREF} className="block rounded-xl px-4 py-2 no-underline hover:bg-light-grey">
+      {/* Our Insurance is a section, with Get a quote first as a quiet menu item (it opens the quote modal in
+          After, or goes to the quote form in Navigation, and closes the menu), then every product, car insurance first. */}
+      <div className="mt-4 border-t border-lighter-grey py-4">
+        <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.insurance.label}</p>
+        <ul className="mt-2 -mx-4">
+          <li onClickCapture={onClose}>
+            {quoteModal ? (
+              <QuoteDialog>
+                <button type="button" className="block w-full rounded-xl px-4 py-2 text-left hover:bg-light-grey">
                   <span className="block font-bold">{navH.mobileQuote.label}</span>
                   <span className="block text-sm text-dark-grey/80">{navH.mobileQuote.description}</span>
-                </Link>
-              )}
-            </li>
-            <li>
-              <a href={navH.car.href} className="block rounded-xl px-4 py-2 no-underline hover:bg-light-grey" onClick={onClose}>
-                <span className="block font-bold">{navH.mobileCarPage.label}</span>
-                <span className="block text-sm text-dark-grey/80">{navH.mobileCarPage.description}</span>
+                </button>
+              </QuoteDialog>
+            ) : (
+              <Link href={QUOTE_HREF} className="block rounded-xl px-4 py-2 no-underline hover:bg-light-grey">
+                <span className="block font-bold">{navH.mobileQuote.label}</span>
+                <span className="block text-sm text-dark-grey/80">{navH.mobileQuote.description}</span>
+              </Link>
+            )}
+          </li>
+          {navH.insurance.items.map((item) => (
+            <li key={item.label}>
+              <a
+                href={item.href}
+                className="block rounded-xl px-4 py-2 no-underline hover:bg-light-grey"
+                onClick={onClose}
+              >
+                <span className="block font-bold">{item.label}</span>
+                <span className="block text-sm text-dark-grey/80">{item.description}</span>
               </a>
             </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
+      </div>
       {/* The same two choices as the header's Claims button. */}
-        <div className="border-t border-lighter-grey py-4">
-          <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.claimsMenu.label}</p>
-          <ul className="mt-2 -mx-4">
-            <li onClickCapture={onClose} data-menu="mobile">
-              <ClaimDialog trigger="menuItem" className="py-2" />
-            </li>
-            <li>
-              <a href={navH.claimsMenu.info.href} className="block rounded-xl px-4 py-2 no-underline" onClick={onClose}>
-                <span className="block font-bold">{navH.claimsMenu.info.label}</span>
-                <span className="block text-sm text-dark-grey/80">{navH.claimsMenu.info.description}</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+      <div className="border-t border-lighter-grey py-4">
+        <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.claimsMenu.label}</p>
+        <ul className="mt-2 -mx-4">
+          <li onClickCapture={onClose} data-menu="mobile">
+            <ClaimDialog trigger="menuItem" className="py-2" />
+          </li>
+          <li>
+            <a href={navH.claimsMenu.info.href} className="block rounded-xl px-4 py-2 no-underline" onClick={onClose}>
+              <span className="block font-bold">{navH.claimsMenu.info.label}</span>
+              <span className="block text-sm text-dark-grey/80">{navH.claimsMenu.info.description}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
       {section(navH.help.label, navH.help.items)}
-      {section(navH.about.label, navH.about.groups.flatMap((group) => group.items))}
-      {section(navH.dealers.label, navH.dealers.items, { title: navH.dealers.productsTitle, items: navH.dealers.products })}
+      {section(
+        navH.about.label,
+        navH.about.groups.flatMap((group) => group.items),
+      )}
+      {section(navH.dealers.label, navH.dealers.items)}
       <div className="space-y-2 border-t border-lighter-grey py-4 text-sm">
         <a href={utility.phoneHref} className="flex items-center gap-2 font-bold no-underline">
           <Phone className="size-4" aria-hidden="true" /> {utility.phone}
@@ -266,22 +274,19 @@ export function SiteHeaderH() {
           </Link>
 
           <ul className="ml-auto hidden items-center gap-6 whitespace-nowrap xl:flex 2xl:gap-8">
-            <li>
-              <NavLink link={navH.car} className="py-2 no-underline hover:underline" />
-            </li>
-            {/* Other cover goes (its products sit under For dealers and in the footer), Claims is the Claims button on
-                the right. About holds the company and trust pages; Help sits last, next to the phone number. */}
-            <Dropdown
-              label={navH.dealers.label}
-              items={navH.dealers.items}
-              more={{ title: navH.dealers.productsTitle, items: navH.dealers.products }}
-            />
+            {/* Our Insurance leads with car insurance, then the other products. Claims is the Claims button on the
+                right. About holds the company and trust pages; Help sits last, next to the phone number. */}
+            <Dropdown label={navH.insurance.label} items={navH.insurance.items} />
+            <Dropdown label={navH.dealers.label} items={navH.dealers.items} />
             <Dropdown label={navH.about.label} groups={navH.about.groups} />
             <Dropdown label={navH.help.label} items={navH.help.items} />
             {/* The phone number joins the bar on wide screens; below that it's in the menu. No icon, and regular
                 weight: Ubuntu only ships regular and bold here, so a true semibold isn't available. */}
             <li className="hidden xl:block">
-              <a href={utility.phoneHref} className="inline-flex items-center py-2 font-normal whitespace-nowrap no-underline hover:underline">
+              <a
+                href={utility.phoneHref}
+                className="inline-flex items-center py-2 font-normal whitespace-nowrap no-underline hover:underline"
+              >
                 {utility.phone}
               </a>
             </li>
@@ -292,7 +297,12 @@ export function SiteHeaderH() {
             {quoteModal ? (
               <QuoteDialogButton className={cn("hidden border border-transparent sm:inline-block", HEADER_BUTTON)} />
             ) : (
-              <Button asChild variant="primary" size="wide" className={cn("hidden border border-transparent sm:inline-block", HEADER_BUTTON)}>
+              <Button
+                asChild
+                variant="primary"
+                size="wide"
+                className={cn("hidden border border-transparent sm:inline-block", HEADER_BUTTON)}
+              >
                 <Link href={QUOTE_HREF}>{quoteDialog.buttonLabel}</Link>
               </Button>
             )}

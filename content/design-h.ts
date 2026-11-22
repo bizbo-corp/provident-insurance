@@ -68,6 +68,28 @@ export const carHeroCopy = {
  */
 export const navH = {
   car: { label: "Car insurance", href: siteHref("/products/car-insurance") },
+  /** Every product, car insurance first, written for the customer buying it. */
+  insurance: {
+    label: "Our Insurance",
+    items: [
+      { label: "Car insurance", description: "Comprehensive, third party fire and theft, or third party only.", href: siteHref("/products/car-insurance") },
+      {
+        label: "Mechanical Breakdown Insurance",
+        description: "Cover for sudden mechanical or electrical failure.",
+        href: siteHref("/products/mechanical-breakdown-insurance"),
+      },
+      {
+        label: "CreditCare Insurance",
+        description: "Help keeping up loan repayments if life takes an unexpected turn.",
+        href: siteHref("/products/credit-contract-indemnity"),
+      },
+      {
+        label: "GAP insurance",
+        description: "Covers the gap between a write-off payout and what you still owe.",
+        href: siteHref("/products/guaranteed-asset-protection-gapcover"),
+      },
+    ],
+  },
   help: {
     label: "Help",
     items: [
@@ -101,35 +123,16 @@ export const navH = {
       },
     ],
   },
-  /** Dealer tools first, then a separate group for the cover dealers sell. */
+  /** Dealer tools. The cover dealers sell sits under Our Insurance. */
   dealers: {
     label: "For dealers",
     items: [
       { label: "Dealer login", description: "Sign in to the Provident dealer portal.", href: DEALER_LOGIN_URL, external: true },
       { label: "Training & Support", description: "Training and support for your team.", href: siteHref("/about/training-and-support") },
     ],
-    productsTitle: "Cover for your customers",
-    products: [
-      {
-        label: "Mechanical Breakdown Insurance",
-        description: "Protect your customers against sudden mechanical or electrical failure.",
-        href: siteHref("/products/mechanical-breakdown-insurance"),
-      },
-      {
-        label: "CreditCare Insurance",
-        description: "Help your customers keep up loan repayments if life takes an unexpected turn.",
-        href: siteHref("/products/credit-contract-indemnity"),
-      },
-      {
-        label: "GAP insurance",
-        description: "Cover the gap between a write-off payout and what your customer still owes.",
-        href: siteHref("/products/guaranteed-asset-protection-gapcover"),
-      },
-    ],
   },
-  /** Design H, phone menu: the Car insurance section. */
+  /** Design H, phone menu: Get a quote, at the top of Our Insurance. */
   mobileQuote: { label: "Get a quote", description: "Start with your rego. Takes around 2 minutes." },
-  mobileCarPage: { label: "About our car insurance", description: "Cover levels, benefits and FAQs." },
   /** Design H: the Claims button's menu. */
   claimsMenu: {
     label: "Claims",
