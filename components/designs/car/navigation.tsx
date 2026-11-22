@@ -5,7 +5,7 @@ import { GoogleReviews } from "@/components/sections/google-reviews";
 import { HelpStrip } from "@/components/sections/help-strip";
 import { Hero } from "@/components/sections/hero";
 import { IconCardGrid } from "@/components/sections/icon-card-grid";
-import { PromoBanner, PromoStrip } from "@/components/sections/promo-banner";
+import { PromoBanner } from "@/components/sections/promo-banner";
 import { TwoColumnBlock } from "@/components/sections/two-column-block";
 import type { DesignProps } from "@/components/designs/types";
 import {
@@ -20,14 +20,13 @@ import { carInsuranceFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Feature } from "@/components/variants/variant-provider";
-import { carPromo, promoStrip, testimonials, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
+import { carPromo, testimonials, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
 /** Navigation. The live page (the new header and footer swap in around it), with the hero review card set from the switch. */
 export function CarNavigation({ reviews }: DesignProps) {
   return (
     <>
-      <PromoStrip {...promoStrip} />
-      <Hero hero={carHero} reviews={reviews} rating={googleRating} reviewsFrom="car" panelPosition="stack" belowPromoStrip />
+      <Hero hero={carHero} reviews={reviews} rating={googleRating} reviewsFrom="car" panelPosition="stack" />
       <PromoBanner promo={carPromo} />
       <IconCardGrid title={coverLevelsIntro.title} intro={coverLevelsIntro.body} cards={coverLevels} />
       <CoverComparison />

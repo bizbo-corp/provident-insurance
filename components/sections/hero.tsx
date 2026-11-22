@@ -15,8 +15,6 @@ import { cn } from "@/lib/utils";
 const DEFAULT_SKYLINE = 55;
 /** How far above the skyline the panel's bottom edge floats, as a percentage of the image height. */
 const SKYLINE_GAP = 12;
-/** The promo strip's height on desktop, where it's always one line. */
-const PROMO_STRIP_HEIGHT = 50;
 
 export function Hero({
   hero,
@@ -29,7 +27,6 @@ export function Hero({
   reviewsQuoteAction,
   reviewsVariant,
   reviewsFrom,
-  belowPromoStrip = false,
 }: {
   hero: HeroData;
   /** The page's Google reviews for the "after" review card under the hero. */
@@ -60,8 +57,6 @@ export function Hero({
   reviewsVariant?: "quotes" | "rating";
   /** Lets the switch's review card control (Size, Quote box) set the card, pinned to the foot of the hero. */
   reviewsFrom?: DesignPage;
-  /** With "stack": the page's promo strip sits above the hero, so the hero leaves room for it and still ends at the fold. */
-  belowPromoStrip?: boolean;
 }) {
   const socialProof = useFeature("social-proof");
   const options = useTestimonialOptions(reviewsFrom ?? null);
@@ -73,8 +68,7 @@ export function Hero({
   const underPanel = reviewCard === "carousel";
   return (
     <div
-      className={cn("relative", stack && "lg:flex lg:min-h-[calc(100svh-var(--nav-height,97px)-var(--hero-above,0px))] lg:flex-col lg:justify-between")}
-      style={stack && belowPromoStrip ? ({ "--hero-above": `${PROMO_STRIP_HEIGHT}px` } as React.CSSProperties) : undefined}
+      className={cn("relative", stack && "lg:flex lg:min-h-[calc(100svh-var(--nav-height,97px))] lg:flex-col lg:justify-between")}
     >
       <Image
         src={hero.image}

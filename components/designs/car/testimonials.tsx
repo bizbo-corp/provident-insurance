@@ -6,7 +6,7 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { GoogleReviews } from "@/components/sections/google-reviews";
 import { HelpStrip } from "@/components/sections/help-strip";
 import { IconCardGrid } from "@/components/sections/icon-card-grid";
-import { PromoBanner, PromoStrip } from "@/components/sections/promo-banner";
+import { PromoBanner } from "@/components/sections/promo-banner";
 import { TwoColumnBlock } from "@/components/sections/two-column-block";
 import {
   carHero,
@@ -18,14 +18,13 @@ import {
 } from "@/content/car-insurance";
 import { carInsuranceFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
-import { carPromo, promoStrip, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
+import { carPromo, whyChooseUs, whyChooseUsIntro } from "@/content/shared";
 
 /** Testimonials. The live page with the new reviews: the hero card (set from the switch) and the Google reviews section. */
 export function CarTestimonials({ reviews }: DesignProps) {
   return (
     <>
-      <PromoStrip {...promoStrip} />
-      <Hero hero={carHero} reviews={reviews} rating={googleRating} reviewsFrom="car" panelPosition="stack" belowPromoStrip />
+      <Hero hero={carHero} reviews={reviews} rating={googleRating} reviewsFrom="car" panelPosition="stack" />
       <PromoBanner promo={carPromo} />
       <IconCardGrid title={coverLevelsIntro.title} intro={coverLevelsIntro.body} cards={coverLevels} />
       <CoverComparison />
