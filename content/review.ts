@@ -123,10 +123,11 @@ export const initiatives: Initiative[] = [
       "Add trust signals (customer reviews with star rating) to the Car Insurance and Home page, below the CTA box.",
     problem:
       "Provident's Google rating is strong, but currently visitors only meet reviews after several screens of scrolling, far below the main call to action.",
-    solution: "Show Provident's strong Google reviews and rating right under the main call to action, as social proof that builds trust and encourages people to start a quote.",
+    solution: "Show Provident's strong Google rating, and on the home page its reviews, on the first screen, as social proof that builds trust and encourages people to start a quote.",
     change: [
-      "A review card sits under the hero call to action, showing standout Google reviews alongside Provident's rating: 4.7 stars from over 687 reviews.",
-      "Clicking a review scrolls down to the Google reviews section, where that review can be read in full.",
+      "A review card is pinned to the foot of the hero, showing Provident's rating: 4.7 stars from over 687 Google reviews.",
+      "On the home page, standout reviews fade in turn on a dark box above the rating. The car insurance page shows the rating alone, so that busy page stays focused on the quote.",
+      "Clicking the card opens a pop-up with more reviews, a link to all of them on Google, and **Get a quote**.",
       "The testimonials further down each page become a Google reviews section, with real reviews chosen for that page and a link to each on Google.",
     ],
     asks: [
@@ -148,7 +149,7 @@ export const initiatives: Initiative[] = [
         id: "car",
         label: "Car insurance",
         path: "/products/car-insurance",
-        summary: "Leads with a review about price and value, since car insurance shoppers compare on price.",
+        summary: "The rating alone in the hero. The reviews section further down leads with price and value, since car insurance shoppers compare on price.",
         shots: [
           { id: "car-hero", caption: "Hero, first screen" },
           { id: "car-reviews", caption: "Customer reviews section, replacing the testimonials", optional: true },
