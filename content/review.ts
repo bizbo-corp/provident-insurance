@@ -366,7 +366,7 @@ export const extraInitiatives: Initiative[] = [
     extra: true,
     ref: "Extra 07",
     short: "07",
-    scores: { impact: 3.8, effort: 3.0 },
+    scores: { impact: 3.8, effort: 4.0 },
     title: "Navigation refinement",
     wireframe: { src: "/review/wireframe-navigation.webp", alt: "Wireframe: a header with Car insurance, For dealers, About, Help and the phone number, a Claims button and a red Get a quote button, a Help menu open, and a footer with grouped links" },
     problem:
