@@ -318,12 +318,10 @@ export const extraInitiatives: Initiative[] = [
       "Today the car insurance page offers a 'Get a car insurance quote' button, and the quote itself only starts on the next page. People are asked to commit before they've done anything useful.",
     solution: "Start the quote on the page: type the rego into a number plate, confirm the car, and go.",
     change: [
-      "The red panel asks for the rego straight away, in a field styled as a dark New Zealand number plate.",
-      "On desktop the cursor is already in the plate, so people can just start typing.",
-      "**Get my quote** finds the car and shows it in a pop-up with one clear button, **Confirm and proceed**. **Search again** and **enter your car's details** sit beside the car if it's the wrong one.",
-      "No rego handy? **Enter make and model** sits right under the plate.",
-      "The quote form opens with the car already confirmed as a one-line summary with **Change**, and the progress bar starts further on.",
-      "**Get a quote** everywhere else on the site opens the same pop-up.",
+      "The red panel asks for the rego straight away, a quick first step any customer can complete.",
+      "On desktop the cursor is already in the plate, so people can simply start typing.",
+      "**Get my quote** finds the car and shows it in a pop-up with one clear button, **Confirm and proceed**.",
+      "The quote form opens with the car already confirmed, as a one-line summary.",
     ],
     benefits: [
       "Typing a plate feels like a small step rather than a form, which lowers the barrier to starting a quote.",
