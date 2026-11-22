@@ -414,9 +414,11 @@ export const extraInitiatives: Initiative[] = [
     solution: "Open a short claims pop-up from the header, on any page, that goes straight to the right self-service route.",
     change: [
       "**Claims** in the header opens **Make a claim** from any page.",
+      "**Car insurance** and **Other insurance** tabs, as in the quote pop-up, separate car claims from Mechanical Breakdown, CreditCare and GAP claims.",
       "The first screen offers three routes, in order: **Lodge your claim online**, **Windscreen or glass only**, or call.",
       "**Lodge your claim online** lists what to have ready, then **Continue to the claim form**.",
       "**Windscreen or glass only** shows the three-step glass process, with no form to fill in.",
+      "**Other insurance** leads with the Provident Claims number, then the mechanical breakdown steps, or the CreditCare and GAP claim form and where to email or post it.",
       "The phone number is on every screen for anyone who'd rather talk.",
     ],
     benefits: [

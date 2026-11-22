@@ -63,4 +63,39 @@ export const claimInfo = {
   },
   backLabel: "Back",
   closeLabel: "Close",
+  /** Tabs, as in the quote pop-up: car claims go to NZ Claims Services, the rest to Provident Claims. */
+  carTab: "Car insurance",
+  otherTab: "Other insurance",
+  /**
+   * Mechanical breakdown, CreditCare and GAP claims, from the live Claims page
+   * (providentinsurance.co.nz/claims), shortened. The lodging line is kept word for word.
+   */
+  other: {
+    intro: "Mechanical Breakdown, CreditCare and GAP claims are handled by Provident Claims, starting with a call.",
+    callTitle: "Provident Claims",
+    mechanical: {
+      buttonLabel: "Mechanical breakdown",
+      title: "Mechanical breakdown claims",
+      steps: [
+        [{ text: "Call Provident Claims on " }, { text: PHONE, strong: true }, { text: " with the details. We'll give you your nearest Authorised Repair Facility." }],
+        [{ text: "Get your car there. If it isn't safe to drive, we'll talk through how to get it towed." }],
+        [{ text: "Tell the repairer you have a Provident Mechanical Breakdown Insurance policy. They'll contact us to agree the repair before starting." }],
+      ] as GlassStepPart[][],
+      noteTitle: "Before any work starts",
+      notes: [
+        "Repairs aren't covered unless we've authorised them first.",
+        "If the fault isn't clear, only you can authorise the repairer to take parts apart to find it.",
+        "We may ask for copies of your service invoices.",
+      ],
+    },
+    finance: {
+      buttonLabel: "CreditCare or GAP",
+      title: "CreditCare and GAP claims",
+      lodge: "Contact Provident Claims on 0800 676 864, to lodge a claim and request a Claim Form.",
+      returnTitle: "Return your completed form within 14 days",
+      email: { label: "Email it", address: "finclaims@providentinsurance.co.nz" },
+      post: { label: "Post it", lines: ["Provident Insurance Corporation Limited", "PO Box 33 743", "Takapuna 0740, Auckland"] },
+      note: "We may ask for your OK to get information from others, such as your finance company or employer. GAP Special Benefits are paid back against your invoices.",
+    },
+  },
 };
