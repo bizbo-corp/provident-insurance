@@ -1,7 +1,21 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
+
+const LIST_MAX = 240;
+
+/** The edges of whatever clips the list: the nearest scrolling box (such as a modal), or the window. */
+function clipEdges(element: HTMLElement) {
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if (overflowY === "auto" || overflowY === "scroll" || overflowY === "hidden") {
+      const rect = node.getBoundingClientRect();
+      return { top: Math.max(rect.top, 0), bottom: Math.min(rect.bottom, window.innerHeight) };
+    }
+  }
+  return { top: 0, bottom: window.innerHeight };
+}
 import { cn } from "@/lib/utils";
 
 /**
@@ -38,6 +52,19 @@ export function Combobox({
   const matches = options.filter((option) => words.every((word) => option.toLowerCase().includes(word)));
   const showList = open && !disabled && matches.length > 0 && !(matches.length === 1 && matches[0] === value);
 
+  // Keep the whole list on screen: open downwards when there's room inside the modal or window,
+  // otherwise upwards, and never taller than the space on that side.
+  const [placement, setPlacement] = useState<{ up: boolean; maxHeight: number }>({ up: false, maxHeight: LIST_MAX });
+  useLayoutEffect(() => {
+    if (!showList || !inputRef.current) return;
+    const rect = inputRef.current.getBoundingClientRect();
+    const edges = clipEdges(inputRef.current);
+    const below = edges.bottom - rect.bottom - 12;
+    const above = rect.top - edges.top - 12;
+    const up = below < Math.min(LIST_MAX, 160) && above > below;
+    setPlacement({ up, maxHeight: Math.max(120, Math.min(LIST_MAX, up ? above : below)) });
+  }, [showList]);
+
   const pick = (option: string) => {
     onChange(option);
     setOpen(false);
@@ -48,6 +75,7 @@ export function Combobox({
       <label htmlFor={id} className={cn("block", labelClassName)}>
         {label}
       </label>
+      {/* The list hangs off the field itself, so opening upwards sits just above it. */}
       <div className="relative mt-1">
         <input
           ref={inputRef}
@@ -100,29 +128,33 @@ export function Combobox({
             <X className="size-4" aria-hidden="true" />
           </button>
         )}
+        {showList && (
+          <ul
+            id={`${id}-list`}
+            role="listbox"
+            style={{ maxHeight: placement.maxHeight }}
+            className={cn(
+              "absolute inset-x-0 z-10 overflow-y-auto rounded-lg border border-black/15 bg-white py-1 text-left text-sm text-dark-grey shadow-lg",
+              placement.up ? "bottom-full mb-1" : "top-full mt-1",
+            )}
+          >
+            {matches.map((option, index) => (
+              <li
+                key={option}
+                id={`${id}-${index}`}
+                role="option"
+                aria-selected={index === active}
+                onMouseDown={(event) => event.preventDefault()}
+                onMouseEnter={() => setActive(index)}
+                onClick={() => pick(option)}
+                className={cn("cursor-pointer px-3 py-2", index === active && "bg-light-grey")}
+              >
+                {option}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      {showList && (
-        <ul
-          id={`${id}-list`}
-          role="listbox"
-          className="absolute inset-x-0 top-full z-10 mt-1 max-h-60 overflow-y-auto rounded-lg border border-black/15 bg-white py-1 text-left text-sm text-dark-grey shadow-lg"
-        >
-          {matches.map((option, index) => (
-            <li
-              key={option}
-              id={`${id}-${index}`}
-              role="option"
-              aria-selected={index === active}
-              onMouseDown={(event) => event.preventDefault()}
-              onMouseEnter={() => setActive(index)}
-              onClick={() => pick(option)}
-              className={cn("cursor-pointer px-3 py-2", index === active && "bg-light-grey")}
-            >
-              {option}
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }
