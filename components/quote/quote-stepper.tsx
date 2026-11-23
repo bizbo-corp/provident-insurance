@@ -1,12 +1,12 @@
 "use client";
 
-import { QUOTE_GROUPS, type QuoteStep } from "@/lib/quote-flow";
+import { QUOTE_COMPLETE_GROUP, QUOTE_GROUPS, type QuoteStep } from "@/lib/quote-flow";
 import { useAnswered } from "@/lib/quote-progress";
 import { cn } from "@/lib/utils";
 
 /**
- * The "after" progress: every stage of the journey from the start, each as wide as the effort it
- * takes (never narrower than its label), filling as each question is answered.
+ * The "after" progress: the stages to the price, then the rest once the quote is complete, each
+ * as wide as the effort it takes (never narrower than its label), filling as each question is answered.
  */
 export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compact?: boolean }) {
   const reported = useAnswered(step.slug);
@@ -15,6 +15,8 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
   const answeredHere = step.slug === "cover" ? step.questions : (reported ?? 0);
   const answeredInStage = step.offset + answeredHere;
   const stage = QUOTE_GROUPS[Math.min(step.group, QUOTE_GROUPS.length - 1)];
+  // Disclosure and Payment only join once the price is shown.
+  const groups = QUOTE_GROUPS.filter((group) => !group.afterQuote || step.group >= QUOTE_COMPLETE_GROUP);
 
   return (
     <nav aria-label="Quote progress" className={compact ? undefined : "mt-3"}>
@@ -22,10 +24,10 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
       <p className="sr-only" aria-live="polite">
         {complete
           ? "Quote complete"
-          : `Step ${step.group + 1} of ${QUOTE_GROUPS.length}, ${stage.label}: ${answeredInStage} of ${stage.questions} answered`}
+          : `Step ${step.group + 1} of ${groups.length}, ${stage.label}: ${answeredInStage} of ${stage.questions} answered`}
       </p>
       <ol className={cn("flex gap-2", !compact && "mt-4")}>
-        {QUOTE_GROUPS.map((group, index) => {
+        {groups.map((group, index) => {
           const fill =
             index < step.group ? 1 : index === step.group ? answeredInStage / group.questions : 0;
           const current = index === step.group;
