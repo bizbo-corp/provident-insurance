@@ -8,13 +8,13 @@
  * as the steps that follow only once someone is happy with their price (`afterQuote`).
  * `questions` drives how each stage fills. `weight` sets its width: the questions people
  * actually answer there. Cover's choices start filled in (only the level is a real decision),
- * so it's about as wide as its label. Disclosure and Payment aren't rebuilt yet; their weights
+ * so it stays short, with a little room past its label. Disclosure and Payment aren't rebuilt yet; their weights
  * are estimates from the live journey.
  */
 export const QUOTE_GROUPS = [
   { label: "Car", questions: 8, weight: 8, afterQuote: false },
   { label: "Driver", questions: 7, weight: 7, afterQuote: false },
-  { label: "Cover", questions: 4, weight: 1, afterQuote: false },
+  { label: "Cover", questions: 4, weight: 2, afterQuote: false },
   { label: "Disclosure", questions: 3, weight: 3, afterQuote: true },
   { label: "Payment", questions: 2, weight: 2, afterQuote: true },
 ] as const;

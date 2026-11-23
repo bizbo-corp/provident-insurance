@@ -175,7 +175,7 @@ export const initiatives: Initiative[] = [
         text: "Progress shows the stages up to the price, then adds the steps that follow once the quote is complete:",
         sub: ["Car, Driver and Cover, to the price", "Disclosure and Payment, from the quote complete page"],
       },
-      "Each stage's width reflects the questions people actually answer there. Cover, where the choices start filled in, is barely wider than its label.",
+      "Each stage's width reflects the questions people actually answer there. Cover, where the choices start filled in, stays short.",
       "The bar fills as each question is answered.",
       "On desktop, once the header scrolls away, a slim copy of the progress bar stays at the top.",
       "The header changes from black to Provident's light grey, which is less dominant and matches the main website, including the updated logo.",
