@@ -5,8 +5,8 @@ import { useAnswered } from "@/lib/quote-progress";
 import { cn } from "@/lib/utils";
 
 /**
- * The "after" progress: three stages sized by how many questions each asks,
- * filling as each question is answered.
+ * The "after" progress: every stage of the journey from the start, each as wide as the effort it
+ * takes (never narrower than its label), filling as each question is answered.
  */
 export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compact?: boolean }) {
   const reported = useAnswered(step.slug);
@@ -14,7 +14,7 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
   // Cover starts filled in, so it counts as answered on arrival.
   const answeredHere = step.slug === "cover" ? step.questions : (reported ?? 0);
   const answeredInStage = step.offset + answeredHere;
-  const stage = QUOTE_GROUPS[Math.min(step.group, QUOTE_GROUPS.length - 1) as 0 | 1 | 2];
+  const stage = QUOTE_GROUPS[Math.min(step.group, QUOTE_GROUPS.length - 1)];
 
   return (
     <nav aria-label="Quote progress" className={compact ? undefined : "mt-3"}>
@@ -32,7 +32,9 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
           return (
             <li
               key={group.label}
-              style={{ flexGrow: group.questions, flexBasis: 0 }}
+              // Grows with the effort in the stage, but never narrower than its label. On phones a two-word label can wrap.
+              style={{ flexGrow: group.weight, flexBasis: 0 }}
+              className="min-w-min sm:min-w-max"
               aria-current={current ? "step" : undefined}
             >
               <div className="h-1.5 overflow-hidden rounded-full bg-lighter-grey">

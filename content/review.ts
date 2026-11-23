@@ -171,8 +171,11 @@ export const initiatives: Initiative[] = [
       "The current quote shows a single unlabelled red bar and a small step badge. People can't accurately tell how far through they are or what comes next, a common reason people abandon a form part way through.",
     solution: "Rework the progress bar to show live, question-by-question progress in a refined, pared-back design that's easy to glance at without distracting from the task at hand.",
     change: [
-      { text: "Progress is simplified to three labelled stages:", sub: ["Car", "Driver", "Cover Options"] },
-      "Each stage's width reflects how many questions it holds.",
+      {
+        text: "Progress shows every stage of the journey from the first screen, so there are no surprise steps after the price:",
+        sub: ["Car", "Driver", "Cover Options", "Disclosure", "Payment"],
+      },
+      "Each stage's width reflects the questions people actually answer there. Cover Options, where the choices start filled in, is barely wider than its label.",
       "The bar fills as each question is answered.",
       "On desktop, once the header scrolls away, a slim copy of the progress bar stays at the top.",
       "The header changes from black to Provident's light grey, which is less dominant and matches the main website, including the updated logo.",

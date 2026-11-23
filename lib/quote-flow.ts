@@ -3,18 +3,22 @@
  * app, and `progress` is how full the live (before) bar is on that step.
  */
 /**
- * The "after" progress: three stages, sized by how many questions each asks,
- * so Car (the longest) takes the most room. The quote is complete after Cover,
- * so contact details and payment aren't a stage.
+ * The "after" progress: every stage of the journey shows from the first screen, so nobody meets
+ * surprise steps after seeing their price. `questions` drives how each stage fills. `weight`
+ * sets its width: the questions people actually have to answer there. Cover's choices start
+ * filled in (only the level of cover is a real decision), so it's about as wide as its label.
+ * Disclosure and Payment aren't rebuilt yet; their weights are estimates from the live journey.
  */
 export const QUOTE_GROUPS = [
-  { label: "Car", questions: 8 },
-  { label: "Driver", questions: 7 },
-  { label: "Cover Options", questions: 4 },
+  { label: "Car", questions: 8, weight: 8 },
+  { label: "Driver", questions: 7, weight: 7 },
+  { label: "Cover Options", questions: 4, weight: 1 },
+  { label: "Disclosure", questions: 3, weight: 3 },
+  { label: "Payment", questions: 2, weight: 2 },
 ] as const;
 
 /**
- * `group` is the stage (3 means past the quote), `offset` the questions in that
+ * `group` is the stage (an index into QUOTE_GROUPS), `offset` the questions in that
  * stage on earlier screens, and `questions` how many this screen asks.
  * The cover choices start filled in, so that stage is complete on arrival.
  */
