@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useReportAnswers } from "@/lib/quote-progress";
+import { useDesign } from "@/components/variants/variant-provider";
 import { useRouter } from "next/navigation";
 import {
   ChoiceGroup,
@@ -118,6 +119,8 @@ function DateFields({
 
 export default function QuoteDriverPage() {
   const router = useRouter();
+  // After is design H; Before and the other versions keep the live notice.
+  const afterState = useDesign() === "h";
 
   const [gender, setGender] = useState<Gender>(null);
   const [birthDate, setBirthDate] = useState<DateParts>(EMPTY_DATE);
@@ -274,7 +277,8 @@ export default function QuoteDriverPage() {
         onNext={() => router.push(quoteStepHref(following.slug))}
         onBack={() => router.push(quoteStepHref(preceding.slug))}
       />
-      <p className="mt-1 text-right text-[11px] text-quote-muted">This site is protected by reCAPTCHA</p>
+      {/* Live's notice, kept in Before only: After leaves it out to keep the step uncluttered. */}
+      {!afterState && <p className="mt-1 text-right text-[11px] text-quote-muted">This site is protected by reCAPTCHA</p>}
     </>
   );
 }
