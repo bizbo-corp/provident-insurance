@@ -275,10 +275,10 @@ export function SiteHeaderH() {
 
           <ul className="ml-auto hidden items-center gap-6 whitespace-nowrap xl:flex 2xl:gap-8">
             {/* Our Insurance leads with car insurance, then the other products. Claims is the Claims button on the
-                right. About holds the company and trust pages; Help sits last, next to the phone number. */}
+                right. About holds the company and trust pages, followed by For dealers, then Help before the phone number. */}
             <Dropdown label={navH.insurance.label} items={navH.insurance.items} />
-            <Dropdown label={navH.dealers.label} items={navH.dealers.items} />
             <Dropdown label={navH.about.label} groups={navH.about.groups} />
+            <Dropdown label={navH.dealers.label} items={navH.dealers.items} />
             <Dropdown label={navH.help.label} items={navH.help.items} />
             {/* The phone number joins the bar on wide screens; below that it's in the menu. No icon, and regular
                 weight: Ubuntu only ships regular and bold here, so a true semibold isn't available. */}

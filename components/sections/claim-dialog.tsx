@@ -1,24 +1,27 @@
 "use client";
 
-import { ChevronLeft, Mail, MapPin, Phone, X } from "lucide-react";
+import { Car, ChevronLeft, Mail, MapPin, ShieldCheck, Umbrella, Wrench, X } from "lucide-react";
 import { Dialog, Tabs } from "radix-ui";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { claimInfo, type GlassStepPart } from "@/content/design-c";
 import { cn } from "@/lib/utils";
 
-type Step = "choose" | "online" | "glass" | "mechanical" | "finance";
-type Tab = "car" | "other";
-
-const { other } = claimInfo;
+type Step = "choose" | "online" | "glass";
+type Tab = "car" | "mechanical" | "credit" | "gap";
 
 const TITLES: Record<Step, string> = {
   choose: claimInfo.title,
   online: claimInfo.checklistTitle,
   glass: claimInfo.glass.title,
-  mechanical: other.mechanical.title,
-  finance: other.finance.title,
 };
+
+const TAB_ITEMS: { id: Tab; label: string; Icon: typeof Car }[] = [
+  { id: "car", label: claimInfo.tabs.car.label, Icon: Car },
+  { id: "mechanical", label: claimInfo.tabs.mechanical.label, Icon: Wrench },
+  { id: "credit", label: claimInfo.tabs.credit.label, Icon: Umbrella },
+  { id: "gap", label: claimInfo.tabs.gap.label, Icon: ShieldCheck },
+];
 
 /** Numbered steps in red discs, each a line of plain, bold or linked text. */
 function Steps({ steps }: { steps: GlassStepPart[][] }) {
@@ -30,24 +33,26 @@ function Steps({ steps }: { steps: GlassStepPart[][] }) {
             {index + 1}
           </span>
           <span className="pt-0.5">
-            {parts.map((part) =>
-              part.href ? (
+            {parts.map((part, partIndex) => {
+              if (!part.href) {
+                return part.strong ? <strong key={partIndex}>{part.text}</strong> : part.text;
+              }
+              const external = part.href.startsWith("http");
+              return (
                 <a
-                  key={part.text}
+                  key={partIndex}
                   href={part.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-dark-grey/70 underline underline-offset-4 hover:text-dark-grey"
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={cn(
+                    "underline underline-offset-4",
+                    part.strong ? "font-bold text-primary hover:opacity-75" : "text-dark-grey/70 hover:text-dark-grey",
+                  )}
                 >
                   {part.text}
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  {external && <span className="sr-only"> (opens in a new tab)</span>}
                 </a>
-              ) : part.strong ? (
-                <strong key={part.text}>{part.text}</strong>
-              ) : (
-                part.text
-              ),
-            )}
+              );
+            })}
           </span>
         </li>
       ))}
@@ -55,43 +60,77 @@ function Steps({ steps }: { steps: GlassStepPart[][] }) {
   );
 }
 
-/** The phone number as the main action: large, tappable, Provident Claims named above it. */
-function CallCard({ className }: { className?: string }) {
+/** Light-grey callout box for important rules and notes. */
+function NoteBox({ title, notes }: { title: string; notes: string[] }) {
   return (
-    <a
-      href={claimInfo.phoneHref}
-      className={cn(
-        "flex items-center gap-4 rounded-card bg-light-grey p-4 no-underline hover:bg-lighter-grey/60 hover:opacity-100",
-        className,
-      )}
-    >
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-white">
-        <Phone className="size-5" aria-hidden="true" />
-      </span>
-      <span>
-        <span className="block text-sm">{other.callTitle}</span>
-        <span className="block text-2xl leading-tight font-bold text-dark-grey">{claimInfo.phone}</span>
-      </span>
-    </a>
+    <div className="mt-5 rounded-card bg-light-grey p-4 text-sm">
+      <h3 className="text-base font-bold">{title}</h3>
+      <ul className="mt-1.5 list-outside list-disc space-y-1 pl-5">
+        {notes.map((note) => (
+          <li key={note}>{note}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Email and postal return options for Credit Insurance and GAP claim forms. */
+function FinanceReturnCards() {
+  const { email, post, title } = claimInfo.financeReturn;
+  return (
+    <>
+      <h3 className="mt-5 text-base font-bold md:text-base">{title}</h3>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <a
+          href={`mailto:${email.address}`}
+          className="block rounded-card border border-lighter-grey p-4 no-underline hover:border-primary hover:opacity-100"
+        >
+          <span className="flex items-center gap-2 font-bold text-primary-dark">
+            <Mail className="size-4" aria-hidden="true" />
+            {email.label}
+          </span>
+          <span className="mt-1 block text-sm">
+            {/* Breaks after the @ on narrow cards, rather than mid-word. */}
+            {email.address.split("@")[0]}
+            <wbr />@{email.address.split("@")[1]}
+          </span>
+        </a>
+        <div className="rounded-card border border-lighter-grey p-4">
+          <span className="flex items-center gap-2 font-bold text-primary-dark">
+            <MapPin className="size-4" aria-hidden="true" />
+            {post.label}
+          </span>
+          <address className="mt-1 text-sm not-italic">
+            {post.lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </address>
+        </div>
+      </div>
+    </>
   );
 }
 
 /**
- * "Make a claim", with tabs as in the quote pop-up. Car insurance offers, in order,
- * lodging online, a windscreen or glass claim, and calling; choosing online or glass
- * swaps in what to have ready, or the glass process. Other insurance leads with the
- * Provident Claims number, then the mechanical breakdown steps or the CreditCare
- * and GAP claim form.
+ * "Make a claim", with graphical icon tabs for every type of Provident insurance.
+ * Defaults to Car insurance when opened. Car insurance offers lodging online,
+ * windscreen or glass claims, and phone/third-party contact; the other three tabs
+ * show their step-by-step claim instructions directly.
  */
 export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost" | "menuItem"; className?: string }) {
   const [step, setStep] = useState<Step>("choose");
-  // Kept when stepping in and back, so Back returns to the tab you were on.
   const [tab, setTab] = useState<Tab>("car");
 
   return (
     <Dialog.Root
       onOpenChange={(open) => {
-        if (open) return;
+        if (open) {
+          setStep("choose");
+          setTab("car");
+          return;
+        }
         setStep("choose");
         setTab("car");
       }}
@@ -118,7 +157,7 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
       )}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-sm" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
           {step !== "choose" && (
             <button
               type="button"
@@ -135,19 +174,19 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
             <>
               <Dialog.Description className="sr-only">{claimInfo.menuDescription}</Dialog.Description>
               <Tabs.Root value={tab} onValueChange={(value) => setTab(value as Tab)} className="mt-4">
-                <Tabs.List className="flex gap-6 border-b border-lighter-grey">
-                  {(
-                    [
-                      ["car", claimInfo.carTab],
-                      ["other", claimInfo.otherTab],
-                    ] as const
-                  ).map(([value, label]) => (
+                <Tabs.List className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  {TAB_ITEMS.map(({ id, label, Icon }) => (
                     <Tabs.Trigger
-                      key={value}
-                      value={value}
-                      className="-mb-px border-b-[3px] border-transparent pb-2 font-bold text-dark-grey/60 hover:text-dark-grey data-[state=active]:border-primary data-[state=active]:text-dark-grey"
+                      key={id}
+                      value={id}
+                      className="group flex flex-col items-center justify-start gap-2 rounded-xl border border-lighter-grey bg-light-grey px-2.5 py-3.5 text-center text-xs leading-snug font-bold text-dark-grey transition-colors hover:border-primary/50 hover:bg-white hover:opacity-100 data-[state=active]:border-primary data-[state=active]:bg-white data-[state=active]:text-primary-dark data-[state=active]:ring-1 data-[state=active]:ring-primary"
                     >
-                      {label}
+                      <Icon
+                        className="size-7 shrink-0 text-primary-dark group-data-[state=active]:text-primary"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>{label}</span>
                     </Tabs.Trigger>
                   ))}
                 </Tabs.List>
@@ -172,16 +211,23 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
                   </p>
                 </Tabs.Content>
 
-                <Tabs.Content value="other" className="pt-5 outline-none">
-                  <p>{other.intro}</p>
-                  <CallCard className="mt-5" />
-                  <Button variant="outline" size="wide" className="mt-5 w-full" onClick={() => setStep("mechanical")}>
-                    {other.mechanical.buttonLabel}
-                  </Button>
-                  <Button variant="outline" size="wide" className="mt-3 w-full" onClick={() => setStep("finance")}>
-                    {other.finance.buttonLabel}
-                  </Button>
+                <Tabs.Content value="mechanical" className="pt-5 outline-none">
+                  <p>{claimInfo.mechanical.intro}</p>
+                  <Steps steps={claimInfo.mechanical.steps} />
+                  <NoteBox title={claimInfo.mechanical.noteTitle} notes={claimInfo.mechanical.notes} />
                 </Tabs.Content>
+
+                {(["credit", "gap"] as const).map((key) => {
+                  const content = claimInfo[key];
+                  return (
+                    <Tabs.Content key={key} value={key} className="pt-5 outline-none">
+                      <p>{content.intro}</p>
+                      <Steps steps={content.steps} />
+                      <FinanceReturnCards />
+                      <NoteBox title={content.noteTitle} notes={content.notes} />
+                    </Tabs.Content>
+                  );
+                })}
               </Tabs.Root>
             </>
           )}
@@ -211,60 +257,6 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
                 <h3 className="text-base font-bold">{claimInfo.glass.dealerNote.title}</h3>
                 <p className="mt-1">{claimInfo.glass.dealerNote.body}</p>
               </div>
-            </>
-          )}
-
-          {step === "mechanical" && (
-            <>
-              <Dialog.Description className="sr-only">{other.mechanical.title}</Dialog.Description>
-              <Steps steps={other.mechanical.steps} />
-              <div className="mt-5 rounded-card bg-light-grey p-4 text-sm">
-                <h3 className="text-base font-bold">{other.mechanical.noteTitle}</h3>
-                <ul className="mt-1 list-outside list-disc space-y-1 pl-5">
-                  {other.mechanical.notes.map((note) => (
-                    <li key={note}>{note}</li>
-                  ))}
-                </ul>
-              </div>
-              <CallCard className="mt-5" />
-            </>
-          )}
-
-          {step === "finance" && (
-            <>
-              <Dialog.Description className="mt-3">{other.finance.lodge}</Dialog.Description>
-              <CallCard className="mt-4" />
-              <h3 className="mt-6 text-base font-bold md:text-base">{other.finance.returnTitle}</h3>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <a
-                  href={`mailto:${other.finance.email.address}`}
-                  className="block rounded-card border border-lighter-grey p-4 no-underline hover:border-primary hover:opacity-100"
-                >
-                  <span className="flex items-center gap-2 font-bold text-primary-dark">
-                    <Mail className="size-4" aria-hidden="true" />
-                    {other.finance.email.label}
-                  </span>
-                  <span className="mt-1 block text-sm">
-                    {/* Breaks after the @ on narrow cards, rather than mid-word. */}
-                    {other.finance.email.address.split("@")[0]}
-                    <wbr />@{other.finance.email.address.split("@")[1]}
-                  </span>
-                </a>
-                <div className="rounded-card border border-lighter-grey p-4">
-                  <span className="flex items-center gap-2 font-bold text-primary-dark">
-                    <MapPin className="size-4" aria-hidden="true" />
-                    {other.finance.post.label}
-                  </span>
-                  <address className="mt-1 text-sm not-italic">
-                    {other.finance.post.lines.map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </address>
-                </div>
-              </div>
-              <p className="mt-4 text-sm text-dark-grey/80">{other.finance.note}</p>
             </>
           )}
 

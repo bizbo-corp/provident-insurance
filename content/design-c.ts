@@ -40,62 +40,113 @@ export const claimInfo = {
     buttonLabel: "Windscreen or glass only",
     title: "Glass claims made super easy",
     intro: "Chipped or cracked windscreen? There's no form to fill in.",
-    /** Each step is a list of parts: plain text, bold text, or a link that opens in a new tab. */
+    /** Each step is a list of parts: plain text, bold text, or a link. */
     steps: [
       [
-        { text: "Take your car to your preferred glass repairer, such as " },
+        { text: "Take your vehicle to our partners, " },
         { text: "Smith & Smith", href: "https://www.smithandsmith.co.nz" },
         { text: " or " },
         { text: "Novus Glass", href: "https://www.novus.co.nz" },
+        { text: ", or your dealership if it is " },
+        { text: "10 years old or less", strong: true },
         { text: "." },
       ],
       [
         { text: "Ask them to email " },
-        { text: "provident@nzcs.org", strong: true },
-        { text: " with your registration number and the repair cost." },
+        { text: "provident@nzcs.org", href: "mailto:provident@nzcs.org", strong: true },
+        { text: " with your registration number and the cost." },
       ],
       [{ text: "That's it. We'll take care of the rest." }],
     ] as GlassStepPart[][],
     dealerNote: {
-      title: "Car less than 3 years old?",
-      body: "We recommend the original dealer, so genuine manufacturer (OEM) glass is fitted if the windscreen needs replacing.",
+      title: "Vehicle 10 years old or less?",
+      body: "Take it to your dealership, where genuine manufacturer (OEM) glass may be approved in accordance with your policy.",
     },
   },
   backLabel: "Back",
   closeLabel: "Close",
-  /** Tabs, as in the quote pop-up: car claims go to NZ Claims Services, the rest to Provident Claims. */
-  carTab: "Car insurance",
-  otherTab: "Other insurance",
-  /**
-   * Mechanical breakdown, CreditCare and GAP claims, from the live Claims page
-   * (providentinsurance.co.nz/claims), shortened. The lodging line is kept word for word.
-   */
-  other: {
-    intro: "Mechanical Breakdown, CreditCare and GAP claims are handled by Provident Claims, starting with a call.",
-    callTitle: "Provident Claims",
-    mechanical: {
-      buttonLabel: "Mechanical breakdown",
-      title: "Mechanical breakdown claims",
-      steps: [
-        [{ text: "Call Provident Claims on " }, { text: PHONE, strong: true }, { text: " with the details. We'll give you your nearest Authorised Repair Facility." }],
-        [{ text: "Get your car there. If it isn't safe to drive, we'll talk through how to get it towed." }],
-        [{ text: "Tell the repairer you have a Provident Mechanical Breakdown Insurance policy. They'll contact us to agree the repair before starting." }],
-      ] as GlassStepPart[][],
-      noteTitle: "Before any work starts",
-      notes: [
-        "Repairs aren't covered unless we've authorised them first.",
-        "If the fault isn't clear, only you can authorise the repairer to take parts apart to find it.",
-        "We may ask for copies of your service invoices.",
+  tabs: {
+    car: { label: "Car Insurance" },
+    mechanical: { label: "Mechanical Breakdown Insurance" },
+    credit: { label: "Credit Insurance" },
+    gap: { label: "Guaranteed Asset Protection" },
+  },
+  mechanical: {
+    intro: "Engine or component failure, repaired through an Authorised Repairer.",
+    email: "claims@providentinsurance.co.nz",
+    steps: [
+      [
+        { text: "Call " },
+        { text: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}`, strong: true },
+        { text: " or email " },
+        { text: "claims@providentinsurance.co.nz", href: "mailto:claims@providentinsurance.co.nz", strong: true },
+        { text: "." },
       ],
-    },
-    finance: {
-      buttonLabel: "CreditCare or GAP",
-      title: "CreditCare and GAP claims",
-      lodge: "Contact Provident Claims on 0800 676 864, to lodge a claim and request a Claim Form.",
-      returnTitle: "Return your completed form within 14 days",
-      email: { label: "Email it", address: "finclaims@providentinsurance.co.nz" },
-      post: { label: "Post it", lines: ["Provident Insurance Corporation Limited", "PO Box 33 743", "Takapuna 0740, Auckland"] },
-      note: "We may ask for your OK to get information from others, such as your finance company or employer. GAP Special Benefits are paid back against your invoices.",
-    },
+      [
+        { text: "Get your vehicle to the " },
+        { text: "Authorised Repairer", strong: true },
+        { text: " (towed if unsafe to drive)." },
+      ],
+      [
+        { text: "Tell them you have a " },
+        { text: "Provident Mechanical Breakdown", strong: true },
+        { text: " policy." },
+      ],
+    ] as GlassStepPart[][],
+    noteTitle: "Important",
+    notes: [
+      "Repairs must be authorised by us before work starts.",
+      "Please keep your service invoices. Repairs are covered only with our authorisation.",
+    ],
+  },
+  credit: {
+    intro: "Covers your loan repayments if you're unable to meet them due to an insured event.",
+    steps: [
+      [
+        { text: "Call " },
+        { text: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}`, strong: true },
+        { text: " or email " },
+        { text: "finclaims@providentinsurance.co.nz", href: "mailto:finclaims@providentinsurance.co.nz", strong: true },
+        { text: " to request a " },
+        { text: "Claim Form", strong: true },
+        { text: "." },
+      ],
+      [
+        { text: "Return it within " },
+        { text: "14 days", strong: true },
+        { text: " via email or post below." },
+      ],
+    ] as GlassStepPart[][],
+    noteTitle: "Note",
+    notes: ["We may ask for extra info (e.g. from your employer or doctor). Your authorisation may be needed."],
+  },
+  gap: {
+    intro: "Covers the shortfall between your payout and what's still owing on your loan.",
+    steps: [
+      [
+        { text: "Call " },
+        { text: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}`, strong: true },
+        { text: " or email " },
+        { text: "finclaims@providentinsurance.co.nz", href: "mailto:finclaims@providentinsurance.co.nz", strong: true },
+        { text: " to request a " },
+        { text: "Claim Form", strong: true },
+        { text: "." },
+      ],
+      [
+        { text: "Return it within " },
+        { text: "14 days", strong: true },
+        { text: " via email or post below." },
+      ],
+    ] as GlassStepPart[][],
+    noteTitle: "Note",
+    notes: [
+      "We may ask for extra info (e.g. from other insurers). Your authorisation may be needed.",
+      "Special Benefits Cover reimburses actual expenses only, with invoices.",
+    ],
+  },
+  financeReturn: {
+    title: "Return your completed form within 14 days",
+    email: { label: "Email", address: "finclaims@providentinsurance.co.nz" },
+    post: { label: "Post", lines: ["Provident Insurance Corporation Limited", "PO Box 33743", "Takapuna 0740, Auckland"] },
   },
 };
