@@ -8,7 +8,7 @@ import { PromoBanner } from "@/components/sections/promo-banner";
 import { QuoteDialogButton } from "@/components/sections/quote-dialog";
 import type { DesignProps } from "@/components/designs/types";
 import { designCHeroCta } from "@/content/design-c";
-import { homeHeroCta } from "@/content/design-h";
+import { homeHeroCopy, homeHeroCta } from "@/content/design-h";
 import { homeFaqs } from "@/content/faqs";
 import { googleRating } from "@/content/google-reviews";
 import { homeHero, homeProducts } from "@/content/home";
@@ -19,7 +19,7 @@ export function HomeDesignH({ reviews }: DesignProps) {
   return (
     <>
       <Hero
-        hero={{ ...homeHero, ctaLabel: designCHeroCta }}
+        hero={{ ...homeHero, ...homeHeroCopy, ctaLabel: designCHeroCta }}
         reviews={reviews}
         rating={googleRating}
         reviewsFrom="home"

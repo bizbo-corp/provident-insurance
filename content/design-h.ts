@@ -61,6 +61,12 @@ export const regoStageTitles = {
 /** The home page hero's button, in every version but Before (live says "Get a car insurance quote"). */
 export const homeHeroCta = "Get a Car Insurance quote";
 
+/** Design H's home hero headline and subheading. New copy; Before keeps live's wording. */
+export const homeHeroCopy = {
+  title: "Car insurance, driven by care.",
+  subtitle: "Fair pricing, no-surprises claims and local support.",
+};
+
 export const quoteDialog = {
   title: "Get a quote",
   buttonLabel: "Get a quote",
@@ -80,8 +86,8 @@ export const quoteDialog = {
 export const carHeroCopy = {
   /** The page's h1, as a small eyebrow above the headline. */
   eyebrow: "Car insurance",
-  title: "250,000+ Kiwi drivers helped, and counting",
-  subtitle: "We're 100% New Zealand owned, with a friendly local team who'll help you from your quote to your claim.",
+  title: "We’ve helped 250,000+ Kiwi drivers feel sorted",
+  subtitle: "100% NZ owned, with a friendly local team who'll help you from quote to claim.",
 };
 
 /**
