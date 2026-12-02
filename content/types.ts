@@ -42,6 +42,8 @@ export type Hero = {
   skyline?: number;
   /** Shown as a small h1 above the headline, which then becomes a paragraph. */
   eyebrow?: string;
+  /** Headline options for review: clicking the headline cycles through them and loops. The first is the default. */
+  titles?: string[];
 };
 
 export type Promo = {

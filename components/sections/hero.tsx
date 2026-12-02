@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroRatingCard, HeroReviewCard } from "@/components/sections/hero-review-card";
@@ -58,6 +59,12 @@ export function Hero({
   /** Lets the switch's review card control (Size, Quote box) set the card, pinned to the foot of the hero. */
   reviewsFrom?: DesignPage;
 }) {
+  // Review aid: clicking the headline cycles through `hero.titles`, looping back to the first.
+  const [titleIndex, setTitleIndex] = useState(0);
+  const titles = hero.titles?.length ? hero.titles : null;
+  const title = titles ? titles[titleIndex % titles.length] : hero.title;
+  const cycleTitle = titles ? () => setTitleIndex((i) => (i + 1) % titles.length) : undefined;
+  const headlineClass = cn("text-2xl font-bold text-white md:text-5xl", titles && "cursor-pointer select-none");
   const socialProof = useFeature("social-proof");
   const options = useTestimonialOptions(reviewsFrom ?? null);
   if (reviewsFrom) {
@@ -98,10 +105,10 @@ export function Hero({
             {hero.eyebrow ? (
               <>
                 <h1 className="mb-2 text-sm font-bold tracking-widest text-white/85 uppercase">{hero.eyebrow}</h1>
-                <p className="text-2xl font-bold text-white md:text-5xl">{hero.title}</p>
+                <p className={headlineClass} onClick={cycleTitle}>{title}</p>
               </>
             ) : (
-              <h1 className="text-2xl font-bold text-white md:text-5xl">{hero.title}</h1>
+              <h1 className={headlineClass} onClick={cycleTitle}>{title}</h1>
             )}
             <div className="mt-4 whitespace-pre-wrap text-white">{hero.subtitle}</div>
             <div className="mt-8">
