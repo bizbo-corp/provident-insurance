@@ -32,13 +32,10 @@ function Dropdown({
   label,
   items = [],
   groups,
-  neutral = false,
 }: {
   label: string;
   items?: MenuItem[];
   groups?: { title: string; items: MenuItem[] }[];
-  /** Charcoal item headings instead of red (Our Insurance). */
-  neutral?: boolean;
 }) {
   const link = (item: MenuItem) => (
     <li key={item.label}>
@@ -47,7 +44,7 @@ function Dropdown({
         {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100"
       >
-        <span className={cn("block font-bold", neutral ? "text-dark-grey" : "text-primary-dark")}>{item.label}</span>
+        <span className="block font-bold text-dark-grey">{item.label}</span>
         <span className="mt-0.5 block text-sm text-dark-grey">{item.description}</span>
       </a>
     </li>
@@ -120,7 +117,7 @@ function ClaimsMenu({ className }: { className?: string }) {
               href={navH.claimsMenu.info.href}
               className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100"
             >
-              <span className="block font-bold text-primary-dark">{navH.claimsMenu.info.label}</span>
+              <span className="block font-bold text-dark-grey">{navH.claimsMenu.info.label}</span>
               <span className="mt-0.5 block text-sm text-dark-grey">{navH.claimsMenu.info.description}</span>
             </a>
           </li>
@@ -279,7 +276,7 @@ export function SiteHeaderH() {
           <ul className="ml-auto hidden items-center gap-6 whitespace-nowrap xl:flex 2xl:gap-8">
             {/* Our Insurance leads with car insurance, then the other products. Claims is the Claims button on the
                 right. About holds the company and trust pages, followed by For dealers, then Help before the phone number. */}
-            <Dropdown label={navH.insurance.label} items={navH.insurance.items} neutral />
+            <Dropdown label={navH.insurance.label} items={navH.insurance.items} />
             <Dropdown label={navH.about.label} groups={navH.about.groups} />
             <Dropdown label={navH.dealers.label} items={navH.dealers.items} />
             <Dropdown label={navH.help.label} items={navH.help.items} />

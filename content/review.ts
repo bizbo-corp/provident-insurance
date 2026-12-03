@@ -328,6 +328,16 @@ export const extraInitiatives: Initiative[] = [
       "If the plate matches more than one car, the pop-up lists them to pick from. If it matches none, it says so and offers **Enter make and model**.",
       "**Enter make and model** under the plate opens the same pop-up on the car's details, keeping the red panel simple.",
       "The quote form opens with the car already confirmed, as a one-line summary.",
+      {
+        text: "A new headline and subheading in the red panel. Currently the panel reads 'Car insurance for Kiwi drivers'. **Car insurance** becomes a small label above the headline.",
+        sub: [
+          "Headline: **Helping 250,000+ Kiwi Drivers Get Sorted**.",
+          "Alternative still under review: **250,000+ Kiwi drivers helped, and counting**. Ship the first unless told otherwise.",
+          "Subheading: **100% NZ owned, with a friendly local team who'll help you from quote to claim.**",
+          "In the review build, clicking the headline swaps between the two options. That is a review aid only: don't build it for production.",
+        ],
+      },
+      "The **Get my quote** button is plain text, with no arrow, so the plate and the words carry it. **Confirm and proceed** in the pop-up keeps its arrow.",
     ],
     benefits: [
       "Typing a plate feels like a small step rather than a form, which lowers the barrier to starting a quote.",
@@ -342,7 +352,11 @@ export const extraInitiatives: Initiative[] = [
         path: "/products/car-insurance",
         summary: "The red panel, and the pop-up that confirms the car.",
         shots: [
-          { id: "rego-hero", caption: "Hero, first screen" },
+          {
+            id: "rego-hero",
+            caption: "Hero, first screen",
+            note: "New headline: 'Helping 250,000+ Kiwi Drivers Get Sorted', with 'Car insurance' as a small label above it. Currently the headline is 'Car insurance for Kiwi drivers'. The Get my quote button has no arrow.",
+          },
           {
             id: "rego-modal",
             caption: "Confirming the car",
@@ -379,12 +393,22 @@ export const extraInitiatives: Initiative[] = [
     change: [
       "**Our Insurance** comes first, with **Car insurance** at the top and every other product below it.",
       "A primary **Get a quote** button is always in the header.",
+      {
+        text: "**Get a quote** opens a **Get a quote** pop-up rather than going straight to the quote form. The home page hero button opens the same pop-up.",
+        sub: [
+          "Two tabs: **Car insurance**, selected when it opens, and **Other insurance**.",
+          "**Car insurance** holds the rego finder from Extra 06: the number plate, **Search**, and **Enter make and model**. Finding the car then confirms it in the pop-up and goes on to the quote form, as on the car insurance page.",
+          "**Other insurance** lists Mechanical Breakdown, CreditCare and GAP, each with its short description and **Find out more**, linking to its product page.",
+          "Build it after Extra 06, since it reuses the rego finder and its confirm step.",
+        ],
+      },
       "**Claims** is its own button, with **Make a claim** and **How claims work**.",
       "The online claim form, today buried among the FAQs on the Claims page, opens straight from the header.",
       "**Help** and **About** bring back every company page from the live menu, clearly grouped.",
       "**For dealers** holds **Dealer login**: lower in the hierarchy, still easy to find.",
       "The phone number sits in the header on wide screens.",
       "The footer lists every link from the old navigation, so nothing is lost.",
+      "In every header menu (Our Insurance, About, For dealers, Help and Claims), each item's title is bold charcoal, the brand dark grey #4a4b4c (the dark-grey token), with its description in regular weight below. Red is kept for buttons and the brand, so the menus read as calm lists.",
     ],
     benefits: [
       "A quote is one click away from every page, always in the same place.",
@@ -400,6 +424,18 @@ export const extraInitiatives: Initiative[] = [
         summary: "The header, the phone menu and the footer, shown on the home page.",
         shots: [
           { id: "nav-header", caption: "Header" },
+          {
+            id: "nav-quote",
+            caption: "Get a quote pop-up",
+            afterOnly: "Nothing equivalent today. There's no quote button in the header, and the home page button goes straight to the quote form.",
+          },
+          {
+            id: "nav-dropdown",
+            caption: "Header menus, Our Insurance open",
+            note: "Currently, Products opens a dark grey list of names. In version 2 each menu is a white panel: every item has a bold charcoal title (#4a4b4c, the dark-grey token) with a short description below. About, For dealers, Help and Claims open the same way.",
+            desktopOnly: true,
+            onlyNote: "On phones the same items sit in the menu. Switch to Desktop to compare the header menus.",
+          },
           { id: "nav-menu", caption: "Phone menu", mobileOnly: true, onlyNote: "On desktop the same groups open as menus from the header. Switch to Mobile to compare the phone menu." },
           { id: "nav-footer", caption: "Footer", tall: true },
         ],
@@ -418,12 +454,22 @@ export const extraInitiatives: Initiative[] = [
       "To claim today, people open the Claims page, which covers every type of cover on one long page. The online form and the windscreen steps sit well down it, and what to have ready isn't listed in one place.",
     solution: "Open a short claims pop-up from the header, on any page, that goes straight to the right self-service route.",
     change: [
-      "**Claims** in the header opens **Make a claim** from any page.",
-      "**Car insurance** and **Other insurance** tabs, as in the quote pop-up, separate car claims from Mechanical Breakdown, CreditCare and GAP claims.",
-      "The first screen offers three routes, in order: **Lodge your claim online**, **Windscreen or glass only**, or call.",
-      "**Lodge your claim online** lists what to have ready, then **Continue to the claim form**.",
+      "**Claims** in the header opens a **Making a claim** pop-up from any page, through **Make a claim**. On phones it sits in the menu, under Claims.",
+      {
+        text: "Four icon tabs across the top, one for each type of cover, so people pick what they're claiming on before anything else. **Car Insurance** is selected when it opens.",
+        sub: [
+          "**Car Insurance** (car icon)",
+          "**Mechanical Breakdown Insurance** (wrench icon)",
+          "**Credit Insurance** (umbrella icon)",
+          "**Guaranteed Asset Protection** (shield icon)",
+          "Each tab is a light grey card with a charcoal icon and label. The selected tab turns white, with a red border, red icon and red label.",
+        ],
+      },
+      "**Car Insurance** offers three routes, in order: **Lodge your claim online**, **Windscreen or glass only**, or call.",
+      "**Lodge your claim online** lists what to have ready, then **Continue to the claim form**, which opens the current online form in a new tab.",
       "**Windscreen or glass only** shows the three-step glass process, with no form to fill in.",
-      "**Other insurance** leads with the Provident Claims number, then the mechanical breakdown steps, or the CreditCare and GAP claim form and where to email or post it.",
+      "**Mechanical Breakdown Insurance** shows its three steps (call or email, get the car to an Authorised Repairer, mention the policy) and the note that repairs must be authorised first.",
+      "**Credit Insurance** and **Guaranteed Asset Protection** show how to request the claim form, the 14 days to return it, and where to email or post it.",
       "The phone number is on every screen for anyone who'd rather talk.",
     ],
     benefits: [
@@ -432,7 +478,7 @@ export const extraInitiatives: Initiative[] = [
       "Steering simple glass claims to self-service frees the phone line for people who need it.",
     ],
     asks: [
-      "The glass steps recommend the original dealer for cars under 3 years old, but the live Claims page says under 10 years. Which is right?",
+      "The glass steps follow the live Claims page: your dealership if the car is 10 years old or less. Please confirm that's still right.",
     ],
     pages: [
       {
@@ -446,7 +492,12 @@ export const extraInitiatives: Initiative[] = [
             id: "claims-modal",
             caption: "Make a claim",
             tall: true,
-            note: "Currently, Claims opens a long page covering every type of cover. In version 2, Make a claim opens a pop-up with the three routes.",
+            note: "Currently, Claims opens a long page covering every type of cover. In version 2, Make a claim opens a pop-up with a tab for each type of cover, and the three routes for car claims.",
+          },
+          {
+            id: "claims-mechanical",
+            caption: "Mechanical Breakdown Insurance tab",
+            afterOnly: "Today the mechanical breakdown steps are part way down the same long Claims page.",
           },
           {
             id: "claims-ready",

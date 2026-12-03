@@ -271,10 +271,7 @@ export function RegoFinder({
                     {regoFinder.searchingLabel}
                   </>
                 ) : (
-                  <>
-                    {regoFinder.onRedFindLabel}
-                    <ArrowRight className="size-5" aria-hidden="true" />
-                  </>
+                  regoFinder.onRedFindLabel
                 )}
               </Button>
             </div>
@@ -341,7 +338,7 @@ export function RegoFinder({
         /*
          * One confirmation group (common region): their rego as a plate beside the car it matched, with the
          * "not your car?" escape hatches inside the same card, so everything about this car sits together.
-         * The single primary action follows on its own, full width, bold, with an arrow like Get my quote.
+         * The single primary action follows on its own, full width, bold, with an arrow.
          */
         <div aria-live="polite">
           <div className="rounded-card bg-light-grey p-5 text-dark-grey">
@@ -478,7 +475,7 @@ function NotYours({ onSearchAgain, onManual }: { onSearchAgain: () => void; onMa
   );
 }
 
-/** The one main action once the car is known: full width, bold, with an arrow like Get my quote. */
+/** The one main action once the car is known: full width, bold, with an arrow. */
 function ConfirmButton({
   onRed,
   onClick,

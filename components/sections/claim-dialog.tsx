@@ -142,7 +142,7 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
             type="button"
             className={cn("block w-full rounded-xl px-4 py-3 text-left hover:bg-light-grey", className)}
           >
-            <span className="block font-bold text-primary-dark in-data-[menu=mobile]:text-dark-grey">
+            <span className="block font-bold text-dark-grey">
               {claimInfo.buttonLabel}
             </span>
             <span className="mt-0.5 block text-sm text-dark-grey">{claimInfo.menuDescription}</span>
