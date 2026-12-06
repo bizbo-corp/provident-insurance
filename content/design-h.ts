@@ -77,6 +77,10 @@ export const quoteDialog = {
   closeLabel: "Close",
   /** Everything except car insurance, with the live site's own blurbs. */
   otherProducts: homeProducts.slice(1),
+  /** The other three tiles: these are quoted over the phone, with a link to read more. */
+  callLabel: `Call ${PHONE} for a quote`,
+  phoneHref: `tel:${PHONE.replace(/\s/g, "")}`,
+  moreInfoLabel: "More info",
 };
 
 /**

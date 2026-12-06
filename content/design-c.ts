@@ -44,10 +44,10 @@ export const claimInfo = {
     steps: [
       [
         { text: "Take your vehicle to our partners, " },
-        { text: "Smith & Smith", href: "https://www.smithandsmith.co.nz" },
+        { text: "Smith & Smith", href: "https://www.smithandsmith.co.nz/providentinsurance" },
         { text: " or " },
-        { text: "Novus Glass", href: "https://www.novus.co.nz" },
-        { text: ", or your dealership if it is " },
+        { text: "Novus Glass", href: "https://novusbooking.co.nz/" },
+        { text: ", or you can take it to your dealership if it is " },
         { text: "10 years old or less", strong: true },
         { text: "." },
       ],

@@ -8,7 +8,8 @@ import { claimInfo, type GlassStepPart } from "@/content/design-c";
 import { cn } from "@/lib/utils";
 
 type Step = "choose" | "online" | "glass";
-type Tab = "car" | "mechanical" | "credit" | "gap";
+export type InsuranceTab = "car" | "mechanical" | "credit" | "gap";
+type Tab = InsuranceTab;
 
 const TITLES: Record<Step, string> = {
   choose: claimInfo.title,
@@ -16,12 +17,21 @@ const TITLES: Record<Step, string> = {
   glass: claimInfo.glass.title,
 };
 
-const TAB_ITEMS: { id: Tab; label: string; Icon: typeof Car }[] = [
+/** The four insurance tiles, shared with the quote modal so both pick a product the same way.
+ * Icon beside the label, two by two, so even "Mechanical Breakdown Insurance" sits on one line in a compact modal. */
+export const INSURANCE_TABS: { id: InsuranceTab; label: string; Icon: typeof Car }[] = [
   { id: "car", label: claimInfo.tabs.car.label, Icon: Car },
   { id: "mechanical", label: claimInfo.tabs.mechanical.label, Icon: Wrench },
   { id: "credit", label: claimInfo.tabs.credit.label, Icon: Umbrella },
   { id: "gap", label: claimInfo.tabs.gap.label, Icon: ShieldCheck },
 ];
+
+export const INSURANCE_TILE =
+  "group flex items-center gap-3 rounded-xl border border-lighter-grey bg-light-grey px-4 py-3 text-left text-sm leading-snug font-bold text-dark-grey transition-colors hover:border-primary/50 hover:bg-white hover:opacity-100 data-[state=active]:border-primary data-[state=active]:bg-white data-[state=active]:text-primary-dark data-[state=active]:ring-1 data-[state=active]:ring-primary";
+/** Each tile's content sits under a hairline, set apart from the tiles above. */
+export const INSURANCE_PANEL = "mt-6 border-t border-lighter-grey pt-6 outline-none";
+export const INSURANCE_TILE_GRID = "grid grid-cols-1 gap-2.5 sm:grid-cols-2";
+export const INSURANCE_TILE_ICON = "size-6 shrink-0 text-primary-dark group-data-[state=active]:text-primary";
 
 /** Numbered steps in red discs, each a line of plain, bold or linked text. */
 function Steps({ steps }: { steps: GlassStepPart[][] }) {
@@ -119,7 +129,14 @@ function FinanceReturnCards() {
  * windscreen or glass claims, and phone/third-party contact; the other three tabs
  * show their step-by-step claim instructions directly.
  */
-export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost" | "menuItem"; className?: string }) {
+export function ClaimDialog({
+  trigger = "ghost",
+  className,
+}: {
+  /** `button` is the outline pill used as the secondary action in the phone menu. */
+  trigger?: "ghost" | "menuItem" | "button";
+  className?: string;
+}) {
   const [step, setStep] = useState<Step>("choose");
   const [tab, setTab] = useState<Tab>("car");
 
@@ -148,6 +165,12 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
             <span className="mt-0.5 block text-sm text-dark-grey">{claimInfo.menuDescription}</span>
           </button>
         </Dialog.Trigger>
+      ) : trigger === "button" ? (
+        <Dialog.Trigger asChild>
+          <Button variant="outline" size="wide" className={cn("w-full font-bold", className)}>
+            {claimInfo.buttonLabel}
+          </Button>
+        </Dialog.Trigger>
       ) : (
         <Dialog.Trigger asChild>
           <Button variant="ghostWhite" size="wide" className="mt-3 sm:mt-0">
@@ -174,15 +197,15 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
             <>
               <Dialog.Description className="sr-only">{claimInfo.menuDescription}</Dialog.Description>
               <Tabs.Root value={tab} onValueChange={(value) => setTab(value as Tab)} className="mt-4">
-                <Tabs.List className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {TAB_ITEMS.map(({ id, label, Icon }) => (
+                <Tabs.List className={INSURANCE_TILE_GRID}>
+                  {INSURANCE_TABS.map(({ id, label, Icon }) => (
                     <Tabs.Trigger
                       key={id}
                       value={id}
-                      className="group flex flex-col items-center justify-start gap-2 rounded-xl border border-lighter-grey bg-light-grey px-2.5 py-3.5 text-center text-xs leading-snug font-bold text-dark-grey transition-colors hover:border-primary/50 hover:bg-white hover:opacity-100 data-[state=active]:border-primary data-[state=active]:bg-white data-[state=active]:text-primary-dark data-[state=active]:ring-1 data-[state=active]:ring-primary"
+                      className={INSURANCE_TILE}
                     >
                       <Icon
-                        className="size-7 shrink-0 text-primary-dark group-data-[state=active]:text-primary"
+                        className={INSURANCE_TILE_ICON}
                         strokeWidth={1.75}
                         aria-hidden="true"
                       />
@@ -191,7 +214,7 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
                   ))}
                 </Tabs.List>
 
-                <Tabs.Content value="car" className="pt-5 outline-none">
+                <Tabs.Content value="car" className={INSURANCE_PANEL}>
                   <div className="space-y-2">
                     {claimInfo.intro.map((line) => (
                       <p key={line}>{line}</p>
@@ -211,7 +234,7 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
                   </p>
                 </Tabs.Content>
 
-                <Tabs.Content value="mechanical" className="pt-5 outline-none">
+                <Tabs.Content value="mechanical" className={INSURANCE_PANEL}>
                   <p>{claimInfo.mechanical.intro}</p>
                   <Steps steps={claimInfo.mechanical.steps} />
                   <NoteBox title={claimInfo.mechanical.noteTitle} notes={claimInfo.mechanical.notes} />
@@ -220,7 +243,7 @@ export function ClaimDialog({ trigger = "ghost", className }: { trigger?: "ghost
                 {(["credit", "gap"] as const).map((key) => {
                   const content = claimInfo[key];
                   return (
-                    <Tabs.Content key={key} value={key} className="pt-5 outline-none">
+                    <Tabs.Content key={key} value={key} className={INSURANCE_PANEL}>
                       <p>{content.intro}</p>
                       <Steps steps={content.steps} />
                       <FinanceReturnCards />

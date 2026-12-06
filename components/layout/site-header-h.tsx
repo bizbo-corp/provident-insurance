@@ -168,26 +168,30 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           <X className="size-6" aria-hidden="true" />
         </button>
       </div>
-      {/* Our Insurance is a section, with Get a quote first as a quiet menu item (it opens the quote modal in
-          After, or goes to the quote form in Navigation, and closes the menu), then every product, car insurance first. */}
+      {/* Get a quote and Make a claim lead the menu as buttons: red for the quote, outline for the claim.
+          Get a quote opens the quote modal in After, or goes to the quote form in Navigation. Both close the menu. */}
+      <div className="mt-4 space-y-3 border-t border-lighter-grey pt-6 pb-2">
+        <div onClickCapture={onClose}>
+          {quoteModal ? (
+            <QuoteDialog>
+              <Button type="button" size="wide" className="w-full font-bold">
+                {navH.mobileQuote.label}
+              </Button>
+            </QuoteDialog>
+          ) : (
+            <Button asChild size="wide" className="w-full text-center font-bold">
+              <Link href={QUOTE_HREF}>{navH.mobileQuote.label}</Link>
+            </Button>
+          )}
+        </div>
+        <div onClickCapture={onClose}>
+          <ClaimDialog trigger="button" />
+        </div>
+      </div>
+      {/* Our Insurance lists every product, car insurance first. */}
       <div className="mt-4 border-t border-lighter-grey py-4">
         <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.insurance.label}</p>
         <ul className="mt-2 -mx-4">
-          <li onClickCapture={onClose}>
-            {quoteModal ? (
-              <QuoteDialog>
-                <button type="button" className="block w-full rounded-xl px-4 py-2 text-left hover:bg-light-grey">
-                  <span className="block font-bold">{navH.mobileQuote.label}</span>
-                  <span className="block text-sm text-dark-grey/80">{navH.mobileQuote.description}</span>
-                </button>
-              </QuoteDialog>
-            ) : (
-              <Link href={QUOTE_HREF} className="block rounded-xl px-4 py-2 no-underline hover:bg-light-grey">
-                <span className="block font-bold">{navH.mobileQuote.label}</span>
-                <span className="block text-sm text-dark-grey/80">{navH.mobileQuote.description}</span>
-              </Link>
-            )}
-          </li>
           {navH.insurance.items.map((item) => (
             <li key={item.label}>
               <a
@@ -202,13 +206,10 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           ))}
         </ul>
       </div>
-      {/* The same two choices as the header's Claims button. */}
+      {/* Make a claim sits at the top of the menu as a button; this keeps how claims work. */}
       <div className="border-t border-lighter-grey py-4">
         <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.claimsMenu.label}</p>
         <ul className="mt-2 -mx-4">
-          <li onClickCapture={onClose} data-menu="mobile">
-            <ClaimDialog trigger="menuItem" className="py-2" />
-          </li>
           <li>
             <a href={navH.claimsMenu.info.href} className="block rounded-xl px-4 py-2 no-underline" onClick={onClose}>
               <span className="block font-bold">{navH.claimsMenu.info.label}</span>
