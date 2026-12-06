@@ -8,6 +8,9 @@ import { RegoFinder, type RegoStage } from "@/components/sections/rego-finder";
 import { Button } from "@/components/ui/button";
 import { navH, quoteDialog, regoStageTitles } from "@/content/design-h";
 
+/** The rego plate input inside the modal. */
+const REGO_INPUT = 'input[id^="rego-"]';
+
 /** Blurb and page for the three products quoted by phone, from the menu's Our Insurance list. */
 const PHONE_PRODUCTS: Record<Exclude<InsuranceTab, "car">, { description: string; href: string }> = {
   mechanical: navH.insurance.items[1],
@@ -46,10 +49,18 @@ export function QuoteDialog({
         <Dialog.Content
           // Arriving with a car already found: put focus on "Confirm and proceed", the one thing to do next.
           onOpenAutoFocus={(event) => {
-            const confirm = (event.currentTarget as HTMLElement | null)?.querySelector<HTMLElement>("[data-confirm-car]");
-            if (!initialRego || !confirm) return;
+            const content = event.currentTarget as HTMLElement | null;
+            const confirm = content?.querySelector<HTMLElement>("[data-confirm-car]");
+            if (initialRego && confirm) {
+              event.preventDefault();
+              confirm.focus();
+              return;
+            }
+            // Otherwise start on the rego plate, so people can type straight away.
+            const plate = content?.querySelector<HTMLInputElement>(REGO_INPUT);
+            if (!plate) return;
             event.preventDefault();
-            confirm.focus();
+            plate.focus();
           }}
           className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
           {handedOver ? (
@@ -75,7 +86,15 @@ export function QuoteDialog({
             <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{quoteDialog.title}</Dialog.Title>
             <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>
 
-            <Tabs.Root defaultValue="car" className="mt-4">
+            <Tabs.Root
+              defaultValue="car"
+              className="mt-4"
+              // Back on Car Insurance, the plate takes focus again, once its panel has rendered.
+              onValueChange={(value) => {
+                if (value !== "car") return;
+                window.setTimeout(() => document.querySelector<HTMLInputElement>(`[role=dialog] ${REGO_INPUT}`)?.focus());
+              }}
+            >
               <Tabs.List className={INSURANCE_TILE_GRID}>
                 {INSURANCE_TABS.map(({ id, label, Icon }) => (
                   <Tabs.Trigger key={id} value={id} className={INSURANCE_TILE}>
