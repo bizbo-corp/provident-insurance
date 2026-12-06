@@ -342,7 +342,8 @@ export function RegoFinder({
          */
         <div aria-live="polite">
           <div className="rounded-card bg-light-grey p-5 text-dark-grey">
-            <div className="flex items-center gap-4">
+            {/* On phones the plate sits above the car, so the model name has the full width. */}
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <SmallPlate rego={rego} />
               <div className="min-w-0">
                 <p className="text-lg leading-tight font-bold">{regoFinder.sampleVehicle.title}</p>

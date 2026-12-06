@@ -7,6 +7,7 @@ import { INSURANCE_PANEL, INSURANCE_TABS, INSURANCE_TILE, INSURANCE_TILE_GRID, I
 import { RegoFinder, type RegoStage } from "@/components/sections/rego-finder";
 import { Button } from "@/components/ui/button";
 import { navH, quoteDialog, regoStageTitles } from "@/content/design-h";
+import { cn } from "@/lib/utils";
 
 /** The rego plate input inside the modal. */
 const REGO_INPUT = 'input[id^="rego-"]';
@@ -62,7 +63,11 @@ export function QuoteDialog({
             event.preventDefault();
             plate.focus();
           }}
-          className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
+          // The tiles need the full width; a single step from the red card sits in a narrower modal. Either way the content fills it.
+          className={cn(
+            "fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8",
+            handedOver ? "max-w-xl" : "max-w-2xl",
+          )}>
           {handedOver ? (
             // From the car page's red card, with a rego searched or make and model chosen: no tabs, and a title
             // for each stage, such as "Is this your car?" or "Which one is your car?".
@@ -73,6 +78,7 @@ export function QuoteDialog({
               <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>
               <div className="mt-5">
                 <RegoFinder
+                  className="max-w-none"
                   key={initialRego ?? "manual"}
                   initialRego={initialRego}
                   initialManual={initialManual}
