@@ -1,29 +1,21 @@
 "use client";
 
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { useState } from "react";
 import { Dialog, Tabs } from "radix-ui";
-import { INSURANCE_PANEL, INSURANCE_TABS, INSURANCE_TILE, INSURANCE_TILE_GRID, INSURANCE_TILE_ICON, type InsuranceTab } from "@/components/sections/claim-dialog";
 import { RegoFinder, type RegoStage } from "@/components/sections/rego-finder";
 import { Button } from "@/components/ui/button";
-import { navH, quoteDialog, regoStageTitles } from "@/content/design-h";
+import { quoteDialog, regoStageTitles } from "@/content/design-h";
 import { cn } from "@/lib/utils";
 
 /** The rego plate input inside the modal. */
 const REGO_INPUT = 'input[id^="rego-"]';
 
-/** Blurb and page for the three products quoted by phone, from the menu's Our Insurance list. */
-const PHONE_PRODUCTS: Record<Exclude<InsuranceTab, "car">, { description: string; href: string }> = {
-  mechanical: navH.insurance.items[1],
-  credit: navH.insurance.items[2],
-  gap: navH.insurance.items[3],
-};
 
 /**
  * Design H: "Get a quote" opens this instead of going straight to the quote form.
- * The same four tiles as the claims modal pick the product. Car insurance, the usual
- * pick, opens first with the rego finder; the other three are quoted by phone, with a
- * link to read more. `children` is the trigger button.
+ * Car insurance, the usual pick, opens first with the rego finder. "More insurance"
+ * lists the other products. `children` is the trigger button.
  */
 export function QuoteDialog({
   children,
@@ -63,10 +55,10 @@ export function QuoteDialog({
             event.preventDefault();
             plate.focus();
           }}
-          // The tiles need the full width; a single step from the red card sits in a narrower modal. Either way the content fills it.
+          // Sized for one column of content, which fills it.
           className={cn(
             "fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8",
-            handedOver ? "max-w-xl" : "max-w-2xl",
+            "max-w-xl",
           )}>
           {handedOver ? (
             // From the car page's red card, with a rego searched or make and model chosen: no tabs, and a title
@@ -92,44 +84,54 @@ export function QuoteDialog({
             <Dialog.Title className="pr-8 text-2xl font-bold text-primary-dark">{quoteDialog.title}</Dialog.Title>
             <Dialog.Description className="sr-only">{quoteDialog.carTab}</Dialog.Description>
 
-            <Tabs.Root
+<Tabs.Root
               defaultValue="car"
               className="mt-4"
-              // Back on Car Insurance, the plate takes focus again, once its panel has rendered.
+              // Back on Car insurance, the plate takes focus again, once its panel has rendered.
               onValueChange={(value) => {
                 if (value !== "car") return;
                 window.setTimeout(() => document.querySelector<HTMLInputElement>(`[role=dialog] ${REGO_INPUT}`)?.focus());
               }}
             >
-              <Tabs.List className={INSURANCE_TILE_GRID}>
-                {INSURANCE_TABS.map(({ id, label, Icon }) => (
-                  <Tabs.Trigger key={id} value={id} className={INSURANCE_TILE}>
-                    <Icon className={INSURANCE_TILE_ICON} strokeWidth={1.75} aria-hidden="true" />
-                    <span>{label}</span>
+              <Tabs.List className="flex gap-6 border-b border-lighter-grey">
+                {[
+                  ["car", quoteDialog.carTab],
+                  ["other", quoteDialog.otherTab],
+                ].map(([value, label]) => (
+                  <Tabs.Trigger
+                    key={value}
+                    value={value}
+                    className="-mb-px border-b-[3px] border-transparent pb-2 font-bold text-dark-grey/60 hover:text-dark-grey data-[state=active]:border-primary data-[state=active]:text-dark-grey"
+                  >
+                    {label}
                   </Tabs.Trigger>
                 ))}
               </Tabs.List>
 
-              <Tabs.Content value="car" className={INSURANCE_PANEL}>
-                {/* Full width, so the plate and Search line up with the two columns of tiles above. */}
+              <Tabs.Content value="car" className="pt-6 outline-none">
                 <RegoFinder className="max-w-none" />
               </Tabs.Content>
 
-              {(Object.keys(PHONE_PRODUCTS) as (keyof typeof PHONE_PRODUCTS)[]).map((id) => (
-                <Tabs.Content key={id} value={id} className={INSURANCE_PANEL}>
-                  <p>{PHONE_PRODUCTS[id].description}</p>
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    <Button asChild size="wide" className="px-5 text-center font-bold whitespace-nowrap">
-                      <a href={quoteDialog.phoneHref}>
-                        {quoteDialog.callLabel}
+              <Tabs.Content value="other" className="pt-6 outline-none">
+                <p>{quoteDialog.otherIntro}</p>
+                <ul className="mt-4 space-y-3">
+                  {quoteDialog.otherProducts.map((product) => (
+                    <li key={product.href}>
+                      <a
+                        href={product.href}
+                        className="group block rounded-card border border-lighter-grey p-4 no-underline hover:border-primary hover:opacity-100"
+                      >
+                        <span className="block font-bold text-primary-dark">{product.title}</span>
+                        <span className="mt-1 line-clamp-2 text-sm">{product.body}</span>
+                        <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary">
+                          {quoteDialog.moreLabel}
+                          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </span>
                       </a>
-                    </Button>
-                    <Button asChild variant="outline" size="wide" className="text-center font-bold">
-                      <a href={PHONE_PRODUCTS[id].href}>{quoteDialog.moreInfoLabel}</a>
-                    </Button>
-                  </div>
-                </Tabs.Content>
-              ))}
+                    </li>
+                  ))}
+                </ul>
+              </Tabs.Content>
             </Tabs.Root>
             </>
           )}

@@ -71,16 +71,12 @@ export const quoteDialog = {
   title: "Get a quote",
   buttonLabel: "Get a quote",
   carTab: "Car insurance",
-  otherTab: "Other insurance",
+  otherTab: "More insurance",
   otherIntro: "Looking to protect something else? Find out more about our other cover.",
   moreLabel: "Find out more",
   closeLabel: "Close",
   /** Everything except car insurance, with the live site's own blurbs. */
   otherProducts: homeProducts.slice(1),
-  /** The other three tiles: these are quoted over the phone, with a link to read more. */
-  callLabel: `Call ${PHONE} for a quote`,
-  phoneHref: `tel:${PHONE.replace(/\s/g, "")}`,
-  moreInfoLabel: "More info",
 };
 
 /**
