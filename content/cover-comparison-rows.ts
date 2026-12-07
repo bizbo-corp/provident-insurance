@@ -82,14 +82,15 @@ export const coverComparisonRows: CoverComparisonRow[] = [
     "info": "If an uninsured driver damages your car, you’re still covered. We’ll take care of repairs or provide a payout so you can replace it.",
     "cells": [
       {
+        "included": true
+      },
+      {
         "included": true,
         "note": "Up to $5,000"
       },
       {
-        "included": false
-      },
-      {
-        "included": false
+        "included": true,
+        "note": "Up to $5,000"
       }
     ]
   },

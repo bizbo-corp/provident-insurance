@@ -47,7 +47,8 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
               </div>
               <span
                 className={cn(
-                  "mt-2 block text-xs leading-tight sm:text-sm",
+                  // A little room after each label, so a stage is never only as wide as its words.
+                  "mt-2 block text-xs leading-tight sm:pr-5 sm:text-sm",
                   current ? "font-bold text-quote-ink" : "text-quote-muted"
                 )}
               >

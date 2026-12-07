@@ -187,6 +187,9 @@ export const navH = {
 };
 
 /** The footer: every link the live header had, plus the new navigation's own. */
+/** The live About menu's Training & Support page, shown under Partners in design H. */
+const TRAINING = aboutLinks.find((item) => item.label === "Training & Support")!;
+
 export const footerH = {
   phone: PHONE,
   phoneHref: `tel:${PHONE.replace(/\s/g, "")}`,
@@ -206,12 +209,14 @@ export const footerH = {
       title: "Help",
       links: [{ label: "FAQs", href: "/products/car-insurance#faqs" }, ...helpLinks],
     },
-    { title: "About", links: aboutLinks },
+    // Training & Support is dealer training, so it sits under Partners rather than About.
+    { title: "About", links: aboutLinks.filter((item) => item.label !== TRAINING.label) },
     {
       title: "Partners",
       links: [
         { label: "For dealers and partners", href: siteHref("/partners") },
         { label: "Dealer login", href: DEALER_LOGIN_URL },
+        TRAINING,
       ],
     },
   ],

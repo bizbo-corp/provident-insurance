@@ -18,7 +18,8 @@ const TITLES: Record<Step, string> = {
 };
 
 /** The four insurance tiles, shared with the quote modal so both pick a product the same way.
- * Icon beside the label, two by two, so even "Mechanical Breakdown Insurance" sits on one line in a compact modal. */
+ * Four squares in a row, icon above label, two by two on phones. The modal is wide enough
+ * that no label runs past two lines on a laptop or larger. */
 export const INSURANCE_TABS: { id: InsuranceTab; label: string; Icon: typeof Car }[] = [
   { id: "car", label: claimInfo.tabs.car.label, Icon: Car },
   { id: "mechanical", label: claimInfo.tabs.mechanical.label, Icon: Wrench },
@@ -27,11 +28,11 @@ export const INSURANCE_TABS: { id: InsuranceTab; label: string; Icon: typeof Car
 ];
 
 export const INSURANCE_TILE =
-  "group flex items-center gap-3 rounded-xl border border-lighter-grey bg-light-grey px-4 py-3 text-left text-sm leading-snug font-bold text-dark-grey transition-colors hover:border-primary/50 hover:bg-white hover:opacity-100 data-[state=active]:border-primary data-[state=active]:bg-white data-[state=active]:text-primary-dark data-[state=active]:ring-1 data-[state=active]:ring-primary";
+  "group flex flex-col items-center justify-start gap-2 rounded-xl border border-lighter-grey bg-light-grey px-2.5 py-3.5 text-center text-base leading-snug font-bold text-dark-grey transition-colors hover:border-primary/50 hover:bg-white hover:opacity-100 data-[state=active]:border-primary data-[state=active]:bg-white data-[state=active]:text-primary-dark data-[state=active]:ring-1 data-[state=active]:ring-primary";
 /** Each tile's content sits under a hairline, set apart from the tiles above. */
 export const INSURANCE_PANEL = "mt-6 border-t border-lighter-grey pt-6 outline-none";
-export const INSURANCE_TILE_GRID = "grid grid-cols-1 gap-2.5 sm:grid-cols-2";
-export const INSURANCE_TILE_ICON = "size-6 shrink-0 text-primary-dark group-data-[state=active]:text-primary";
+export const INSURANCE_TILE_GRID = "grid grid-cols-2 gap-2.5 sm:grid-cols-4";
+export const INSURANCE_TILE_ICON = "size-7 shrink-0 text-primary-dark group-data-[state=active]:text-primary";
 
 /** Numbered steps in red discs, each a line of plain, bold or linked text. */
 function Steps({ steps }: { steps: GlassStepPart[][] }) {
@@ -180,7 +181,7 @@ export function ClaimDialog({
       )}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-sm" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-100 max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">
           {step !== "choose" && (
             <button
               type="button"

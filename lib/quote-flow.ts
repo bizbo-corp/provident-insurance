@@ -4,17 +4,18 @@
  */
 /**
  * The "after" progress. Up to the price, it shows the stages that get you there: Car, Driver
- * and Cover. Disclosure and Payment join once the quote is complete, a checkpoint of its own,
+ * and Price & Cover. Disclosure and Payment join once the quote is complete, a checkpoint of its own,
  * as the steps that follow only once someone is happy with their price (`afterQuote`).
  * `questions` drives how each stage fills. `weight` sets its width: the questions people
- * actually answer there. Cover's choices start filled in (only the level is a real decision),
+ * actually answer there. Price & Cover's choices start filled in (only the level is a real decision),
  * so it stays short, with a little room past its label. Disclosure and Payment aren't rebuilt yet; their weights
  * are estimates from the live journey.
  */
 export const QUOTE_GROUPS = [
   { label: "Car", questions: 8, weight: 8, afterQuote: false },
   { label: "Driver", questions: 7, weight: 7, afterQuote: false },
-  { label: "Cover", questions: 4, weight: 2, afterQuote: false },
+  // The non-breaking space keeps "& Cover" together, so on phones the label wraps to two lines, not three.
+  { label: "Price &\u00a0Cover", questions: 4, weight: 2, afterQuote: false },
   { label: "Disclosure", questions: 3, weight: 3, afterQuote: true },
   { label: "Payment", questions: 2, weight: 2, afterQuote: true },
 ] as const;
