@@ -73,9 +73,12 @@ export function Hero({
   }
   const stack = panelPosition === "stack";
   const underPanel = reviewCard === "carousel";
+  // Review cards at the foot of the hero sit in the layout, below the panel, rather than over the image.
+  // The hero fills the screen and grows taller when it needs to, so on a short window the cards can never cover the CTA.
+  const flow = stack || (!underPanel && socialProof);
   return (
     <div
-      className={cn("relative", stack && "lg:flex lg:min-h-[calc(100svh-var(--nav-height,97px))] lg:flex-col lg:justify-between")}
+      className={cn("relative", flow && "lg:flex lg:min-h-[calc(100svh-var(--nav-height,97px))] lg:flex-col lg:justify-between")}
     >
       <Image
         src={hero.image}
@@ -87,20 +90,19 @@ export function Hero({
         className={cn(
           "w-full",
           socialProof && "object-cover lg:min-h-[760px]",
-          // With the card pinned to its foot, the image ends at the fold, so the card always sits the same distance above it.
-          socialProof && !underPanel && !stack && "lg:h-[calc(100svh-var(--nav-height,97px))] lg:min-h-[560px]",
-          stack && "lg:absolute lg:inset-0 lg:size-full lg:min-h-0",
+          // Behind a hero that lays out its own height, the image just fills it.
+          flow && "lg:absolute lg:inset-0 lg:size-full lg:min-h-0",
         )}
       />
       <div
         className={cn(
           "relative w-full lg:z-20 lg:flex",
-          stack ? "lg:flex-1" : "lg:absolute lg:inset-0",
-          panelPosition === "skyline" ? "lg:bottom-auto lg:h-[calc(var(--hero-skyline)-var(--hero-skyline-gap))] lg:min-h-fit lg:items-end" : "lg:items-center",
+          flow ? "lg:flex-1" : "lg:absolute lg:inset-0",
+          panelPosition === "skyline" && !flow ? "lg:bottom-auto lg:h-[calc(var(--hero-skyline)-var(--hero-skyline-gap))] lg:min-h-fit lg:items-end" : "lg:items-center",
         )}
-        style={panelPosition === "skyline" ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%`, "--hero-skyline-gap": `${SKYLINE_GAP}%` } as React.CSSProperties) : undefined}
+        style={panelPosition === "skyline" && !flow ? ({ "--hero-skyline": `${hero.skyline ?? DEFAULT_SKYLINE}%`, "--hero-skyline-gap": `${SKYLINE_GAP}%` } as React.CSSProperties) : undefined}
       >
-        <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && "lg:pb-0", stack && "lg:py-6")}>
+        <div className={cn("mx-0 lg:container lg:mx-auto lg:p-8", panelPosition === "skyline" && !flow && "lg:pb-0", stack && "lg:py-6")}>
           <div className={cn("mb-4 w-auto rounded-br-hero bg-primary p-8 [--focus-ring:white] lg:max-w-xl", socialProof && underPanel && "lg:mb-8", panelPosition !== "centre" && "lg:mb-0", stack && "lg:max-w-[38rem] lg:p-10")}>
             {hero.eyebrow ? (
               <>
@@ -133,7 +135,7 @@ export function Hero({
           <div
             className={cn(
               "lg:z-20",
-              stack ? "relative" : "lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0",
+              flow ? "relative" : "lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0",
             )}
           >
             <div className="lg:container lg:mx-auto lg:px-8 lg:pb-16 lg:*:pointer-events-auto">
