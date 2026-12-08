@@ -133,7 +133,7 @@ export const navH = {
       { label: "Complaints", description: "How to raise a concern with us.", href: siteHref("/help-and-support/complaints") },
     ],
   },
-  /** Every About page from the live menu except Training & Support (dealer training, now under For dealers), in two groups. */
+  /** Every About page from the live menu, in two groups. */
   about: {
     label: "About",
     groups: [
@@ -153,6 +153,7 @@ export const navH = {
           { label: "Fair Conduct Programme", description: "How we make sure customers are treated fairly.", href: siteHref("/about/fair-conduct-programme") },
           { label: "Professional memberships", description: "The industry bodies we belong to.", href: siteHref("/about/professional-memberships") },
           { label: "Privacy statement", description: "How we collect, use and protect your information.", href: siteHref("/privacy-statement") },
+          { label: "Training & Support", description: "Training and support for your team.", href: siteHref("/about/training-and-support") },
         ],
       },
     ],
@@ -162,7 +163,6 @@ export const navH = {
     label: "For dealers",
     items: [
       { label: "Dealer login", description: "Sign in to the Provident dealer portal.", href: DEALER_LOGIN_URL, external: true },
-      { label: "Training & Support", description: "Training and support for your team.", href: siteHref("/about/training-and-support") },
     ],
   },
   /** Design H, phone menu: Get a quote, at the top of Our Insurance. */
