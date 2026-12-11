@@ -33,9 +33,9 @@ export const QUOTE_STEPS = [
   { slug: "details", title: "The Driver", part: "", icon: "person", group: 1, offset: 1, questions: 6, progress: 43, nextLabel: "Next: The Price" },
   { slug: "cover", title: "Quote", part: "", icon: "cart", group: 2, offset: 0, questions: 4, progress: 58, nextLabel: "" },
   // Live fills the bar to 100% at payment, even though three screens remain after the price.
-  { slug: "contact", title: "Contact Details", part: "Your details", icon: "person", group: 3, offset: 0, questions: 4, progress: 72, nextLabel: "Next: Disclosure" },
-  { slug: "disclosure", title: "Disclosure", part: "Disclosure", icon: "person", group: 3, offset: 1, questions: 3, progress: 86, nextLabel: "Next: Payment" },
-  { slug: "payment", title: "Payment", part: "Payment", icon: "cart", group: 3, offset: 2, questions: 2, progress: 100, nextLabel: "Pay and start cover" },
+  { slug: "contact", title: "Contact Details", part: "Your details", icon: "person", group: 3, offset: 0, questions: 4, progress: 72, nextLabel: "Next: Driver History" },
+  { slug: "disclosure", title: "Driver History", part: "Disclosure", icon: "history", group: 3, offset: 1, questions: 4, progress: 86, nextLabel: "Next: Checkout" },
+  { slug: "payment", title: "Checkout", part: "Payment", icon: "bag", group: 3, offset: 2, questions: 2, progress: 100, nextLabel: "Continue to payment" },
 ] as const;
 
 export type QuoteStep = (typeof QUOTE_STEPS)[number];

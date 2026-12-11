@@ -1,6 +1,6 @@
 "use client";
 
-import { Car, ShoppingCart, User } from "lucide-react";
+import { CalendarCheck, Car, ShoppingBag, ShoppingCart, User } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -9,7 +9,7 @@ import { useFeature } from "@/components/variants/variant-provider";
 import { quoteStepFromPathname } from "@/lib/quote-flow";
 import { cn } from "@/lib/utils";
 
-const STEP_ICONS = { car: Car, person: User, cart: ShoppingCart };
+const STEP_ICONS = { car: Car, person: User, cart: ShoppingCart, history: CalendarCheck, bag: ShoppingBag };
 
 /** Black header, unlabelled progress bar and step pill, as on the live quote app. */
 export function QuoteShell({ children }: { children: React.ReactNode }) {
@@ -65,7 +65,8 @@ export function QuoteShell({ children }: { children: React.ReactNode }) {
         </header>
       )}
       <main className="mx-auto w-full max-w-[784px] px-4 pb-16 sm:px-6">
-        {step.slug === "cover" && !labelledSteps && (
+        {/* Live shows this from the price onwards, through checkout. */}
+        {step.group >= 2 && !labelledSteps && (
           <div
             className={cn(
               "mt-4 flex h-[51px] items-center gap-3 rounded-lg border px-4 text-sm",

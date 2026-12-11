@@ -1,12 +1,12 @@
 "use client";
 
-import { CheckCircle2, Download } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AddOnCards } from "@/components/quote/add-on-cards";
 import { CoverTable } from "@/components/quote/cover-table";
 import { CoverTierCards } from "@/components/quote/cover-tier-cards";
 import { ExcessPicker } from "@/components/quote/excess-picker";
+import { QuoteInclusions, QuoteNumber } from "@/components/quote/quote-summary";
 import {
   HelpLink,
   QUOTE_FIELD,
@@ -21,8 +21,6 @@ import {
   additionalExcess,
   coverTiers,
   excessOptions,
-  quoteDisclaimer,
-  quoteDocuments,
   sampleQuote,
   type AddOnId,
   type CoverTierId,
@@ -59,8 +57,7 @@ export default function QuoteCoverPage() {
 
   return (
     <>
-      <p className="mt-6 font-bold">Your quote number: {sampleQuote.number}</p>
-      <p className="text-xs font-bold text-quote-muted">Valid until {sampleQuote.validUntil}</p>
+      <QuoteNumber />
 
       <QuoteSection title="Choose your level of cover">
         <CoverTierCards selected={tierId} onSelect={setTierId} />
@@ -132,26 +129,7 @@ export default function QuoteCoverPage() {
         </div>
       </QuoteSection>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-bold">Here is what you get with your {tier.name}</h2>
-        <ul className="mt-3 space-y-3 pl-3 text-sm">
-          {activeAddOns.length > 0 && (
-            <li className="flex gap-4">
-              <CheckCircle2 className="size-5 shrink-0 text-quote-success" aria-hidden="true" />
-              Optional benefits: {activeAddOns.map((addOn) => addOn.summary).join(", ")}
-            </li>
-          )}
-          {quoteDocuments.map((document) => (
-            <li key={document.label} className="flex gap-4">
-              <Download className="size-5 shrink-0 text-quote-success" aria-hidden="true" />
-              <a href={document.href} target="_blank" rel="noopener noreferrer" className="text-quote-accent">
-                {document.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4">{quoteDisclaimer}</p>
-      </section>
+      <QuoteInclusions tierName={tier.name} addOns={activeAddOns.map((addOn) => addOn.summary)} />
 
       <QuoteStepActions
         nextLabel={`Continue with ${tier.name}`}

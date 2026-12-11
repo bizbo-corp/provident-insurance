@@ -134,3 +134,31 @@ export const quoteDocuments = [
 
 export const quoteDisclaimer =
   "Excesses, cover limits, terms, conditions, and exclusions may apply. For full details please read your schedule and policy wording together as they form your insurance agreement";
+
+/**
+ * Dummy policyholder for the screens after the price, so no real person's details appear.
+ * The vehicle, value and price follow the sample quote above.
+ */
+export const sampleCheckout = {
+  driver: {
+    name: "Sam Taylor",
+    summary: "Female, Born 4 Jun 1988, NZ Full (Green) Licence, No incidents",
+  },
+  policy: [
+    "Comprehensive, 12-month policy",
+    "Toyota Highlander GSU55R GXL Wagon 7st 5dr Spts Auto 8sp 4x4 3.5i",
+    "$500.00 Excess",
+    "Covered for $33,250.00",
+    "Excludes drivers under 25 years of age",
+    "12 Sample Street, Ponsonby, Auckland, 1011",
+  ],
+  addOn: "Excess free windscreen and window claims",
+  price: { dollars: "$2,367", cents: ".64", monthly: "$236.54", fortnightly: "$104.08" },
+};
+
+/** The live driver history questions, word for word. */
+export const disclosureQuestions = [
+  "In the last 3 years have you, or any Regular driver of vehicle, had their licence suspended, revoked or cancelled, or endorsed with special restrictions/conditions?",
+  "In the last 7 years have you, or any Regular driver of the vehicle, committed a criminal offence or convicted of, or are awaiting prosecution for fraud, theft, burglary, arson, drug supply, criminal or wilful damage?",
+  "In the last 7 years have you, or any Regular driver of the vehicle, had any insurance refused, policy cancelled (apart from due to premium non-payment), renewal not offered, special conditions imposed or claim declined (not including voluntary withdrawal)?",
+];
