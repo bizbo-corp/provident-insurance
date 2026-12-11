@@ -3,9 +3,9 @@
  * app, and `progress` is how full the live (before) bar is on that step.
  */
 /**
- * The "after" progress: four top-level stages, Car, Driver, Price & Cover and Checkout, shown from
- * the first screen so the count never changes. Checkout holds the live app's last three screens
- * (contact details, disclosure and payment), so the bar no longer reads as finished at the price.
+ * The "after" progress: Car, Driver and Price & Cover, then Checkout joins on the screen after the
+ * price, so the bar never reads as finished at the price. Checkout holds the live app's last three screens
+ * (contact details, disclosure and payment).
  * `questions` drives how each stage fills. `weight` sets its width on desktop: the questions people
  * actually answer there. Price & Cover's choices start filled in (only the level is a real decision),
  * so it stays short, with a little room past its label. Checkout fills a third per part.
@@ -18,7 +18,7 @@ export const QUOTE_GROUPS = [
   { label: "Checkout", questions: 3, weight: 6 },
 ] as const;
 
-/** The stage made of parts, each its own screen, with its own small progress line. */
+/** The stage made of parts, each its own screen, shown only once the price is behind them. */
 export const CHECKOUT_GROUP = 3;
 
 /**

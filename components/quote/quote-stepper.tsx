@@ -5,8 +5,6 @@ import { CHECKOUT_GROUP, QUOTE_GROUPS, quoteGroupSteps, quoteStepHref, type Quot
 import { useAnswered } from "@/lib/quote-progress";
 import { cn } from "@/lib/utils";
 
-const TOTAL = QUOTE_GROUPS.length;
-
 /** How full each stage is, 0 to 1. Checkout fills a third per part, and within a part as it is answered. */
 function useFills(step: QuoteStep) {
   const reported = useAnswered(step.slug);
@@ -37,26 +35,18 @@ function Track({ fill }: { fill: number }) {
   );
 }
 
-/** "Part 1 of 3: Your details", only in Checkout. */
-function CheckoutPart({ step, className }: { step: QuoteStep; className?: string }) {
-  if (step.group !== CHECKOUT_GROUP) return null;
-  const parts = quoteGroupSteps(CHECKOUT_GROUP).length;
-  return (
-    <span className={cn("block text-xs leading-tight text-quote-muted", className)}>
-      Part {step.offset + 1} of {parts}: <span className="font-bold text-quote-ink">{step.part}</span>
-    </span>
-  );
-}
-
 /**
- * The "after" progress: four stages, Car, Driver, Price & Cover and Checkout, filling as each question
- * is answered. Checkout adds a small line for its three parts. Desktop labels every stage and sizes it
+ * The "after" progress: Car, Driver and Price & Cover, then Checkout joins once the price is chosen,
+ * each filling as its questions are answered. Desktop labels every stage and sizes it
  * to the effort it takes; phones show equal segments with only the current stage's name and count.
  * A completed stage can be tapped to go back to it.
  */
 export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compact?: boolean }) {
   const fills = useFills(step);
   const stage = QUOTE_GROUPS[step.group];
+  // Checkout only joins once someone has moved on from their price.
+  const groups = QUOTE_GROUPS.filter((_, index) => index !== CHECKOUT_GROUP || step.group >= CHECKOUT_GROUP);
+  const total = groups.length;
   // The compact copy is decorative (aria-hidden), so its links stay out of the tab order.
   const tabIndex = compact ? -1 : undefined;
 
@@ -77,7 +67,7 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
   return (
     <nav aria-label="Quote progress" className={compact ? undefined : "mt-3"}>
       <p className="sr-only" aria-live="polite">
-        {`Step ${step.group + 1} of ${TOTAL}, ${stage.label}`}
+        {`Step ${step.group + 1} of ${total}, ${stage.label}`}
         {step.group === CHECKOUT_GROUP &&
           `, part ${step.offset + 1} of ${quoteGroupSteps(CHECKOUT_GROUP).length}: ${step.part}`}
       </p>
@@ -87,25 +77,22 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
         <div aria-hidden="true" className="flex items-baseline justify-between gap-3 text-sm">
           <span className="font-bold text-quote-ink">{stage.label}</span>
           <span className="text-quote-muted">
-            Step {step.group + 1} of {TOTAL}
+            Step {step.group + 1} of {total}
           </span>
         </div>
         <ol className="mt-2 flex gap-1.5">
-          {QUOTE_GROUPS.map((group, index) => (
+          {groups.map((group, index) => (
             <li key={group.label} className="flex-1">
               {/* A taller hit area than the 6px bar, so a completed segment is easy to tap. */}
               {segment(index, <Track fill={fills[index]} />, "py-2 -my-2")}
             </li>
           ))}
         </ol>
-        <div aria-hidden="true">
-          <CheckoutPart step={step} className="mt-2" />
-        </div>
       </div>
 
       {/* Desktop: every stage labelled, each as wide as the effort it takes, never narrower than its label. */}
       <ol className={cn("hidden gap-2 sm:flex", !compact && "mt-4")}>
-        {QUOTE_GROUPS.map((group, index) => {
+        {groups.map((group, index) => {
           const current = index === step.group;
           return (
             <li
@@ -129,11 +116,6 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
                     {group.label}
                   </span>
                 </>
-              )}
-              {index === CHECKOUT_GROUP && (
-                <div aria-hidden="true">
-                  <CheckoutPart step={step} className="mt-1" />
-                </div>
               )}
             </li>
           );
