@@ -79,7 +79,7 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
             <li
               key={group.label}
               style={{ flexGrow: group.weight, flexBasis: 0 }}
-              className="min-w-min sm:min-w-max"
+              className="min-w-max"
               aria-current={current ? "step" : undefined}
             >
               {segment(
@@ -89,8 +89,8 @@ export function QuoteStepper({ step, compact = false }: { step: QuoteStep; compa
                   <span
                     className={cn(
                       // A little room after each label, so a stage is never only as wide as its words.
-                      // On phones a two-word label can wrap.
-                      "mt-2 block text-xs leading-tight sm:pr-5 sm:text-sm",
+                      // Labels never wrap: the wider stages give up room instead.
+                      "mt-2 block text-xs leading-tight whitespace-nowrap sm:pr-5 sm:text-sm",
                       current ? "font-bold text-quote-ink" : "text-quote-muted",
                       index < step.group && "group-hover:underline"
                     )}
