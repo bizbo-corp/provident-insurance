@@ -3,37 +3,39 @@
  * app, and `progress` is how full the live (before) bar is on that step.
  */
 /**
- * The "after" progress. Up to the price, it shows the stages that get you there: Car, Driver
- * and Price & Cover. Disclosure and Payment join once the quote is complete, a checkpoint of its own,
- * as the steps that follow only once someone is happy with their price (`afterQuote`).
- * `questions` drives how each stage fills. `weight` sets its width: the questions people
+ * The "after" progress: four top-level stages, Car, Driver, Price & Cover and Checkout, shown from
+ * the first screen so the count never changes. Checkout holds the live app's last three screens
+ * (contact details, disclosure and payment), so the bar no longer reads as finished at the price.
+ * `questions` drives how each stage fills. `weight` sets its width on desktop: the questions people
  * actually answer there. Price & Cover's choices start filled in (only the level is a real decision),
- * so it stays short, with a little room past its label. Disclosure and Payment aren't rebuilt yet; their weights
- * are estimates from the live journey.
+ * so it stays short, with a little room past its label. Checkout fills a third per part.
  */
 export const QUOTE_GROUPS = [
-  { label: "Car", questions: 8, weight: 8, afterQuote: false },
-  { label: "Driver", questions: 7, weight: 7, afterQuote: false },
-  // The non-breaking space keeps "& Cover" together, so on phones the label wraps to two lines, not three.
-  { label: "Price &\u00a0Cover", questions: 4, weight: 2, afterQuote: false },
-  { label: "Disclosure", questions: 3, weight: 3, afterQuote: true },
-  { label: "Payment", questions: 2, weight: 2, afterQuote: true },
+  { label: "Car", questions: 8, weight: 8 },
+  { label: "Driver", questions: 7, weight: 7 },
+  // The non-breaking space keeps "& Cover" together, so on phones the label stays on one line.
+  { label: "Price &\u00a0Cover", questions: 4, weight: 2 },
+  { label: "Checkout", questions: 3, weight: 6 },
 ] as const;
 
-/** The stage that holds the price: from here on, the stages after the quote show too. */
-export const QUOTE_COMPLETE_GROUP = 2;
+/** The stage made of parts, each its own screen, with its own small progress line. */
+export const CHECKOUT_GROUP = 3;
 
 /**
  * `group` is the stage (an index into QUOTE_GROUPS), `offset` the questions in that
  * stage on earlier screens, and `questions` how many this screen asks.
  * The cover choices start filled in, so that stage is complete on arrival.
+ * In Checkout, `part` names the screen in the sub-progress line.
  */
 export const QUOTE_STEPS = [
-  { slug: "car", title: "Your Car", icon: "car", group: 0, offset: 0, questions: 8, progress: 15, nextLabel: "Next: Insured Type" },
-  { slug: "insured-type", title: "Insured Type", icon: "person", group: 1, offset: 0, questions: 1, progress: 29, nextLabel: "Next: Driver Details" },
-  { slug: "details", title: "The Driver", icon: "person", group: 1, offset: 1, questions: 6, progress: 43, nextLabel: "Next: The Price" },
-  { slug: "cover", title: "Quote", icon: "cart", group: 2, offset: 0, questions: 4, progress: 58, nextLabel: "" },
-  { slug: "contact", title: "Contact Details", icon: "person", group: 3, offset: 0, questions: 0, progress: 72, nextLabel: "" },
+  { slug: "car", title: "Your Car", part: "", icon: "car", group: 0, offset: 0, questions: 8, progress: 15, nextLabel: "Next: Insured Type" },
+  { slug: "insured-type", title: "Insured Type", part: "", icon: "person", group: 1, offset: 0, questions: 1, progress: 29, nextLabel: "Next: Driver Details" },
+  { slug: "details", title: "The Driver", part: "", icon: "person", group: 1, offset: 1, questions: 6, progress: 43, nextLabel: "Next: The Price" },
+  { slug: "cover", title: "Quote", part: "", icon: "cart", group: 2, offset: 0, questions: 4, progress: 58, nextLabel: "" },
+  // Live fills the bar to 100% at payment, even though three screens remain after the price.
+  { slug: "contact", title: "Contact Details", part: "Your details", icon: "person", group: 3, offset: 0, questions: 4, progress: 72, nextLabel: "Next: Disclosure" },
+  { slug: "disclosure", title: "Disclosure", part: "Disclosure", icon: "person", group: 3, offset: 1, questions: 3, progress: 86, nextLabel: "Next: Payment" },
+  { slug: "payment", title: "Payment", part: "Payment", icon: "cart", group: 3, offset: 2, questions: 2, progress: 100, nextLabel: "Pay and start cover" },
 ] as const;
 
 export type QuoteStep = (typeof QUOTE_STEPS)[number];
@@ -62,4 +64,9 @@ export function nextQuoteStep(slug: QuoteStepSlug): QuoteStep {
 
 export function previousQuoteStep(slug: QuoteStepSlug): QuoteStep {
   return QUOTE_STEPS[stepIndex(slug) - 1];
+}
+
+/** The screens that make up a stage, in order. */
+export function quoteGroupSteps(group: number) {
+  return QUOTE_STEPS.filter((step) => step.group === group);
 }
