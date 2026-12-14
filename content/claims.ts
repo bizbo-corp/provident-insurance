@@ -195,12 +195,12 @@ export const claimsPage = {
   chooseLabel: "What are you claiming on?",
   /** The Claims menu's second item in the Claims page version, in place of How claims work. */
   menuFaqs: {
-    label: "Claims FAQs",
+    label: "Car Insurance Claims FAQs",
     description: "Who handles your claim, what you'll need, and more.",
   },
   backLabel: "Back to making a claim",
   help: {
-    title: "Claims FAQs",
+    title: "Car Insurance Claims FAQs",
     faqs: [
       {
         question: "Who will look after my claim?",

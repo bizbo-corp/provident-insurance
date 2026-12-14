@@ -20,18 +20,21 @@ import { cn } from "@/lib/utils";
  * Every word comes from content/claims.ts, the same source as the modal.
  */
 
-/** Section titles on the claims page: Making a claim (or the step's own title), then Claims FAQs. */
+/** Section titles on the claims page: Making a claim (or the step's own title), then Car Insurance Claims FAQs. */
 const SECTION_TITLE = "text-2xl font-bold text-dark-grey md:text-3xl";
 
-/** The Claims page: its title, the Making a claim section (or a step of it), then Claims FAQs. */
-function ClaimsShell({ children }: { children: React.ReactNode }) {
+/**
+ * The Claims page: its title, the Making a claim section (or a step of it), then the FAQs.
+ * The FAQs are about car insurance, so only the car pages show them.
+ */
+function ClaimsShell({ faqs = true, children }: { faqs?: boolean; children: React.ReactNode }) {
   return (
     <Container className="py-10 md:py-16">
       <h1 className="text-3xl font-bold text-primary-dark md:text-5xl">{claimsPage.title}</h1>
       <section aria-labelledby="making-a-claim" className="mt-8 md:mt-12">
         {children}
       </section>
-      <ClaimsHelp />
+      {faqs && <ClaimsHelp />}
     </Container>
   );
 }
@@ -42,7 +45,7 @@ function ClaimsShell({ children }: { children: React.ReactNode }) {
  */
 export function ClaimsLanding({ active }: { active: ClaimType }) {
   return (
-    <ClaimsShell>
+    <ClaimsShell faqs={active === "car"}>
         <h2 id="making-a-claim" className={SECTION_TITLE}>
           {claimInfo.title}
         </h2>
@@ -116,7 +119,7 @@ export function ClaimStep({ title, intro, children }: { title: string; intro: st
   );
 }
 
-/** Claims FAQs: short answers from the claim copy, then links to the fuller help on the site. Anchored at #faqs for the Claims menu. */
+/** Car Insurance Claims FAQs: short answers from the claim copy, then links to the fuller help on the site. Anchored at #faqs for the Claims menu. */
 function ClaimsHelp() {
   const { help } = claimsPage;
   return (
