@@ -1,177 +1,173 @@
-import { ArrowRight, ChevronRight, Phone } from "lucide-react";
+import { ArrowRight, ChevronLeft } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import {
   ClaimTypeDetails,
-  GlassDetails,
+  INSURANCE_PANEL,
   INSURANCE_TABS,
   INSURANCE_TILE,
   INSURANCE_TILE_GRID,
   INSURANCE_TILE_ICON,
-  OnlineChecklist,
 } from "@/components/sections/claim-parts";
-import { ClaimsNav } from "@/components/sections/claims-nav";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CLAIM_SECTIONS, claimInfo, claimsPage, type ClaimSection } from "@/content/claims";
+import { Button } from "@/components/ui/button";
+import { CLAIMS_PATH, claimInfo, claimRoutes, claimsPage, type ClaimType } from "@/content/claims";
 import { cn } from "@/lib/utils";
 
 /**
- * The claims page: what's in the "Make a claim" modal, laid out as one ordinary page with the
- * claims FAQs at the foot. Each part has an anchor (see CLAIM_SECTIONS), so a link can take a
- * customer straight to it. Every word comes from content/claims.ts, the same source as the modal.
+ * The claims pages: the "Make a claim" modal laid out as pages, one address per screen, so a link
+ * can take a customer straight to the step they need, and back and refresh keep their place.
+ * Every word comes from content/claims.ts, the same source as the modal.
  */
 
-/** Sections clear the fixed header when jumped to. */
-const SECTION = "scroll-mt-[calc(var(--nav-height,97px)+1.5rem)] border-t border-lighter-grey pt-10 first:border-t-0 first:pt-0";
-const H2 = "text-2xl font-bold text-dark-grey md:text-3xl";
-
-function ClaimSectionBlock({
-  section,
-  title,
-  children,
-}: {
-  section: ClaimSection;
-  title: string;
-  children: React.ReactNode;
-}) {
+/** The white card each claims page sits in, the width of the modal. */
+function ClaimsCard({ children }: { children: React.ReactNode }) {
   return (
-    <section id={CLAIM_SECTIONS[section]} aria-labelledby={`${CLAIM_SECTIONS[section]}-title`} className={SECTION}>
-      <h2 id={`${CLAIM_SECTIONS[section]}-title`} className={H2}>
-        {title}
-      </h2>
-      <div className="mt-4">{children}</div>
-    </section>
+    <div className="mx-auto max-w-4xl rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">{children}</div>
   );
 }
 
-/** Title, who handles claims, then a tile for each kind of insurance that jumps to its section. */
-function ClaimsIntro() {
-  const tileSection: Record<(typeof INSURANCE_TABS)[number]["id"], ClaimSection> = {
-    car: "car",
-    mechanical: "mechanical",
-    credit: "credit",
-    gap: "gap",
-  };
-  return (
-    <div className="bg-light-grey py-10 md:py-16">
-      <Container>
-        <h1 className="text-3xl font-bold text-dark-grey md:text-5xl">{claimInfo.title}</h1>
-        <div className="mt-4 max-w-3xl space-y-2 md:text-lg">
-          {claimInfo.intro.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-
-        {/* The two other ways in, straight after the intro so they stay above the fold on phones: talk to someone, or read the FAQs. */}
-        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-8">
-          <p>
-            {claimInfo.callPrompt}{" "}
-            <a href={claimInfo.phoneHref} className="inline-flex items-center gap-1 font-bold text-primary underline underline-offset-4">
-              <Phone className="size-4" aria-hidden="true" />
-              {claimInfo.callLabel}
-            </a>
-          </p>
-          <p>
-            {claimsPage.faqPrompt}{" "}
-            <a
-              href={`#${CLAIM_SECTIONS.faqs}`}
-              className="inline-flex items-center gap-0.5 font-bold text-primary underline underline-offset-4"
-            >
-              {claimsPage.faqLink}
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </a>
-          </p>
-        </div>
-
-        <h2 className="mt-8 text-lg font-bold md:text-xl">{claimsPage.chooseLabel}</h2>
-        <ul className={cn(INSURANCE_TILE_GRID, "mt-3 lg:max-w-4xl")}>
-          {INSURANCE_TABS.map(({ id, label, Icon }) => (
-            <li key={id} className="flex">
-              <a
-                href={`#${CLAIM_SECTIONS[tileSection[id]]}`}
-                className={cn(INSURANCE_TILE, "w-full bg-white no-underline")}
-              >
-                <Icon className={INSURANCE_TILE_ICON} strokeWidth={1.75} aria-hidden="true" />
-                <span>{label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-      </Container>
-    </div>
-  );
+function PageTitle({ children }: { children: React.ReactNode }) {
+  return <h1 className="text-2xl font-bold text-primary-dark md:text-3xl">{children}</h1>;
 }
 
-function ClaimsFaqs() {
-  const { help } = claimsPage;
-  return (
-    <ClaimSectionBlock section="faqs" title={help.title}>
-      <Accordion type="single" collapsible>
-        {help.faqs.map((faq) => (
-          <AccordionItem key={faq.question} value={faq.question}>
-            <AccordionTrigger className="gap-4 text-left">{faq.question}</AccordionTrigger>
-            <AccordionContent>
-              <p>{faq.answer}</p>
-              {"link" in faq && faq.link && (
-                <p className="mt-2">
-                  <a href={faq.link.href} className="font-bold text-primary underline underline-offset-4">
-                    {faq.link.label}
-                  </a>
-                </p>
-              )}
-            </AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
-      <ul className="mt-8 grid gap-3 sm:grid-cols-3">
-        {help.links.map((link) => (
-          <li key={link.label} className="flex">
-            <a
-              href={link.href}
-              className="flex w-full flex-col rounded-card border border-lighter-grey p-4 no-underline hover:border-primary hover:opacity-100"
-            >
-              <span className="flex items-center gap-1.5 font-bold text-primary-dark">
-                {link.label}
-                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-              </span>
-              <span className="mt-1 text-sm">{link.description}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </ClaimSectionBlock>
-  );
-}
-
-export function ClaimsPageContent() {
+/** The tinted band behind the card, then the help and FAQs below it. */
+function ClaimsShell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <ClaimsIntro />
-      <Container className="py-10 md:py-16">
-        <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
-          <ClaimsNav />
-          <div className="max-w-3xl space-y-10">
-            <ClaimSectionBlock section="car" title={claimsPage.car.title}>
-              <h3 className="text-lg font-bold">{claimsPage.car.lodgeTitle}</h3>
-              <p className="mt-2">{claimInfo.checklistIntro}</p>
-              <OnlineChecklist />
-            </ClaimSectionBlock>
+      <div className="bg-light-grey py-8 md:py-16">
+        <Container>{children}</Container>
+      </div>
+      <ClaimsHelp />
+    </>
+  );
+}
 
-            <ClaimSectionBlock section="glass" title={claimInfo.glass.title}>
-              <p>{claimInfo.glass.intro}</p>
-              <GlassDetails />
-            </ClaimSectionBlock>
+/**
+ * /claims and its tile pages: the modal's first screen. Each tile is a link, so every insurance
+ * type has its own address; car insurance is /claims itself.
+ */
+export function ClaimsLanding({ active }: { active: ClaimType }) {
+  return (
+    <ClaimsShell>
+      <ClaimsCard>
+        <PageTitle>{claimInfo.title}</PageTitle>
+        <nav aria-label={claimsPage.chooseLabel} className="mt-4">
+          <ul className={INSURANCE_TILE_GRID}>
+            {INSURANCE_TABS.map(({ id, label, Icon }) => {
+              const current = id === active;
+              return (
+                <li key={id} className="flex">
+                  <Link
+                    href={claimRoutes.types[id]}
+                    scroll={false}
+                    aria-current={current ? "page" : undefined}
+                    data-state={current ? "active" : "inactive"}
+                    className={cn(INSURANCE_TILE, "w-full no-underline")}
+                  >
+                    <Icon className={INSURANCE_TILE_ICON} strokeWidth={1.75} aria-hidden="true" />
+                    <span>{label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-            {(["mechanical", "credit", "gap"] as const).map((type) => (
-              <ClaimSectionBlock key={type} section={type} title={`${claimInfo.tabs[type].label} claims`}>
-                <ClaimTypeDetails type={type} />
-              </ClaimSectionBlock>
-            ))}
+        <div className={INSURANCE_PANEL}>
+          {active === "car" ? (
+            <>
+              <div className="space-y-2">
+                {claimInfo.intro.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+              <Button asChild variant="primary" size="wide" className="mt-6 w-full text-center">
+                <Link href={claimRoutes.online}>{claimInfo.formLabel}</Link>
+              </Button>
+              <Button asChild variant="outline" size="wide" className="mt-3 w-full text-center">
+                <Link href={claimRoutes.glass}>{claimInfo.glass.buttonLabel}</Link>
+              </Button>
+              <p className="mt-6 border-t border-lighter-grey pt-4 text-center">
+                {claimInfo.callPrompt}{" "}
+                <a href={claimInfo.phoneHref} className="font-bold text-primary underline underline-offset-4">
+                  {claimInfo.callLabel}
+                </a>
+              </p>
+            </>
+          ) : (
+            <ClaimTypeDetails type={active} />
+          )}
+        </div>
+      </ClaimsCard>
+    </ClaimsShell>
+  );
+}
 
-            <ClaimsFaqs />
+/** A step of the car claim (lodge online, or windscreen), with a Back link to /claims. */
+export function ClaimStep({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
+  return (
+    <ClaimsShell>
+      <ClaimsCard>
+        <Link href={CLAIMS_PATH} className="-ml-1 mb-2 inline-flex items-center gap-1 text-sm no-underline hover:underline">
+          <ChevronLeft className="size-4" aria-hidden="true" />
+          {claimsPage.backLabel}
+        </Link>
+        <PageTitle>{title}</PageTitle>
+        <p className="mt-3">{intro}</p>
+        {children}
+      </ClaimsCard>
+    </ClaimsShell>
+  );
+}
+
+/** Claims help and FAQs: short answers from the claim copy, then links to the fuller help on the site. */
+function ClaimsHelp() {
+  const { help } = claimsPage;
+  return (
+    <section aria-labelledby="claims-help" className="py-12 md:py-16">
+      <Container>
+        <div className="mx-auto max-w-4xl">
+          <h2 id="claims-help" className="section-heading mb-6">
+            {help.title}
+          </h2>
+          <div>
+            <Accordion type="single" collapsible>
+              {help.faqs.map((faq) => (
+                <AccordionItem key={faq.question} value={faq.question}>
+                  <AccordionTrigger>{faq.question}</AccordionTrigger>
+                  <AccordionContent>
+                    <p>{faq.answer}</p>
+                    {"link" in faq && faq.link && (
+                      <p className="mt-2">
+                        <Link href={faq.link.href} className="font-bold text-primary underline underline-offset-4">
+                          {faq.link.label}
+                        </Link>
+                      </p>
+                    )}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+              {help.links.map((link) => (
+                <li key={link.label} className="flex">
+                  <a
+                    href={link.href}
+                    className="flex w-full flex-col rounded-card border border-lighter-grey p-4 no-underline hover:border-primary hover:opacity-100"
+                  >
+                    <span className="flex items-center gap-1.5 font-bold text-primary-dark">
+                      {link.label}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="mt-1 text-sm">{link.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Container>
-    </>
+    </section>
   );
 }
