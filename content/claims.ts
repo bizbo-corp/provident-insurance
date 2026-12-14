@@ -231,3 +231,20 @@ export const claimsPage = {
     ],
   },
 };
+
+/**
+ * Hash addresses for the claim modal in After, such as /#claim/mechanical-breakdown, so the modal
+ * can be linked to without leaving the page. The slugs match the /claims pages.
+ */
+export const CLAIM_HASH = "claim";
+const lastSegment = (path: string) => path.split("/").pop() ?? "";
+export const CLAIM_HASH_SLUGS = {
+  tabs: {
+    car: "",
+    mechanical: lastSegment(claimRoutes.types.mechanical),
+    credit: lastSegment(claimRoutes.types.credit),
+    gap: lastSegment(claimRoutes.types.gap),
+  } satisfies Record<ClaimType, string>,
+  online: lastSegment(claimRoutes.online),
+  glass: lastSegment(claimRoutes.glass),
+};

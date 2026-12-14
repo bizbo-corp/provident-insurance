@@ -13,6 +13,7 @@ import { useDesign } from "@/components/variants/variant-provider";
 import { CLAIMS_FAQS_HREF, CLAIMS_PATH, claimInfo, claimsPage } from "@/content/claims";
 import { navH, quoteDialog } from "@/content/design-h";
 import { QUOTE_HREF } from "@/content/site";
+import { openClaim } from "@/lib/claim-hash";
 import { cn } from "@/lib/utils";
 import { isAfter } from "@/lib/variants";
 
@@ -24,6 +25,11 @@ function useQuoteModal() {
 /** Make a claim opens the claim modal, except in Claims page, which goes to the /claims pages instead. */
 function useClaimModal() {
   return useDesign() !== "claims";
+}
+
+/** After keeps the claim modal's place in the address hash (#claim/...), so it can be linked to. */
+function useLinkableClaim() {
+  return useDesign() === "h";
 }
 
 /** The Claims menu's second item: How claims work on live, or in Claims page the FAQs on /claims. */
@@ -103,6 +109,7 @@ function Dropdown({
  */
 function ClaimsMenu({ className }: { className?: string }) {
   const claimModal = useClaimModal();
+  const linkable = useLinkableClaim();
   const infoLink = claimsInfoLink(claimModal);
   return (
     <div className={cn("group relative", className)}>
@@ -125,7 +132,7 @@ function ClaimsMenu({ className }: { className?: string }) {
         <ul className="rounded-card bg-white p-3 whitespace-normal shadow-lg">
           <li>
             {claimModal ? (
-              <ClaimDialog trigger="menuItem" />
+              <ClaimDialog trigger="menuItem" linkable={linkable} />
             ) : (
               <Link
                 href={CLAIMS_PATH}
@@ -155,6 +162,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { utility } = navH;
   const quoteModal = useQuoteModal();
   const claimModal = useClaimModal();
+  const linkable = useLinkableClaim();
   const infoLink = claimsInfoLink(claimModal);
   const list = (items: MenuItem[]) => (
     <ul className="mt-2">
@@ -211,7 +219,12 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           )}
         </div>
         <div onClickCapture={onClose}>
-          {claimModal ? (
+          {claimModal && linkable ? (
+            // The header's Claims menu holds After's one linkable modal; this opens it.
+            <Button type="button" variant="outline" size="wide" className="w-full font-bold" onClick={openClaim}>
+              {claimInfo.buttonLabel}
+            </Button>
+          ) : claimModal ? (
             <ClaimDialog trigger="button" />
           ) : (
             <Button asChild variant="outline" size="wide" className="w-full text-center font-bold">

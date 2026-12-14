@@ -16,10 +16,31 @@ import {
   type InsuranceTab,
 } from "@/components/sections/claim-parts";
 import { claimInfo } from "@/content/claims";
+import { useClaimHash, type ClaimStep } from "@/lib/claim-hash";
 import { cn } from "@/lib/utils";
 
-type Step = "choose" | "online" | "glass";
+type Step = ClaimStep;
 type Tab = InsuranceTab;
+
+/** The modal's place held in this component, as everywhere but After. Each opening starts on Car Insurance. */
+function useLocalClaim() {
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState<Step>("choose");
+  const [tab, setTab] = useState<Tab>("car");
+  return {
+    open,
+    step,
+    tab,
+    setStep,
+    setTab,
+    back: () => setStep("choose"),
+    onOpenChange: (next: boolean) => {
+      setOpen(next);
+      setStep("choose");
+      setTab("car");
+    },
+  };
+}
 
 const TITLES: Record<Step, string> = {
   choose: claimInfo.title,
@@ -35,27 +56,27 @@ const TITLES: Record<Step, string> = {
  */
 export function ClaimDialog({
   trigger = "ghost",
+  linkable = false,
   className,
 }: {
   /** `button` is the outline pill used as the secondary action in the phone menu. */
   trigger?: "ghost" | "menuItem" | "button";
+  /**
+   * After: the modal's place lives in the address hash (#claim/...), so it can be linked to,
+   * refreshed and stepped back through. Only one linkable modal should be on a page; other
+   * triggers call `openClaim()` instead.
+   */
+  linkable?: boolean;
   className?: string;
 }) {
-  const [step, setStep] = useState<Step>("choose");
-  const [tab, setTab] = useState<Tab>("car");
+  const local = useLocalClaim();
+  const hashed = useClaimHash();
+  const { open, step, tab, setStep, setTab, back, onOpenChange } = linkable
+    ? { ...hashed, onOpenChange: (next: boolean) => (next ? hashed.openModal() : hashed.close()) }
+    : local;
 
   return (
-    <Dialog.Root
-      onOpenChange={(open) => {
-        if (open) {
-          setStep("choose");
-          setTab("car");
-          return;
-        }
-        setStep("choose");
-        setTab("car");
-      }}
-    >
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger === "menuItem" ? (
         // Design H: the first item in the header's Claims menu.
         <Dialog.Trigger asChild>
@@ -88,7 +109,7 @@ export function ClaimDialog({
           {step !== "choose" && (
             <button
               type="button"
-              onClick={() => setStep("choose")}
+              onClick={back}
               className="-ml-1 mb-2 inline-flex items-center gap-1 text-sm hover:underline"
             >
               <ChevronLeft className="size-4" aria-hidden="true" />
