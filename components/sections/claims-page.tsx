@@ -11,7 +11,7 @@ import {
 } from "@/components/sections/claim-parts";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { CLAIMS_PATH, claimInfo, claimRoutes, claimsPage, type ClaimType } from "@/content/claims";
+import { CLAIMS_FAQS_ID, CLAIMS_PATH, claimInfo, claimRoutes, claimsPage, type ClaimType } from "@/content/claims";
 import { cn } from "@/lib/utils";
 
 /**
@@ -20,26 +20,19 @@ import { cn } from "@/lib/utils";
  * Every word comes from content/claims.ts, the same source as the modal.
  */
 
-/** The white card each claims page sits in, the width of the modal. */
-function ClaimsCard({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mx-auto max-w-4xl rounded-card bg-white p-6 text-dark-grey shadow-lg md:p-8">{children}</div>
-  );
-}
+/** Section titles on the claims page: Making a claim (or the step's own title), then Claims FAQs. */
+const SECTION_TITLE = "text-2xl font-bold text-dark-grey md:text-3xl";
 
-function PageTitle({ children }: { children: React.ReactNode }) {
-  return <h1 className="text-2xl font-bold text-primary-dark md:text-3xl">{children}</h1>;
-}
-
-/** The tinted band behind the card, then the help and FAQs below it. */
+/** The Claims page: its title, the Making a claim section (or a step of it), then Claims FAQs. */
 function ClaimsShell({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <div className="bg-light-grey py-8 md:py-16">
-        <Container>{children}</Container>
-      </div>
+    <Container className="py-10 md:py-16">
+      <h1 className="text-3xl font-bold text-primary-dark md:text-5xl">{claimsPage.title}</h1>
+      <section aria-labelledby="making-a-claim" className="mt-8 md:mt-12">
+        {children}
+      </section>
       <ClaimsHelp />
-    </>
+    </Container>
   );
 }
 
@@ -50,8 +43,9 @@ function ClaimsShell({ children }: { children: React.ReactNode }) {
 export function ClaimsLanding({ active }: { active: ClaimType }) {
   return (
     <ClaimsShell>
-      <ClaimsCard>
-        <PageTitle>{claimInfo.title}</PageTitle>
+        <h2 id="making-a-claim" className={SECTION_TITLE}>
+          {claimInfo.title}
+        </h2>
         <nav aria-label={claimsPage.chooseLabel} className="mt-4">
           <ul className={INSURANCE_TILE_GRID}>
             {INSURANCE_TABS.map(({ id, label, Icon }) => {
@@ -82,13 +76,15 @@ export function ClaimsLanding({ active }: { active: ClaimType }) {
                   <p key={line}>{line}</p>
                 ))}
               </div>
-              <Button asChild variant="primary" size="wide" className="mt-6 w-full text-center">
-                <Link href={claimRoutes.online}>{claimInfo.formLabel}</Link>
-              </Button>
-              <Button asChild variant="outline" size="wide" className="mt-3 w-full text-center">
-                <Link href={claimRoutes.glass}>{claimInfo.glass.buttonLabel}</Link>
-              </Button>
-              <p className="mt-6 border-t border-lighter-grey pt-4 text-center">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Button asChild variant="primary" size="wide" className="w-full text-center sm:w-auto">
+                  <Link href={claimRoutes.online}>{claimInfo.formLabel}</Link>
+                </Button>
+                <Button asChild variant="outline" size="wide" className="w-full text-center sm:w-auto">
+                  <Link href={claimRoutes.glass}>{claimInfo.glass.buttonLabel}</Link>
+                </Button>
+              </div>
+              <p className="mt-6">
                 {claimInfo.callPrompt}{" "}
                 <a href={claimInfo.phoneHref} className="font-bold text-primary underline underline-offset-4">
                   {claimInfo.callLabel}
@@ -99,7 +95,6 @@ export function ClaimsLanding({ active }: { active: ClaimType }) {
             <ClaimTypeDetails type={active} />
           )}
         </div>
-      </ClaimsCard>
     </ClaimsShell>
   );
 }
@@ -108,34 +103,38 @@ export function ClaimsLanding({ active }: { active: ClaimType }) {
 export function ClaimStep({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
   return (
     <ClaimsShell>
-      <ClaimsCard>
         <Link href={CLAIMS_PATH} className="-ml-1 mb-2 inline-flex items-center gap-1 text-sm no-underline hover:underline">
           <ChevronLeft className="size-4" aria-hidden="true" />
           {claimsPage.backLabel}
         </Link>
-        <PageTitle>{title}</PageTitle>
+        <h2 id="making-a-claim" className={SECTION_TITLE}>
+          {title}
+        </h2>
         <p className="mt-3">{intro}</p>
         {children}
-      </ClaimsCard>
     </ClaimsShell>
   );
 }
 
-/** Claims help and FAQs: short answers from the claim copy, then links to the fuller help on the site. */
+/** Claims FAQs: short answers from the claim copy, then links to the fuller help on the site. Anchored at #faqs for the Claims menu. */
 function ClaimsHelp() {
   const { help } = claimsPage;
   return (
-    <section aria-labelledby="claims-help" className="py-12 md:py-16">
-      <Container>
-        <div className="mx-auto max-w-4xl">
-          <h2 id="claims-help" className="section-heading mb-6">
+    <section
+      id={CLAIMS_FAQS_ID}
+      aria-labelledby="claims-faqs"
+      className="mt-12 scroll-mt-[calc(var(--nav-height,97px)+1.5rem)] border-t border-lighter-grey pt-10 md:mt-16 md:pt-12"
+    >
+      <div>
+        <div>
+          <h2 id="claims-faqs" className={cn(SECTION_TITLE, "mb-6")}>
             {help.title}
           </h2>
           <div>
             <Accordion type="single" collapsible>
               {help.faqs.map((faq) => (
                 <AccordionItem key={faq.question} value={faq.question}>
-                  <AccordionTrigger>{faq.question}</AccordionTrigger>
+                  <AccordionTrigger className="gap-4 text-left">{faq.question}</AccordionTrigger>
                   <AccordionContent>
                     <p>{faq.answer}</p>
                     {"link" in faq && faq.link && (
@@ -167,7 +166,7 @@ function ClaimsHelp() {
             </ul>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -10,7 +10,7 @@ import { ClaimDialog } from "@/components/sections/claim-dialog";
 import { QuoteDialog, QuoteDialogButton } from "@/components/sections/quote-dialog";
 import { Button } from "@/components/ui/button";
 import { useDesign } from "@/components/variants/variant-provider";
-import { CLAIMS_PATH, claimInfo } from "@/content/claims";
+import { CLAIMS_FAQS_HREF, CLAIMS_PATH, claimInfo, claimsPage } from "@/content/claims";
 import { navH, quoteDialog } from "@/content/design-h";
 import { QUOTE_HREF } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -24,6 +24,11 @@ function useQuoteModal() {
 /** Make a claim opens the claim modal, except in Claims page, which goes to the /claims pages instead. */
 function useClaimModal() {
   return useDesign() !== "claims";
+}
+
+/** The Claims menu's second item: How claims work on live, or in Claims page the FAQs on /claims. */
+function claimsInfoLink(claimModal: boolean) {
+  return claimModal ? navH.claimsMenu.info : { ...claimsPage.menuFaqs, href: CLAIMS_FAQS_HREF };
 }
 
 type MenuItem = { label: string; description: string; href: string; external?: boolean };
@@ -98,6 +103,7 @@ function Dropdown({
  */
 function ClaimsMenu({ className }: { className?: string }) {
   const claimModal = useClaimModal();
+  const infoLink = claimsInfoLink(claimModal);
   return (
     <div className={cn("group relative", className)}>
       <button
@@ -132,11 +138,11 @@ function ClaimsMenu({ className }: { className?: string }) {
           </li>
           <li>
             <a
-              href={navH.claimsMenu.info.href}
+              href={infoLink.href}
               className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100"
             >
-              <span className="block font-bold text-dark-grey">{navH.claimsMenu.info.label}</span>
-              <span className="mt-0.5 block text-sm text-dark-grey">{navH.claimsMenu.info.description}</span>
+              <span className="block font-bold text-dark-grey">{infoLink.label}</span>
+              <span className="mt-0.5 block text-sm text-dark-grey">{infoLink.description}</span>
             </a>
           </li>
         </ul>
@@ -149,6 +155,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { utility } = navH;
   const quoteModal = useQuoteModal();
   const claimModal = useClaimModal();
+  const infoLink = claimsInfoLink(claimModal);
   const list = (items: MenuItem[]) => (
     <ul className="mt-2">
       {items.map((item) => (
@@ -236,9 +243,9 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.claimsMenu.label}</p>
         <ul className="mt-2 -mx-4">
           <li>
-            <a href={navH.claimsMenu.info.href} className="block rounded-xl px-4 py-2 no-underline" onClick={onClose}>
-              <span className="block font-bold">{navH.claimsMenu.info.label}</span>
-              <span className="block text-sm text-dark-grey/80">{navH.claimsMenu.info.description}</span>
+            <a href={infoLink.href} className="block rounded-xl px-4 py-2 no-underline" onClick={onClose}>
+              <span className="block font-bold">{infoLink.label}</span>
+              <span className="block text-sm text-dark-grey/80">{infoLink.description}</span>
             </a>
           </li>
         </ul>

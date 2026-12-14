@@ -163,6 +163,10 @@ export type ClaimType = "car" | "mechanical" | "credit" | "gap";
  */
 export const CLAIMS_PATH = "/claims";
 
+/** The Claims FAQs section's anchor, linked from the Claims menu. */
+export const CLAIMS_FAQS_ID = "faqs";
+export const CLAIMS_FAQS_HREF = `${CLAIMS_PATH}#${CLAIMS_FAQS_ID}`;
+
 export const claimRoutes = {
   /** Each insurance tile is its own page; car is the landing page itself. */
   types: {
@@ -186,10 +190,17 @@ export const CLAIM_TYPE_SLUGS: Record<string, Exclude<ClaimType, "car">> = {
 export const claimsPage = {
   metaDescription:
     "Make a claim with Provident Insurance: lodge a car claim online, sort a windscreen, or find out how to claim on Mechanical Breakdown, Credit or GAP insurance.",
+  /** The page's title; its two sections are claimInfo.title (Making a claim) and help.title. */
+  title: "Claims",
   chooseLabel: "What are you claiming on?",
+  /** The Claims menu's second item in the Claims page version, in place of How claims work. */
+  menuFaqs: {
+    label: "Claims FAQs",
+    description: "Who handles your claim, what you'll need, and more.",
+  },
   backLabel: "Back to making a claim",
   help: {
-    title: "Claims help and FAQs",
+    title: "Claims FAQs",
     faqs: [
       {
         question: "Who will look after my claim?",
