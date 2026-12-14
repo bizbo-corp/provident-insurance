@@ -12,6 +12,7 @@ import {
   INSURANCE_TILE,
   INSURANCE_TILE_GRID,
   INSURANCE_TILE_ICON,
+  INSURANCE_TILE_ICON_STROKE,
   OnlineChecklist,
   type InsuranceTab,
 } from "@/components/sections/claim-parts";
@@ -131,7 +132,7 @@ export function ClaimDialog({
                     >
                       <Icon
                         className={INSURANCE_TILE_ICON}
-                        strokeWidth={1.75}
+                        strokeWidth={INSURANCE_TILE_ICON_STROKE}
                         aria-hidden="true"
                       />
                       <span>{label}</span>

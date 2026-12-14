@@ -8,6 +8,7 @@ import {
   INSURANCE_TILE,
   INSURANCE_TILE_GRID,
   INSURANCE_TILE_ICON,
+  INSURANCE_TILE_ICON_STROKE,
 } from "@/components/sections/claim-parts";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -62,7 +63,7 @@ export function ClaimsLanding({ active }: { active: ClaimType }) {
                     data-state={current ? "active" : "inactive"}
                     className={cn(INSURANCE_TILE, "w-full no-underline")}
                   >
-                    <Icon className={INSURANCE_TILE_ICON} strokeWidth={1.75} aria-hidden="true" />
+                    <Icon className={INSURANCE_TILE_ICON} strokeWidth={INSURANCE_TILE_ICON_STROKE} aria-hidden="true" />
                     <span>{label}</span>
                   </Link>
                 </li>

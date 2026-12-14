@@ -1,4 +1,5 @@
-import { Car, Mail, MapPin, ShieldCheck, Umbrella, Wrench } from "lucide-react";
+import { Mail, MapPin, type LucideIcon } from "lucide-react";
+import { CarCoinIcon, ClaimShieldIcon, ClaimUmbrellaIcon, HandSpannerIcon } from "@/components/sections/claim-icons";
 import { Button } from "@/components/ui/button";
 import { claimInfo, type ClaimType, type GlassStepPart } from "@/content/claims";
 import { cn } from "@/lib/utils";
@@ -13,11 +14,11 @@ export type InsuranceTab = ClaimType;
 /** The four insurance tiles, shared by the claim modal and the claims pages so both pick a product the same way.
  * Four squares in a row, icon above label, two by two on phones. The modal is wide enough
  * that no label runs past two lines on a laptop or larger. */
-export const INSURANCE_TABS: { id: InsuranceTab; label: string; Icon: typeof Car }[] = [
-  { id: "car", label: claimInfo.tabs.car.label, Icon: Car },
-  { id: "mechanical", label: claimInfo.tabs.mechanical.label, Icon: Wrench },
-  { id: "credit", label: claimInfo.tabs.credit.label, Icon: Umbrella },
-  { id: "gap", label: claimInfo.tabs.gap.label, Icon: ShieldCheck },
+export const INSURANCE_TABS: { id: InsuranceTab; label: string; Icon: LucideIcon }[] = [
+  { id: "car", label: claimInfo.tabs.car.label, Icon: CarCoinIcon },
+  { id: "mechanical", label: claimInfo.tabs.mechanical.label, Icon: HandSpannerIcon },
+  { id: "credit", label: claimInfo.tabs.credit.label, Icon: ClaimUmbrellaIcon },
+  { id: "gap", label: claimInfo.tabs.gap.label, Icon: ClaimShieldIcon },
 ];
 
 export const INSURANCE_TILE =
@@ -25,7 +26,9 @@ export const INSURANCE_TILE =
 /** Each tile's content sits under a hairline, set apart from the tiles above. */
 export const INSURANCE_PANEL = "mt-6 border-t border-lighter-grey pt-6 outline-none";
 export const INSURANCE_TILE_GRID = "grid grid-cols-2 gap-2.5 sm:grid-cols-4";
-export const INSURANCE_TILE_ICON = "size-7 shrink-0 text-primary-dark group-data-[state=active]:text-primary";
+/** Large, thin line icons, like the live claims page. */
+export const INSURANCE_TILE_ICON_STROKE = 1;
+export const INSURANCE_TILE_ICON = "size-10 shrink-0 md:size-11 text-primary-dark group-data-[state=active]:text-primary";
 
 /** Numbered steps in red discs, each a line of plain, bold or linked text. */
 export function Steps({ steps }: { steps: GlassStepPart[][] }) {
