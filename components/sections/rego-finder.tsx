@@ -13,14 +13,16 @@ import { cn } from "@/lib/utils";
 const REGO_PATTERN = /^[A-Z0-9]{1,7}$/;
 
 /** Where finding the car has got to, so the pop-up can title each stage. */
-export type RegoStage = "search" | "exact" | "duplicate" | "none" | "manual";
-type LookupResult = "exact" | "duplicate" | "none";
+export type RegoStage = "search" | "exact" | "duplicate" | "none" | "down" | "manual";
+type LookupResult = "exact" | "duplicate" | "none" | "down";
 
 /**
  * Stands in for the live registration lookup. For demos, the plate's first letter picks the answer:
  * D gives two matching records to choose from, N gives no match, anything else an exact match.
+ * Any plate with an S in it (such as SSS123) plays the lookup being down, whatever its first letter.
  */
 export function lookupRego(rego: string): LookupResult {
+  if (rego.includes("S")) return "down";
   if (rego.startsWith("D")) return "duplicate";
   if (rego.startsWith("N")) return "none";
   return "exact";
@@ -77,6 +79,8 @@ export function RegoFinder({
   const [searching, setSearching] = useState(false);
   const [manual, setManual] = useState(initialManual);
   const stage: RegoStage = manual ? "manual" : (result ?? "search");
+  // With the lookup down, the car's details stand in for the rego, below a note saying why.
+  const down = !manual && result === "down";
   useEffect(() => onStageChange?.(stage), [stage, onStageChange]);
   const [car, setCar] = useState({ year: "", make: "", model: "", body: "" });
   const onRed = tone === "onRed";
@@ -126,18 +130,32 @@ export function RegoFinder({
     window.setTimeout(() => document.getElementById(`rego-${tone}`)?.focus());
   };
 
-  if (manual) {
+  if (manual || down) {
     return (
       <form
-        className={cn("w-full max-w-md", className)}
+        className={cn("w-full", !onRed && "max-w-md", className)}
         onSubmit={(event) => {
           event.preventDefault();
           if (manualValid)
             toQuote({ year: car.year, make: car.make.trim(), model: car.model.trim(), body: car.body.trim() });
         }}
       >
+        {down && (
+          // A calm note, not an error: nothing they did, and the way on is right below it.
+          <div role="status" className="mb-5 rounded-card bg-light-grey p-5 text-dark-grey">
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <SmallPlate rego={rego} />
+              <div className="min-w-0">
+                <p className="leading-tight font-bold">{regoFinder.lookupDown.title}</p>
+                <p className="mt-1 text-sm leading-snug">{regoFinder.lookupDown.body}</p>
+              </div>
+            </div>
+          </div>
+        )}
         {!titled && (
-          <p className={cn("font-bold", onRed ? "text-sm text-white" : "text-dark-grey")}>{regoFinder.manualTitle}</p>
+          <p className={cn("font-bold", onRed ? "text-sm text-white" : "text-dark-grey")}>
+            {down ? regoFinder.lookupDown.prompt : regoFinder.manualTitle}
+          </p>
         )}
         <div className="mt-2 grid grid-cols-[6rem_1fr] gap-2">
           <label className="block">
@@ -192,12 +210,20 @@ export function RegoFinder({
         >
           {regoFinder.nextLabel}
         </Button>
-        <p className={cn("mt-3 text-sm", text)}>
-          {regoFinder.knowRegoLabel}{" "}
-          <button type="button" className="underline underline-offset-4" onClick={() => setManual(false)}>
-            {regoFinder.knowRegoLink}
-          </button>
-        </p>
+        {down ? (
+          <p className={cn("mt-3 text-sm", text)}>
+            <button type="button" className="underline underline-offset-4" onClick={searchAgain}>
+              {regoFinder.lookupDown.retryLink}
+            </button>
+          </p>
+        ) : (
+          <p className={cn("mt-3 text-sm", text)}>
+            {regoFinder.knowRegoLabel}{" "}
+            <button type="button" className="underline underline-offset-4" onClick={() => setManual(false)}>
+              {regoFinder.knowRegoLink}
+            </button>
+          </p>
+        )}
       </form>
     );
   }

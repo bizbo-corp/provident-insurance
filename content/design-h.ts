@@ -48,6 +48,13 @@ export const regoFinder = {
   noResult: {
     body: "Check the plate and search again, or enter your car's details instead.",
   },
+  /** When the live lookup can't be reached. For demos, any plate with an S in it (such as SSS123) shows this. */
+  lookupDown: {
+    title: "Our rego lookup isn't available right now",
+    body: "It's nothing you've done. You can still carry on with your quote.",
+    prompt: "Please confirm your car's make and model",
+    retryLink: "Try your rego again",
+  },
 };
 
 /** The pop-up's title at each stage of finding the car. */
@@ -55,6 +62,7 @@ export const regoStageTitles = {
   exact: "Is this your car?",
   duplicate: "Which one is your car?",
   none: "We couldn't find that rego",
+  down: "Confirm your make and model",
   manual: "Enter your car's details",
 };
 
