@@ -1,27 +1,29 @@
 "use client";
 
-import { ArrowRight, LoaderCircle } from "lucide-react";
+import { ArrowRight, LoaderCircle, Phone } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { regoFinder } from "@/content/design-h";
-import { QUOTE_HREF } from "@/content/site";
+import { PHONE, QUOTE_HREF } from "@/content/site";
 import { BODY_TYPES, VEHICLE_MAKES, VEHICLE_MODELS } from "@/content/vehicles";
 import { cn } from "@/lib/utils";
 
 const REGO_PATTERN = /^[A-Z0-9]{1,7}$/;
 
 /** Where finding the car has got to, so the pop-up can title each stage. */
-export type RegoStage = "search" | "exact" | "duplicate" | "none" | "down" | "manual";
-type LookupResult = "exact" | "duplicate" | "none" | "down";
+export type RegoStage = "search" | "exact" | "duplicate" | "none" | "down" | "outage" | "manual";
+type LookupResult = "exact" | "duplicate" | "none" | "down" | "outage";
 
 /**
  * Stands in for the live registration lookup. For demos, the plate's first letter picks the answer:
  * D gives two matching records to choose from, N gives no match, anything else an exact match.
  * Any plate with an S in it (such as SSS123) plays the lookup being down, whatever its first letter.
+ * Any plate with an X in it (such as XXX123) plays the whole quote system being down, and wins over S.
  */
 export function lookupRego(rego: string): LookupResult {
+  if (rego.includes("X")) return "outage";
   if (rego.includes("S")) return "down";
   if (rego.startsWith("D")) return "duplicate";
   if (rego.startsWith("N")) return "none";
@@ -423,6 +425,34 @@ export function RegoFinder({
               toQuote({ rego, found: regoFinder.duplicate.found, model: regoFinder.duplicate.options[choice] })
             }
           />
+        </div>
+      ) : result === "outage" ? (
+        // The whole system is down: no way on today, so say so calmly, ask them to come back, and offer the phone.
+        <div role="status">
+          <div className="rounded-card bg-light-grey p-5 text-dark-grey">
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <SmallPlate rego={rego} />
+              <div className="min-w-0">
+                <p className="leading-tight font-bold">{regoFinder.outage.title}</p>
+                <p className="mt-1 text-sm leading-snug">{regoFinder.outage.body}</p>
+              </div>
+            </div>
+          </div>
+          <Button
+            asChild
+            variant={onRed ? "white" : "primary"}
+            className="mt-6 inline-flex h-16 w-full items-center justify-center gap-2 text-lg font-bold"
+          >
+            <a href={`tel:${PHONE.replace(/\s/g, "")}`}>
+              <Phone className="size-5" aria-hidden="true" />
+              {regoFinder.outage.callLabel} {PHONE}
+            </a>
+          </Button>
+          <p className="mt-4 text-center text-sm">
+            <button type="button" className="underline underline-offset-4" onClick={searchAgain}>
+              {regoFinder.outage.retryLink}
+            </button>
+          </p>
         </div>
       ) : result === "none" ? (
         // No record for this plate: say so plainly and offer the two ways on.

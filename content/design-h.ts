@@ -55,6 +55,13 @@ export const regoFinder = {
     prompt: "Please confirm your car's make and model",
     retryLink: "Try your rego again",
   },
+  /** When the whole quote system is down. For demos, any plate with an X in it (such as XXX123) shows this. */
+  outage: {
+    title: "Online quotes aren't available right now",
+    body: "Sorry, our system is down at the moment, so we can't give you a quote online. Please come back and try again a little later, or give us a call.",
+    callLabel: "Call us on",
+    retryLink: "Try again",
+  },
 };
 
 /** The pop-up's title at each stage of finding the car. */
@@ -63,6 +70,7 @@ export const regoStageTitles = {
   duplicate: "Which one is your car?",
   none: "We couldn't find that rego",
   down: "Confirm your make and model",
+  outage: "Please come back later",
   manual: "Enter your car's details",
 };
 
