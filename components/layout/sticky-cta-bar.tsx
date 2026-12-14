@@ -1,14 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
+import { CLAIMS_PATH } from "@/content/claims";
 import { QUOTE_HREF } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-/** Slides up once the page has scrolled, and tucks away again over the footer. */
+/** Slides up once the page has scrolled, and tucks away again over the footer. Not on the claims pages, where people are there to claim, not to buy. */
 export function StickyCtaBar() {
+  const pathname = usePathname();
+  const onClaims = pathname === CLAIMS_PATH || pathname.startsWith(`${CLAIMS_PATH}/`);
   const [atTop, setAtTop] = useState(true);
   const [footerVisible, setFooterVisible] = useState(false);
 
@@ -27,7 +31,7 @@ export function StickyCtaBar() {
     };
   }, []);
 
-  const visible = !atTop && !footerVisible;
+  const visible = !onClaims && !atTop && !footerVisible;
 
   return (
     <div

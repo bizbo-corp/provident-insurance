@@ -17,6 +17,7 @@ import { Combobox } from "@/components/ui/combobox";
 import { useDesign, useFeature } from "@/components/variants/variant-provider";
 import { BODY_TYPES, VEHICLE_MAKES, VEHICLE_MODELS } from "@/content/vehicles";
 import { cn } from "@/lib/utils";
+import { isAfter } from "@/lib/variants";
 import { nextQuoteStep, quoteStep, quoteStepHref } from "@/lib/quote-flow";
 
 type YesNo = "yes" | "no" | null;
@@ -70,7 +71,7 @@ export default function QuoteCarPage() {
   const design = useDesign();
   // Design H shows one way of finding the car at a time, with a link between them, and a car confirmed in
   // the quote modal arrives settled, so its question collapses to a summary.
-  const designH = design === "h";
+  const designH = isAfter(design);
   const oneWay = designH;
   const summariseHandedCar = designH;
   const [handedOver, setHandedOver] = useState(false);

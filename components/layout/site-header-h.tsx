@@ -10,13 +10,20 @@ import { ClaimDialog } from "@/components/sections/claim-dialog";
 import { QuoteDialog, QuoteDialogButton } from "@/components/sections/quote-dialog";
 import { Button } from "@/components/ui/button";
 import { useDesign } from "@/components/variants/variant-provider";
+import { CLAIMS_PATH, claimInfo } from "@/content/claims";
 import { navH, quoteDialog } from "@/content/design-h";
 import { QUOTE_HREF } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { isAfter } from "@/lib/variants";
 
 /** After opens the quote modal from Get a quote. Navigation shows the new header on its own, so it goes straight to the quote form. */
 function useQuoteModal() {
-  return useDesign() === "h";
+  return isAfter(useDesign());
+}
+
+/** Make a claim opens the claim modal, except in Claims page, which goes to the /claims pages instead. */
+function useClaimModal() {
+  return useDesign() !== "claims";
 }
 
 type MenuItem = { label: string; description: string; href: string; external?: boolean };
@@ -90,6 +97,7 @@ function Dropdown({
  * the two things people come for: make a claim now (opens the claim modal) or read how claims work.
  */
 function ClaimsMenu({ className }: { className?: string }) {
+  const claimModal = useClaimModal();
   return (
     <div className={cn("group relative", className)}>
       <button
@@ -110,7 +118,17 @@ function ClaimsMenu({ className }: { className?: string }) {
       <div className="invisible absolute top-full right-0 z-30 w-[20rem] pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
         <ul className="rounded-card bg-white p-3 whitespace-normal shadow-lg">
           <li>
-            <ClaimDialog trigger="menuItem" />
+            {claimModal ? (
+              <ClaimDialog trigger="menuItem" />
+            ) : (
+              <Link
+                href={CLAIMS_PATH}
+                className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100"
+              >
+                <span className="block font-bold text-dark-grey">{claimInfo.buttonLabel}</span>
+                <span className="mt-0.5 block text-sm text-dark-grey">{claimInfo.menuDescription}</span>
+              </Link>
+            )}
           </li>
           <li>
             <a
@@ -130,6 +148,7 @@ function ClaimsMenu({ className }: { className?: string }) {
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { utility } = navH;
   const quoteModal = useQuoteModal();
+  const claimModal = useClaimModal();
   const list = (items: MenuItem[]) => (
     <ul className="mt-2">
       {items.map((item) => (
@@ -185,7 +204,13 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           )}
         </div>
         <div onClickCapture={onClose}>
-          <ClaimDialog trigger="button" />
+          {claimModal ? (
+            <ClaimDialog trigger="button" />
+          ) : (
+            <Button asChild variant="outline" size="wide" className="w-full text-center font-bold">
+              <Link href={CLAIMS_PATH}>{claimInfo.buttonLabel}</Link>
+            </Button>
+          )}
         </div>
       </div>
       {/* Our Insurance lists every product, car insurance first. */}

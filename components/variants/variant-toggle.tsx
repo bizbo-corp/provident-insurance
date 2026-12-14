@@ -9,6 +9,7 @@ import {
   defaultTestimonials,
   designsForPath,
   featuresFor,
+  isAfter,
   type DesignId,
   pageForPath,
   type TestimonialOptions,
@@ -46,6 +47,7 @@ const ACTIVE: Record<DesignId | "before", string> = {
   testimonials: "bg-[#8fb8de] text-[#1d1d1f]",
   nav: "bg-[#c9a8e0] text-[#1d1d1f]",
   h: "bg-[#98af3a] text-[#293021]",
+  claims: "bg-[#e0c46c] text-[#1d1d1f]",
 };
 
 /** Review tool only, not part of the site. Sized in px so it ignores the site's rem scale. */
@@ -58,10 +60,10 @@ export function VariantToggle() {
   // The client review page links to before and after itself.
   if (pathname.startsWith("/review") || pathname.startsWith("/unlock")) return null;
 
-  // Testimonials and Navigation only show on the pages that have them. After is everywhere:
-  // off the home and car pages it's every change switched on.
+  // Testimonials and Navigation only show on the pages that have them. After and Claims page are
+  // everywhere: off the home and car pages they're every change switched on.
   const onPage = designsForPath(pathname);
-  const versions = DESIGNS.filter((item) => item.id === "h" || onPage.some((page) => page.id === item.id));
+  const versions = DESIGNS.filter((item) => isAfter(item.id) || onPage.some((page) => page.id === item.id));
 
   const standard = (id: DesignId) => {
     const features = featuresFor(id);

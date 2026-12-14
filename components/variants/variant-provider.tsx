@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import {
   DEFAULT_VARIANT,
   defaultTestimonials,
+  isAfter,
   serialiseVariant,
   VARIANT_COOKIE,
   type DesignId,
@@ -108,5 +109,7 @@ export function PageDesigns({
   children: React.ReactNode;
 }) {
   const design = useDesign();
-  return <>{(design && designs[design]) ?? children}</>;
+  // Versions built on After show After's layout unless they have their own.
+  const layout = design && (designs[design] ?? (isAfter(design) ? designs.h : undefined));
+  return <>{layout ?? children}</>;
 }

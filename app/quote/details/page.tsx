@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useReportAnswers } from "@/lib/quote-progress";
 import { useDesign } from "@/components/variants/variant-provider";
+import { isAfter } from "@/lib/variants";
 import { useRouter } from "next/navigation";
 import {
   ChoiceGroup,
@@ -120,7 +121,7 @@ function DateFields({
 export default function QuoteDriverPage() {
   const router = useRouter();
   // After is design H; Before and the other versions keep the live notice.
-  const afterState = useDesign() === "h";
+  const afterState = isAfter(useDesign());
 
   const [gender, setGender] = useState<Gender>(null);
   const [birthDate, setBirthDate] = useState<DateParts>(EMPTY_DATE);

@@ -29,6 +29,8 @@ export type DesignPage = keyof typeof DESIGN_PAGES;
  * - "testimonials": the live page plus the new reviews (hero card and Google reviews section).
  * - "nav": the live page plus the new header, footer and mobile menu, and the hero review card.
  * - "h", shown as "After": the full solution, every change together. It's the default.
+ * - "claims", shown as "Claims page": After, but Make a claim goes to the /claims pages instead of
+ *   opening the claim modal, so the two can be compared. Everything else is After.
  * Each lists the pages that have their own layout for it; register that layout in the
  * page's `designs` map. Ids are lowercase and can't be "before" or "after".
  */
@@ -36,9 +38,15 @@ export const DESIGNS = [
   { id: "testimonials", label: "Testimonials", pages: ["home", "car"] },
   { id: "nav", label: "Navigation", pages: ["home", "car"] },
   { id: "h", label: "After", pages: ["home", "car"] },
+  { id: "claims", label: "Claims page", pages: ["home", "car"] },
 ] as const satisfies readonly { id: string; label: string; pages: readonly DesignPage[] }[];
 
 export type DesignId = (typeof DESIGNS)[number]["id"];
+
+/** After and the versions built on it, which show After's pages, header, footer and quote modal. */
+export function isAfter(design: DesignId | null) {
+  return design === "h" || design === "claims";
+}
 
 /** The changes each version switches on: Testimonials the review ones, Navigation only the hero card, After all. */
 export function featuresFor(design: DesignId | null): FeatureId[] {

@@ -153,10 +153,12 @@ html:has([data-surface="review"]) body {
  * second stroke. Plate inputs show the ring on the plate itself, not the field.
  */
 html { --focus-ring: var(--color-dark-grey); }
-html[data-design="h"] :focus-visible {
+html[data-design="h"] :focus-visible,
+html[data-design="claims"] :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
-html[data-design="h"] [data-plate-input]:focus-visible {
+html[data-design="h"] [data-plate-input]:focus-visible,
+html[data-design="claims"] [data-plate-input]:focus-visible {
   outline: none;
 }

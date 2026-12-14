@@ -3,7 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useDesign } from "@/components/variants/variant-provider";
-import { designsForPath } from "@/lib/variants";
+import { CLAIMS_PATH } from "@/content/claims";
+import { designsForPath, isAfter } from "@/lib/variants";
 
 const SCROLL_DELTA = 6;
 
@@ -45,5 +46,8 @@ export function usePublishHeight<T extends HTMLElement>() {
 export function useNavH() {
   const pathname = usePathname();
   const design = useDesign();
-  return (design === "nav" || design === "h") && designsForPath(pathname).some((item) => item.id === design);
+  if (design !== "nav" && !isAfter(design)) return false;
+  // The claims pages exist only in this rebuild, so they show the new navigation in every version that has it.
+  if (pathname === CLAIMS_PATH || pathname.startsWith(`${CLAIMS_PATH}/`)) return true;
+  return designsForPath(pathname).some((item) => item.id === design);
 }
