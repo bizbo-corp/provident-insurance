@@ -10,7 +10,7 @@ import { ClaimDialog } from "@/components/sections/claim-dialog";
 import { QuoteDialog, QuoteDialogButton } from "@/components/sections/quote-dialog";
 import { Button } from "@/components/ui/button";
 import { useDesign } from "@/components/variants/variant-provider";
-import { CLAIMS_FAQS_HREF, CLAIMS_PATH, claimInfo, claimsPage } from "@/content/claims";
+import { CLAIMS_PATH, claimInfo } from "@/content/claims";
 import { navH, quoteDialog } from "@/content/design-h";
 import { QUOTE_HREF } from "@/content/site";
 import { openClaim } from "@/lib/claim-hash";
@@ -32,10 +32,6 @@ function useLinkableClaim() {
   return useDesign() === "h";
 }
 
-/** The Claims menu's second item: How claims work on live, or in Claims page the FAQs on /claims. */
-function claimsInfoLink(claimModal: boolean) {
-  return claimModal ? navH.claimsMenu.info : { ...claimsPage.menuFaqs, href: CLAIMS_FAQS_HREF };
-}
 
 type MenuItem = { label: string; description: string; href: string; external?: boolean };
 
@@ -110,7 +106,22 @@ function Dropdown({
 function ClaimsMenu({ className }: { className?: string }) {
   const claimModal = useClaimModal();
   const linkable = useLinkableClaim();
-  const infoLink = claimsInfoLink(claimModal);
+  const infoLink = navH.claimsMenu.info;
+  // Claims page: Claims is a plain button to /claims, with no menu.
+  if (!claimModal) {
+    return (
+      <Link
+        href={CLAIMS_PATH}
+        className={cn(
+          "inline-flex items-center rounded-full border border-primary bg-transparent text-dark-grey no-underline hover:opacity-75",
+          HEADER_BUTTON,
+          className,
+        )}
+      >
+        {navH.claimsMenu.label}
+      </Link>
+    );
+  }
   return (
     <div className={cn("group relative", className)}>
       <button
@@ -131,17 +142,7 @@ function ClaimsMenu({ className }: { className?: string }) {
       <div className="invisible absolute top-full right-0 z-30 w-[20rem] pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
         <ul className="rounded-card bg-white p-3 whitespace-normal shadow-lg">
           <li>
-            {claimModal ? (
-              <ClaimDialog trigger="menuItem" linkable={linkable} />
-            ) : (
-              <Link
-                href={CLAIMS_PATH}
-                className="block rounded-xl px-4 py-3 no-underline hover:bg-light-grey hover:opacity-100"
-              >
-                <span className="block font-bold text-dark-grey">{claimInfo.buttonLabel}</span>
-                <span className="mt-0.5 block text-sm text-dark-grey">{claimInfo.menuDescription}</span>
-              </Link>
-            )}
+            <ClaimDialog trigger="menuItem" linkable={linkable} />
           </li>
           <li>
             <a
@@ -163,7 +164,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const quoteModal = useQuoteModal();
   const claimModal = useClaimModal();
   const linkable = useLinkableClaim();
-  const infoLink = claimsInfoLink(claimModal);
+  const infoLink = navH.claimsMenu.info;
   const list = (items: MenuItem[]) => (
     <ul className="mt-2">
       {items.map((item) => (
@@ -228,7 +229,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             <ClaimDialog trigger="button" />
           ) : (
             <Button asChild variant="outline" size="wide" className="w-full text-center font-bold">
-              <Link href={CLAIMS_PATH}>{claimInfo.buttonLabel}</Link>
+              <Link href={CLAIMS_PATH}>{navH.claimsMenu.label}</Link>
             </Button>
           )}
         </div>
@@ -251,18 +252,21 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           ))}
         </ul>
       </div>
-      {/* Make a claim sits at the top of the menu as a button; this keeps how claims work. */}
-      <div className="border-t border-lighter-grey py-4">
-        <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.claimsMenu.label}</p>
-        <ul className="mt-2 -mx-4">
-          <li>
-            <a href={infoLink.href} className="block rounded-xl px-4 py-2 no-underline" onClick={onClose}>
-              <span className="block font-bold">{infoLink.label}</span>
-              <span className="block text-sm text-dark-grey/80">{infoLink.description}</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+      {/* Make a claim sits at the top of the menu as a button; this keeps how claims work.
+          In Claims page the button above is Claims itself, so there's no Claims list here. */}
+      {claimModal && (
+        <div className="border-t border-lighter-grey py-4">
+          <p className="text-sm font-bold tracking-widest text-dark-grey/60 uppercase">{navH.claimsMenu.label}</p>
+          <ul className="mt-2 -mx-4">
+            <li>
+              <a href={infoLink.href} className="block rounded-xl px-4 py-2 no-underline" onClick={onClose}>
+                <span className="block font-bold">{infoLink.label}</span>
+                <span className="block text-sm text-dark-grey/80">{infoLink.description}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
       {section(navH.help.label, navH.help.items)}
       {section(
         navH.about.label,

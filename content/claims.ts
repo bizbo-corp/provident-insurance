@@ -193,11 +193,6 @@ export const claimsPage = {
   /** The page's title; its two sections are claimInfo.title (Making a claim) and help.title. */
   title: "Claims",
   chooseLabel: "What are you claiming on?",
-  /** The Claims menu's second item in the Claims page version, in place of How claims work. */
-  menuFaqs: {
-    label: "Car Insurance Claims FAQs",
-    description: "Who handles your claim, what you'll need, and more.",
-  },
   backLabel: "Back to making a claim",
   help: {
     title: "Car Insurance Claims FAQs",
