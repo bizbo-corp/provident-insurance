@@ -158,28 +158,34 @@ export const claimInfo = {
 export type ClaimType = "car" | "mechanical" | "credit" | "gap";
 
 /**
- * The claims pages: every screen of the modal has its own address, so the business can link a
- * customer straight to it from an email, a policy document or a call.
+ * The claims page: everything from the modal on one page, plus the claims FAQs. Each part has
+ * its own anchor, so the business can link a customer straight to it from an email, a policy
+ * document or a call, such as /claims#mechanical-breakdown.
  */
 export const CLAIMS_PATH = "/claims";
 
-export const claimRoutes = {
-  /** Each insurance tile is its own page; car is the landing page itself. */
-  types: {
-    car: CLAIMS_PATH,
-    mechanical: `${CLAIMS_PATH}/mechanical-breakdown`,
-    credit: `${CLAIMS_PATH}/credit-insurance`,
-    gap: `${CLAIMS_PATH}/gap`,
-  } satisfies Record<ClaimType, string>,
-  online: `${CLAIMS_PATH}/lodge-online`,
-  glass: `${CLAIMS_PATH}/windscreen`,
-};
+/** Section anchors on the claims page, in page order. */
+export const CLAIM_SECTIONS = {
+  car: "car-insurance",
+  glass: "windscreen",
+  mechanical: "mechanical-breakdown",
+  credit: "credit-insurance",
+  gap: "gap",
+  faqs: "faqs",
+} as const;
 
-/** The URL slug for each tile page under /claims, the reverse of `claimRoutes.types`. */
-export const CLAIM_TYPE_SLUGS: Record<string, Exclude<ClaimType, "car">> = {
+export type ClaimSection = keyof typeof CLAIM_SECTIONS;
+
+export const claimHref = (section: ClaimSection) => `${CLAIMS_PATH}#${CLAIM_SECTIONS[section]}`;
+
+/** Earlier one-page-per-step addresses, kept working by sending them to their section. */
+export const CLAIM_REDIRECTS: Record<string, ClaimSection> = {
   "mechanical-breakdown": "mechanical",
   "credit-insurance": "credit",
   gap: "gap",
+  "lodge-online": "car",
+  windscreen: "glass",
+  faqs: "faqs",
 };
 
 /** Page-only copy. The answers reuse the facts above and the live car insurance FAQ, nothing new. */
@@ -187,7 +193,27 @@ export const claimsPage = {
   metaDescription:
     "Make a claim with Provident Insurance: lodge a car claim online, sort a windscreen, or find out how to claim on Mechanical Breakdown, Credit or GAP insurance.",
   chooseLabel: "What are you claiming on?",
-  backLabel: "Back to making a claim",
+  /** The in-page navigation, also the order of the sections. */
+  navLabel: "On this page",
+  nav: [
+    { section: "car", label: "Car Insurance" },
+    { section: "glass", label: "Windscreen or glass" },
+    { section: "mechanical", label: "Mechanical Breakdown" },
+    { section: "credit", label: "Credit Insurance" },
+    { section: "gap", label: "GAP" },
+    { section: "faqs", label: "Claims FAQs" },
+  ] satisfies { section: ClaimSection; label: string }[],
+  faqPrompt: "Got a question first?",
+  faqLink: "Read the claims FAQs",
+  car: {
+    title: "Car Insurance claims",
+    lodgeTitle: claimInfo.formLabel,
+  },
+  /** The Claims menu's second item in the Claims page version, in place of How claims work. */
+  menuFaqs: {
+    label: "Claims FAQs",
+    description: "Who handles your claim, what you'll need, and more.",
+  },
   help: {
     title: "Claims help and FAQs",
     faqs: [
@@ -206,7 +232,7 @@ export const claimsPage = {
       {
         question: "My windscreen is chipped or cracked. Do I need to fill in a form?",
         answer: "No, there's no form to fill in. Ask the glass repairer to email provident@nzcs.org with your registration number and the cost.",
-        link: { label: claimInfo.glass.title, href: claimRoutes.glass },
+        link: { label: claimInfo.glass.title, href: `#${CLAIM_SECTIONS.glass}` },
       },
       {
         question: "I've had an accident with a Provident customer. Who do I contact?",
