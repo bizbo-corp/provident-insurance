@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
+import { ClaimsGlassDialog } from "@/components/sections/claims-glass-dialog";
 import {
   ClaimTypeDetails,
   INSURANCE_PANEL,
@@ -44,7 +45,7 @@ function ClaimsShell({ faqs = true, children }: { faqs?: boolean; children: Reac
  * /claims and its tile pages: the modal's first screen. Each tile is a link, so every insurance
  * type has its own address; car insurance is /claims itself.
  */
-export function ClaimsLanding({ active }: { active: ClaimType }) {
+export function ClaimsLanding({ active, glassOpen = false }: { active: ClaimType; glassOpen?: boolean }) {
   return (
     <ClaimsShell faqs={active === "car"}>
         <h2 id="making-a-claim" className={SECTION_TITLE}>
@@ -84,9 +85,7 @@ export function ClaimsLanding({ active }: { active: ClaimType }) {
                 <Button asChild variant="primary" size="wide" className="w-full text-center sm:w-auto">
                   <Link href={claimRoutes.online}>{claimInfo.formLabel}</Link>
                 </Button>
-                <Button asChild variant="outline" size="wide" className="w-full text-center sm:w-auto">
-                  <Link href={claimRoutes.glass}>{claimInfo.glass.buttonLabel}</Link>
-                </Button>
+                <ClaimsGlassDialog open={glassOpen} />
               </div>
               <p className="mt-6">
                 {claimInfo.callPrompt}{" "}

@@ -40,7 +40,7 @@ export const claimInfo = {
   formContinueLabel: "Continue to the claim form",
   formHref: "https://www.providentinsurance.co.nz/claim-policy",
   glass: {
-    buttonLabel: "Windscreen or glass only",
+    buttonLabel: "Windscreen or Glass Claims Only",
     title: "Glass claims made super easy",
     intro: "Chipped or cracked windscreen? There's no form to fill in.",
     /** Each step is a list of parts: plain text, bold text, or a link. */
